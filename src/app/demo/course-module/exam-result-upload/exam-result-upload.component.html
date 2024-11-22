@@ -1,0 +1,177 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+  <div class="col-sm-12">
+    <div class="card">
+
+      <div class="card-header">
+        <div class="row">
+          <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+            <h5>Exam Result Upload</h5>
+          </div>
+          <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+            <button type="button" class="btn btn-secondary btn-sm" [routerLink]="['/course/exam-result-list']">
+              <span class="material-symbols-outlined" style="float: left;">
+                arrow_left_alt
+              </span>Back
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card-block">
+        <form [formGroup]="examResultForm" (ngSubmit)="submitExamResult(examResultForm.value)">
+          <div class="row">
+
+            <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Academic Year <sup class="text-danger">*</sup></label>
+              <ng-select [items]="acdemicYearArray" bindLabel="academicYear" bindValue="academicYear" (change)="onChangeAcademicYear()"
+                  formControlName="academicYear" placeholder="Academic Year" [(ngModel)]="academicYear">
+              </ng-select>
+          </div>
+          <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Graduation <sup class="text-danger">*</sup></label>
+              <ng-select [items]="graduationDetailArray" bindLabel="graduationTypeVal"
+                  bindValue="graduationType" formControlName="graduationType" placeholder="Education"
+                  (change)="onChangeGraduation()" [(ngModel)]="graduationType">
+              </ng-select>
+          </div>
+          <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Department <sup class="text-danger">*</sup></label>
+              <ng-select [items]="departmentArray" bindLabel="departmentName" bindValue="departmentCode"
+                  formControlName="departmentCode" placeholder="Department" 
+                  (change)="onChangeDepartmentType()" [(ngModel)]="departmentCode">
+              </ng-select>
+          </div>
+          <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Course <sup class="text-danger">*</sup></label>
+              <ng-select [items]="courseDetailsArray" bindLabel="courseVal" bindValue="courseCode"
+                  formControlName="courseCode" placeholder="Course" (change)="onChangeCourse()"
+                  [(ngModel)]="courseCode">
+              </ng-select>
+          </div>
+          <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Stream</label><sup class="text-danger"> *</sup>
+              <ng-select [items]="streamDetailsArray" bindLabel="streamName" bindValue="streamCode" formControlName="streamCode"
+                  placeholder="Stream" [(ngModel)]="streamCode" (change)="onChangeStream()">
+              </ng-select>
+          </div>
+          <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Class <sup class="text-danger">*</sup></label>
+              <ng-select [items]="yearDetailsArray" bindLabel="yearVal" bindValue="year"
+                  formControlName="class" placeholder="Class" (change)="onChangeClass()"
+                  [(ngModel)]="class">
+              </ng-select>
+          </div>
+          <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Semester <sup class="text-danger">*</sup></label>
+              <ng-select [items]="semesterDetailsArray" bindLabel="semesterVal" bindValue="semester"
+                  formControlName="semester" placeholder="Semester" (change)="onChangeSemester()"
+                  [(ngModel)]="semester">
+              </ng-select>
+          </div>
+          <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Section <sup class="text-danger">*</sup></label>
+              <ng-select [items]="sectionDetailsArray" bindLabel="sectionVal" bindValue="section"
+                  formControlName="section" placeholder="Section"
+                  [(ngModel)]="section">
+              </ng-select>
+          </div>
+
+            <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Student Reg Id <sup class="text-danger">*</sup></label>
+              <input type="text" placeholder="Student Id" formControlName="studentId" (change)="getStudentIdInfo()" [(ngModel)]="studentId"
+                class="form-control" maxlength="10">
+            </div>
+
+            <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Exam type <sup class="text-danger">*</sup></label>
+              <ng-select [items]="examtypeList" bindLabel="text" bindValue="id" formControlName="examType"
+                placeholder="Exam Type" [(ngModel)]="examType" (ngModelChange)="getExamtype($event)">
+              </ng-select>
+            </div>
+
+            <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Total Marks <sup class="text-danger">*</sup></label>
+              <input type="number" formControlName="totalMarks" placeholder="Total Marks" class="form-control"
+                [(ngModel)]="totalMarks" min="0" max="1000" (input)="validateTotalmarks()" (change)="validatesecuredMarks()">
+            </div>
+
+            <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Total Marks Secured <sup class="text-danger">*</sup></label>
+              <input type="number" formControlName="marksSecured" placeholder="Total Marks Secured" class="form-control"
+                [(ngModel)]="marksSecured" min="0" max="totalMarks" (input)="validatesecuredMarks()">
+            </div>
+
+            <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Grade <sup class="text-danger">*</sup></label>
+              <input type="text" formControlName="grade" placeholder="Grade" class="form-control" [(ngModel)]="grade" maxlength="2" onkeypress="return /^[a-zA-Z+_ ]+$/.test(event.key)" />
+            </div>
+
+            <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Remarks <sup class="text-danger">*</sup></label>
+              <textarea type="text" formControlName="remarks" placeholder="Remarks" class="form-control"
+                [(ngModel)]="remarks" maxlength="250"></textarea>
+            </div>
+
+            <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+              <label>Upload Mark Sheet <sup class="text-danger">*</sup></label>
+              <input type=file bindLabel="name" bindValue="id" [ngModelOptions]="{standalone: true}" placeholder="Class"
+                [(ngModel)]="resultfile" (change)="onFileChange($event)">
+              <button *ngIf="!id && fileDetails.files" type="button" (click)="viewsheet()"
+                class="btn btn-primary btn-sm">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+              <button *ngIf="id && markSheetData " type="button" (click)="ViewUpload(syllabusDetails[0].uploadMarkSheet, 'MarkSheet')"
+                class="btn btn-primary btn-sm">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
+
+
+          </div>
+
+          <div class="modal-footer">
+            <div class="row">
+            
+            <div class="col-lg-12">
+              <button type="submit" class="btn btn-secondary btn-round"><span class="material-symbols-outlined" style="float: left;">
+                done_all
+            </span> Submit</button>&nbsp;
+        <button type="button" class="btn btn-warning btn-round " (click)="cancleForm()" [routerLink]="['/course/exam-result-list']" > <span class="material-symbols-outlined"
+                style="float: left;">
+                cancel
+            </span> Cancel</button> 
+              <!-- </div> <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                <button type="submit" class="btn btn-secondary btn-round">Submit</button>&nbsp;
+                <button type="button" class="btn btn-default btn-round" (click)="cancleForm()">Cancel</button> -->
+            </div>
+
+
+
+
+            <!-- <button type="button"
+                class="btn btn-primary btn-sm">
+                <span class="material-symbols-outlined">visibility</span>
+              </button> -->
+
+              <!-- <button type="button" class="btn btn-primary btn-sm" (click)="togglePdfViewer()">
+                <span class="material-symbols-outlined">visibility</span>
+              </button> -->
+          
+              <!-- <div *ngIf="showPdfViewer">
+                <pdf-viewer
+                  [src]="pdfSrc"
+                  [render-text]="true"
+                  style="display: block;"
+                ></pdf-viewer>
+              </div> -->
+
+
+
+
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

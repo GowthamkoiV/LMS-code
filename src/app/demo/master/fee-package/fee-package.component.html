@@ -1,0 +1,181 @@
+<!-- <p>fee-package works!</p> -->
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h4>Fee package</h4>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary" [routerLink]="['/master/fee-package-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                arrow_left_alt
+                            </span>Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card-block">
+                <form [formGroup]="feePackageForm" (ngSubmit)="submitfeePackage(feePackageForm.value)">
+                    <div class="row">
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Academic Year <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="acdemicYearArray" bindLabel="academicYear" bindValue="academicYear" (change)="onChangeAcademicYear()"
+                                formControlName="academicYear" placeholder="Academic Year" [(ngModel)]="academicYear">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Graduation <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="graduationDetailArray" bindLabel="graduationTypeVal"
+                                bindValue="graduationType" formControlName="graduationType" placeholder="Education"
+                                (change)="onChangeGraduation()" [(ngModel)]="graduationType">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Department <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="departmentArray" bindLabel="departmentName" bindValue="departmentCode"
+                                formControlName="departmentCode" placeholder="Department" 
+                                (change)="onChangeDepartmentType()" [(ngModel)]="departmentCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Course <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="courseDetailsArray" bindLabel="courseVal" bindValue="courseCode"
+                                formControlName="courseCode" placeholder="Course" (change)="onChangeCourse()"
+                                [(ngModel)]="courseCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Stream <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="streamDetailsArray" bindLabel="streamName" bindValue="streamCode" formControlName="streamCode"
+                                placeholder="Stream" [(ngModel)]="streamCode" (change)="onChangeStream()">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Class <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="yearDetailsArray" bindLabel="yearVal" bindValue="year"
+                                formControlName="year" placeholder="Class" (change)="onChangeClass()"
+                                [(ngModel)]="year" (change)="getPackageName()">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Semester <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="semesterDetailsArray" bindLabel="semesterVal" bindValue="semester"
+                                formControlName="semester" placeholder="Semester"
+                                [(ngModel)]="semester">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Package Name <sup class="text-danger">*</sup></label><br>
+                            <input type="text" class="form-control" formControlName="packageName"
+                                placeholder="Package Name" [(ngModel)]="packageName" maxlength="30"
+                                onkeypress="return (event.key >= 'a' && event.key <= 'z') || (event.key >= 'A' && event.key <= 'Z') || event.key === '-'">
+                        </div>
+                    </div>
+                    <br>
+
+                    <div class="body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="table-responsive table-editable">
+                                    <table class="table  table-responsive-md text-center" style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <th>Fee Name <sup class="text-danger">*</sup></th>
+                                                <th>Fee Amount <sup class="text-danger">*</sup></th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>0</td>
+                                                <td>
+                                                    <ng-select [items]="feeTypeList" bindLabel="text" bindValue="id"
+                                                        [ngModelOptions]="{standalone: true}" placeholder="Fee Name"
+                                                        [(ngModel)]="feePackageObj.feeCode"
+                                                        (change)="getFeeRate($event)" appendTo="body"></ng-select>
+
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control"
+                                                        [(ngModel)]="feePackageObj.rate"
+                                                        [ngModelOptions]="{standalone: true}" placeholder="Fee Amount"
+                                                        maxlength="8" [readonly]="isReadOnly"
+                                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 46">
+                                                </td>
+                                                <td>
+                                                    <div class="col-lg-12">
+                                                        <button type="button" (click)="addFeeItems()"
+                                                            class="btn btn-secondary  btn-sm">
+                                                            <span class="material-symbols-outlined"
+                                                                style="float: left;">
+                                                                add_circle
+                                                            </span></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr *ngFor="let data of feePackagechild; let i=index">
+                                                <td>{{i+1}}</td>
+                                                <td>
+                                                    <ng-select [items]="feeTypeList" bindLabel="text" bindValue="id"
+                                                        [ngModelOptions]="{standalone: true}" placeholder="Fee Name"
+                                                        [(ngModel)]="feePackagechild[i].feeCode" (change)="getchildFeeRate($event,i)" appendTo="body">
+                                                    </ng-select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control"
+                                                        [(ngModel)]="feePackagechild[i].rate" (input)="onChangeRate()"
+                                                        [ngModelOptions]="{standalone: true}" placeholder="Fee Amount" [readonly]="isReadOnly"
+                                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 46">
+                                                </td>
+                                                <td>
+                                                    <div class="col-lg-12">
+                                                        <button type="button"
+                                                            (click)="removeFeeitems(data,i); calculateTotalAmount()"
+                                                            class="btn btn-warning btn-circle btn-sm">
+                                                            <span class="material-symbols-outlined"
+                                                                style="float: left;">
+                                                                delete_forever
+                                                            </span></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-4 col-md-4 col-xs-12">
+                        <label>Total Amount <sup class="text-danger">*</sup></label><br>
+                        <input type="text" class="form-control" [ngModelOptions]="{standalone: true}"
+                            placeholder="Total Amount" [(ngModel)]="totalAmount" readonly>
+                    </div>
+
+                    <div class="card-header">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-6 col-md-4 col-xs-6 text-end">
+                            <button *ngIf="!id" [disabled]="Submitmaster" type="submit" class="btn btn-secondary">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Submit</button>
+                            <button *ngIf="id" type="submit" class="btn btn-secondary">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Update</button> &nbsp;&nbsp;
+                            <button type="reset" class="btn btn-warning" (click)="clearData()">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span>Cancel</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+<!-- <p>my-profile works!</p> -->
+<div style="display: flex;font-family: sofia-pro, sans-serif;">
+    <button class="myProfile-button" (click)="getUserProfile()" data-bs-toggle="modal" data-bs-target="#userProfile">My
+        Profile</button>&nbsp;&nbsp;
+    <button class="Logout-button" (click)="logout()">Log
+        Out</button>
+</div>
+
+
+<!-- modal for profile viewing -->
+
+<div class="modal fade" id="userProfile" role="dialog" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal-dialog modal-xl profile" role="document">
+        <div class="modal-body">
+            <div class="card card-profile">
+                <span>
+                    <img data-bs-dismiss="modal" #closebutton style="margin-top: 2%; margin-left: 91%;cursor: pointer;"
+                        src="assets/images/Close.png">
+                </span>
+
+                <!-- Profile Div -->
+                <div style="display: flex; margin-left: 40px;">
+                    <div class="row">
+                        <div class="card card-imgDiv">
+                            <div style="margin-top: 12px;">
+                                <img src="assets/images/Camera.png">
+                            </div>
+                            <div class="userimageDiv">
+                                <img *ngIf="!userLoginDetails['employeeImage']"
+                                    style="width: 339px; height: 368px; margin-left: -68px; margin-top: -70px;"
+                                    src="assets/images/User_Profile.png" />
+
+                                <img *ngIf="userLoginDetails['employeeImage']"
+                                    style="width: 339px; height: 368px; margin-left: -68px; margin-top: -70px;"
+                                    [src]="userLoginDetails['employeeImage']" alt="User Profile" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details Div -->
+                    <div class="profile-info">
+                        <div class="info-row">
+                            <span class="info-label">
+                                {{ userLoginDetails.userType == 'R0002' ? 'Employee Name' : 'Student Name' }}
+                            </span><br>
+                            <span class="info-value">{{ userLoginDetails['displayName'] }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">
+                                {{ userLoginDetails.userType == 'R0002' ? 'Employee Code' : 'Student Code' }}
+                            </span><br>
+                            <span class="info-value">{{ userLoginDetails['employeeCode'] }}</span>
+                        </div>
+                        <div *ngIf="userLoginDetails['userType'] == 'R0001'" class="info-row">
+                            <span class="info-label">Student Reg ID</span><br>
+                            <span class="info-value">{{ userLoginDetails['stdRegnId'] }}</span>
+                        </div>
+                        <div *ngIf="userLoginDetails['userType'] == 'R0002'" class="info-row">
+                            <span class="info-label">Role Type</span><br>
+                            <span class="info-value">{{ userLoginDetails['empTypeValue'] }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Gender</span><br>
+                            <span class="info-value">{{ userLoginDetails['genderValue'] }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email</span><br>
+                            <span class="info-value">{{ userLoginDetails['emailId'] }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Contact Number</span><br>
+                            <span class="info-value">{{ userLoginDetails['mobileNumber'] }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Department</span><br>
+                            <span class="info-value">{{ userLoginDetails['departmentName'] ||
+                                userLoginDetails['currentDepartment']
+                                }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Date of Joining</span><br>
+                            <span class="info-value">{{ userLoginDetails['dateOfJoining'] }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

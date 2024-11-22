@@ -1,0 +1,224 @@
+.position-relative {
+    position: relative;
+    margin-top: 20px; /* Adjust the value as needed for desired spacing */
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.7); /* White background with transparency */
+    padding: 5px;
+    border-radius: 10px; /* Match the image border radius */
+    width: 80%;
+    text-align: center;
+    margin-left: 30px;
+    margin-bottom: 20px;
+}
+
+.overlay-text {
+    font-size: 1rem;
+    color: #000; /* Black text color */
+}
+
+.auth-wrapper-class {
+    display: flex;
+    flex-grow: 1;
+}
+
+.canvaswhiteBoard {
+  width: 90%;
+  height: 70%;
+  left: 10%;
+}
+
+.canvaswhiteBoard .canvasOptions .canvas_whiteboard_buttons {
+  position: absolute !important;
+  right: 40% !important;
+  color: #fff !important;
+  margin-top: -5% !important;
+}
+
+.canvaswhiteBoard .canvasOptions .canvas-whiteboard-shape-preview-canvas {
+  cursor: pointer;
+  padding-left: 16px;
+}
+
+.canvaswhiteBoard .canvasOptions .canvas_wrapper_div {
+  width: 100%;
+  height: 100%;
+  border: .5px solid transparent;
+}
+
+.phone {
+    width: 585px;
+    height: 90px;
+    margin: 0;
+    display: flex;
+    align-items: flex-end;
+    position: fixed;
+    left: 35%;
+    justify-content: center;
+    bottom: 0;
+  
+    &::before {
+      content: '';
+      position: absolute;
+      width: 84%;
+      height: 0px;
+      bottom: -10px;
+      left: 0;
+      right: 0;
+      margin: auto;
+    }
+  
+    &::after {
+      content: '';
+    }
+  
+    &_content {
+      width: 100%;
+      overflow: hidden;
+      position: absolute;
+    }
+  
+    &_bottom {
+      width: 100%;
+      height: 83px;
+      background: rgba(58, 171, 255, 255);
+      display: flex;
+      justify-content: center;
+      border-radius: 10px;
+    }
+  }
+  
+  .inputClass {
+    display: none;
+  }
+  
+  label {
+    cursor: pointer;
+    display: flex;
+    width: 33%;
+    height: 66px;
+    position: relative;
+    z-index: 2;
+    align-items: center;
+    justify-content: center;
+  
+    >img {
+      width: 32px;
+      top: 0;
+      bottom: -18px;
+      margin: auto;
+      margin-left: 13%;
+      position: absolute;
+      z-index: 3;
+      transition: 200ms 100ms cubic-bezier(.14, -0.08, .74, 1.4);
+    }
+  
+    &::before {
+      content: '';
+      position: absolute;
+    }
+  }
+  
+  .circle {
+    width: 70px;
+    height: 70px;
+    background: #43defd;
+    border: 7.5px solid white;
+    position: absolute;
+    top: 7px;
+    z-index: 1;
+    border-radius: 50%;
+    left: 0;
+    right: -20px;
+    margin: auto;
+    transition: 700ms cubic-bezier(.14, -0.08, .74, 1.4);
+  }
+  
+  .indicator {
+    width: 83px;
+    height: 113px;
+    background-image: linear-gradient(0deg, white, white), linear-gradient(0deg, white,
+        white), linear-gradient(0deg, white, white);
+    background-size: cover;
+    background-position: 0 10px;
+    border-radius: 45%;
+    position: absolute;
+    left: 0;
+    top: -42px;
+    right: -20px;
+    margin: auto;
+    transition: 700ms cubic-bezier(.14, -0.08, .74, 1.4);
+  }
+  
+  #s1 {
+    &:checked {
+      ~[for="s1"]>img {
+        top: -57px;
+      }
+  
+      ~.circle,
+      ~div div .indicator {
+        left: -75%;
+      }
+    }
+  }
+  
+  #s2 {
+    &:checked {
+      ~[for="s2"]>img {
+        top: -57px;
+      }
+  
+      ~.circle,
+      ~div div .indicator {
+        left: -25%;
+      }
+    }
+  }
+  
+  #s3 {
+    &:checked {
+      ~[for="s3"]>img {
+        top: -57px;
+      }
+  
+      ~.circle,
+      ~div div .indicator {
+        left: 25%;
+      }
+    }
+  }
+  
+  #s4 {
+    &:checked {
+      ~[for="s4"]>img {
+        top: -57px;
+      }
+  
+      ~.circle,
+      ~div div .indicator {
+        left: 75%;
+      }
+    }
+  }
+
+  .myProfile-button {
+    height: 40px;
+    width: 110px;
+    color: rgba(12, 62, 159, 1);
+    border-radius: 20px;
+    background-color: #fff;
+    border: 1px solid rgba(12, 62, 159, 1);
+  }
+  
+  .myProfile-button:hover {
+    color: #fff !important;
+    border-radius: 20px;
+    background-color: rgba(12, 62, 159, 1);
+  }
+  

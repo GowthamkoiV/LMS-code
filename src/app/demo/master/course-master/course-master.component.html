@@ -1,0 +1,312 @@
+<!-- <p>course-master works!</p> -->
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h4>Course Master</h4>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary" [routerLink]="['/master/course-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                arrow_left_alt
+                                </span>Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="id" class="card-block">
+                <form [formGroup]="courseForm" (ngSubmit)="updateCourseDetails(courseForm.value)">
+                    <div class="row">
+                        
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Academic Year <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="acdemicYearArray" bindLabel="academicYear" bindValue="academicYear"
+                                formControlName="academicYear" placeholder="Academic Taer" [(ngModel)]="academicYear">
+                            </ng-select>                                
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Graduation Type <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="gdTypeList" bindLabel="text" bindValue="id"
+                                formControlName="graduationType" placeholder="Education" [(ngModel)]="graduationType">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Department <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="departmentlist" bindLabel="text" bindValue="id"
+                                formControlName="departmentCode" placeholder="Department" [(ngModel)]="departmentCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Course <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="courseList" bindLabel="text" bindValue="id" formControlName="courseCode"
+                                placeholder="Course" [(ngModel)]="courseCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Stream <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="subCourseList" bindLabel="text" bindValue="id" formControlName="streamCode"
+                                placeholder="Stream" [(ngModel)]="streamCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Class / Year <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="classList" bindLabel="text" bindValue="id" formControlName="year"
+                                placeholder="Class / Year" [(ngModel)]="year">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Semester <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="semesterList" bindLabel="text" bindValue="id" formControlName="semester"
+                                placeholder="Semester" [(ngModel)]="semester">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Section <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="sectionList" bindLabel="text" bindValue="id" formControlName="section"
+                                placeholder="Section" [(ngModel)]="section">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Subject <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="subjectList" bindLabel="text" bindValue="id"
+                                formControlName="subjectCode" placeholder="Subject" [(ngModel)]="subjectCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>From Date <sup class="text-danger">*</sup></label>
+                            <input type="date" class="form-control" formControlName="fromDate" placeholder="From Date"
+                                [(ngModel)]="fromDate" [min]="getToday()">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>To Date</label>
+                            <input type="date" class="form-control" formControlName="toDate" placeholder="To Date"
+                                [(ngModel)]="toDate" [min]="fromDate" (blur)="validateToDate(this.fromDate,this.toDate)">
+                        </div>
+                    </div>
+
+                    <br>
+
+                    <div class="card-header">
+                        <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12 text-right">
+                            <button type="submit" class="btn btn-secondary" [disabled]="updateCourseMaster">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    update
+                                    </span>Update</button> &nbsp;&nbsp;
+                            <button type="reset" class="btn btn-warning" [routerLink]="['/master/course-list']">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                    </span>Cancel</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- line items for course -->
+
+            <div *ngIf="!id" class="body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive table-editable">
+                            <table class="table  table-responsive-md text-center" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Academic Year <sup class="text-danger">*</sup></th>
+                                        <th>Graduation Type<sup class="text-danger">*</sup></th>
+                                        <th>Department<sup class="text-danger">*</sup></th>
+                                        <th>Course <sup class="text-danger">*</sup></th>
+                                        <th>Stream <sup class="text-danger">*</sup></th>
+                                        <th>Class / Year <sup class="text-danger">*</sup></th>
+                                        <th>Semester <sup class="text-danger">*</sup></th>
+                                        <th>Section <sup class="text-danger">*</sup></th>
+                                        <th>Subject <sup class="text-danger">*</sup></th>
+                                        <th>From Date <sup class="text-danger">*</sup></th>
+                                        <th>To Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>0</td>
+                                        <td>
+                                            <ng-select [items]="acdemicYearArray" bindLabel="academicYear" bindValue="academicYear" (change)="onChangeAcademicYear()"
+                                            [ngModelOptions]="{standalone: true}" placeholder="Academic Year" [(ngModel)]="courseobj.academicYear" appendTo="body">
+                                        </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="gdTypeList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Education"
+                                                [(ngModel)]="courseobj.graduationType" appendTo="body"  (change)="onChangeGraduation()">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="departmentlist" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Department"  style="width: 363px;"
+                                                [(ngModel)]="courseobj.departmentCode" appendTo="body" (change)="onChangeDepartment()">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="courseList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Course"
+                                                [(ngModel)]="courseobj.courseCode" appendTo="body" (change)="onChangeCourse()">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="subCourseList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Stream"
+                                                [(ngModel)]="courseobj.streamCode" appendTo="body"  style="width: 270px;" (change)="onChangeSubCourse()">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="classList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Class / Year"
+                                                [(ngModel)]="courseobj.year" appendTo="body" (change)="onChangeYear()">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="semesterList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Semester"
+                                                [(ngModel)]="courseobj.semester" appendTo="body" (change)="onChangeSemester()">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="sectionList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Section"
+                                                [(ngModel)]="courseobj.section" appendTo="body" (change)="onChangeSection()">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="subjectList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Subject"
+                                                [(ngModel)]="courseobj.subjectCode" appendTo="body"  style="width: 350px;">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <input type="date" class="form-control"
+                                                [ngModelOptions]="{standalone: true}" placeholder="From Date"
+                                                [(ngModel)]="courseobj.fromDate" [min]="getToday()">
+                                        </td>
+                                        <td>
+                                            <input type="date" class="form-control"
+                                                [ngModelOptions]="{standalone: true}" placeholder="To Date"
+                                                [(ngModel)]="courseobj.toDate" [min]="courseobj.fromDate" 
+                                                (blur)="validateToDate(courseobj.fromDate,courseobj.toDate)">
+                                        </td>
+                                        <td>
+                                            <div class="col-lg-12">
+                                                <button type="button" (click)="addcourseItems()"
+                                                class="btn btn-secondary btn-sm">
+                                                <span class="material-symbols-outlined">
+                                                            add_circle
+                                                            </span></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngFor="let data of coursechild;let i=index">
+                                        <td>{{i+1}}</td>
+                                        <td>
+                                            <input type="text" class="form-control"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Academic Year"
+                                                [(ngModel)]="coursechild[i].academicYear" [readonly]="isReadonly">
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="gdTypeList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Education"
+                                                [(ngModel)]="coursechild[i].graduationType" [readonly]="isReadonly">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="departmentlist" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Department"
+                                                [(ngModel)]="coursechild[i].departmentCode" [readonly]="isReadonly">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="courseList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Course"
+                                                [(ngModel)]="coursechild[i].courseCode" [readonly]="isReadonly">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="subCourseList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Stream"
+                                                [(ngModel)]="coursechild[i].streamCode" [readonly]="isReadonly">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="classList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Class"
+                                                [(ngModel)]="coursechild[i].year" [readonly]="isReadonly">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="semesterList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Semester"
+                                                [(ngModel)]="coursechild[i].semester" [readonly]="isReadonly">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="sectionList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Section"
+                                                [(ngModel)]="coursechild[i].section" [readonly]="isReadonly">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="subjectList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Subject"
+                                                [(ngModel)]="coursechild[i].subjectCode" [readonly]="isReadonly"> 
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <input type="date" class="form-control"
+                                                [ngModelOptions]="{standalone: true}" placeholder="From Date" [readOnly]="isReadonly"
+                                                [(ngModel)]="coursechild[i].fromDate" [min]="getToday()" onkeydown="return false">
+                                        </td>
+                                        <td>
+                                            <input type="date" class="form-control"
+                                                [ngModelOptions]="{standalone: true}" placeholder="To Date" [readOnly]="isReadonly"
+                                                [(ngModel)]="coursechild[i].toDate" [min]="getToday()" onkeydown="return false">
+                                        </td>
+                                        <td>
+                                            <div class="col-lg-12">
+                                                <button type="button" (click)="removecourseitems(i)"
+                                                    class="btn btn-warning btn-circle btn-sm">
+                                                        <span class="material-symbols-outlined">
+                                                            delete_forever
+                                                            </span></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div *ngIf="!id" class="card-header">
+                <div class="row text-right">
+                    <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12 text-right">
+                        <button *ngIf="!id" type="submit" class="btn btn-secondary"
+                            (click)="onSubmit()"  [disabled]="submitCourseMaster">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                done_all
+                                </span>Submit</button> &nbsp;&nbsp;
+                        <!-- <button *ngIf="id" type="submit" class="btn btn-primary btn-round">Update</button> -->
+                        <button *ngIf="!id" type="reset" class="btn btn-warning" (click)="onclick()"[routerLink]="['/master/course-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                cancel
+                                </span>Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>

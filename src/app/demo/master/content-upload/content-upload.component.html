@@ -1,0 +1,63 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h4>Content Upload</h4>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary" [routerLink]="['/master/syllabus-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                arrow_left_alt
+                            </span>Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-block">
+                <div class="row">
+                    <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Course <sup class="text-danger">*</sup></label>
+                        <ng-select [items]="courseDetailsArray" bindLabel="applicationCodeDesc"
+                            bindValue="applicationCode" placeholder="Course" [(ngModel)]="courseCode">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Class <sup class="text-danger">*</sup></label>
+                        <ng-select [items]="classListArray" bindLabel="applicationCodeDesc" bindValue="applicationCode"
+                            placeholder="Class" [(ngModel)]="class">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Subject <sup class="text-danger">*</sup></label>
+                        <ng-select [items]="subjectListArray" bindLabel="applicationCodeDesc"
+                            bindValue="applicationCode" placeholder="subject" [(ngModel)]="subjectCode">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Secret Key <sup class="text-danger">*</sup></label>
+                        <input type="text" class="form-control" [(ngModel)]="encryptionKey" placeholder="Mac Address"
+                            maxlength="50">
+                    </div>
+                </div>
+                <div class="row">
+                    <table>
+                        <thead class="table table-hover">
+                            <tr>
+                                <th>Chapter Name</th>
+                                <th>Thumbnail Image</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

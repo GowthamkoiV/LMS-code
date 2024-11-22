@@ -1,0 +1,82 @@
+.myProfile-button {
+  height: 40px;
+  width: 110px;
+  color: rgba(12, 62, 159, 1);
+  border-radius: 20px;
+  background-color: #fff;
+  border: 1px solid rgba(12, 62, 159, 1);
+}
+
+.myProfile-button:hover {
+  color: #fff !important;
+  border-radius: 20px;
+  background-color: rgba(12, 62, 159, 1);
+}
+
+.Logout-button {
+  height: 40px;
+  width: 110px;
+  color: rgba(4, 251, 245, 1);
+  border-radius: 20px;
+  background-color: #fff;
+  border: 1px solid rgba(4, 251, 245, 1);
+}
+
+.Logout-button:hover {
+  color: #fff;
+  border-radius: 20px;
+  background-color: rgba(4, 251, 245, 1);
+}
+
+.profile {
+  margin-left:55px;
+  width: 95%;
+  max-width: 95%;
+  height:90%;
+  background-color: rgba(88, 130, 193, 0.25);
+  backdrop-filter: blur(14px);
+  border-radius: 30px;
+}
+
+.profile-content {
+  padding-top: 15%;
+  width: 50%;
+  height: 50%;
+  background-color: #fff;
+}
+
+.card-imgDiv {
+  width: 400px; 
+  height: 85% !important;
+  background-color: rgba(183, 120, 140, 1); 
+  margin-top: 4%;
+  margin-left: 9%;
+  border-radius: 0px;
+}
+
+.userimageDiv {
+  width: 250px;
+  height: 250px;
+  margin-top: 125px;
+  margin-left: 85px;
+}
+
+.profile-info {
+  padding: 80px;
+  padding-top: 2px;
+}
+
+.info-row {
+  padding: 5px 0;
+  line-height: 28px;
+}
+
+.info-label {
+  font-weight: bold;
+  color: #333;
+  font-size: larger;
+}
+
+.info-value {
+  color: #555;
+}

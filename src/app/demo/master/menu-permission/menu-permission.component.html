@@ -1,0 +1,169 @@
+<!-- <p>menu-permission works!</p> -->
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <form [formGroup]="PermissionForm">
+                <div class="card-header">
+                    <h5>Menu Permission</h5>
+                </div>
+
+                <div class="card-block">
+                    <div class="row">
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>User Type</label><span style="color: #bb1b1b">*</span><br>
+                            <ng-select [items]="userList" bindLabel="applicationCodeDesc" bindValue="applicationCode" formControlName="userType"
+                                placeholder="User Type" [(ngModel)]="userType">
+                            </ng-select>
+                        </div>
+
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Organisation</label><span style="color: #bb1b1b">*</span>
+                            <ng-select [items]="orgNameList" bindLabel="text" bindValue="id"
+                                formControlName="organisationName" placeholder="Organisation"
+                                (change)="onChangeOrganization($event, 'organisationName')"
+                                [(ngModel)]="organisationName">
+                            </ng-select>
+                        </div>
+
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Group</label><span style="color: #bb1b1b">*</span>
+                            <ng-select [items]="listOfGroupArray" bindLabel="groupName" bindValue="id" formControlName="groupName"
+                            (change)="getgroupList($event)"
+                                placeholder="Group" [(ngModel)]="groupName">
+                            </ng-select>
+                        </div>
+
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Institution ID</label><span style="color: #bb1b1b">*</span>
+                            <ng-select [items]="bussinessList" bindLabel="text" bindValue="id"
+                                formControlName="businessName" placeholder="Institution" [(ngModel)]="businessName">
+                            </ng-select>
+                        </div>
+
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Menu List <span style="color: #bb1b1b">*</span></label>
+                            <ng-select [items]="menuList" bindLabel="menuName" bindValue="id" formControlName="menuName"
+                                placeholder="Menu" [(ngModel)]="menuName" (change)="getPagesList($event.id)">
+                            </ng-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12" *ngIf="this.menuName">
+                    <br><br>
+
+                    <table class="table table-bordered text-center">
+                        <thead>
+                            <tr class="pageshead">
+                                <th>Pages</th>
+                                <th>Add</th>
+                                <th>Edit</th>
+                                <th>View</th>
+                                <th>Delete</th>
+                                <th>Print</th>
+                                <th>Authorized</th>
+                                <th>Active Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of pagesList; let i = index;">
+
+                                <td>{{item.pageName}}</td>
+
+                                <td>
+                                    <label class="switchs switchs-flat">
+                                        <input class="switchs-input" type="checkbox" name="add" id="Add_Perm"
+                                            [ngModelOptions]="{standalone: true}"
+                                            checked="{{pagesList[i].AddCheck}}"
+                                            [(ngModel)]="pagesList[i].AddCheck">
+                                        <span class="switchs-label" data-on="Yes" data-off="No"></span>
+                                        <span class="switchs-handle"></span>
+                                    </label>
+                                </td>
+                                <td>
+
+                                    <label class="switchs switchs-flat">
+                                        <input class="switchs-input" type="checkbox" name="edit"
+                                            checked="{{pagesList[i].EditCheck}}"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [(ngModel)]="pagesList[i].EditCheck">
+                                        <span class="switchs-label" data-on="Yes" data-off="No"></span>
+                                        <span class="switchs-handle"></span>
+                                    </label>
+                                </td>
+                                <td>
+
+                                    <label class="switchs switchs-flat">
+                                        <input class="switchs-input" type="checkbox" name="view"
+                                            checked="{{pagesList[i].ViewCheck}}"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [(ngModel)]="pagesList[i].ViewCheck">
+                                        <span class="switchs-label" data-on="Yes" data-off="No"></span>
+                                        <span class="switchs-handle"></span>
+                                    </label>
+                                </td>
+                                <td>
+
+                                    <label class="switchs switchs-flat">
+                                        <input class="switchs-input" type="checkbox" name="delete"
+                                            checked="{{pagesList[i].DeleteCheck}}"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [(ngModel)]="pagesList[i].DeleteCheck">
+                                        <span class="switchs-label" data-on="Yes" data-off="No"></span>
+                                        <span class="switchs-handle"></span>
+                                    </label>
+                                </td>
+                                <td>
+
+                                    <label class="switchs switchs-flat">
+                                        <input class="switchs-input" type="checkbox" name="print"
+                                            checked="{{pagesList[i].PrintCheck}}"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [(ngModel)]="pagesList[i].PrintCheck">
+                                        <span class="switchs-label" data-on="Yes" data-off="No"></span>
+                                        <span class="switchs-handle"></span>
+                                    </label>
+                                </td>
+
+                                <td>
+
+                                    <label class="switchs switchs-flat">
+                                        <input class="switchs-input" type="checkbox" name="print"
+                                            checked="{{pagesList[i].isAuthorized}}"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [(ngModel)]="pagesList[i].isAuthorized">
+                                        <span class="switchs-label" data-on="Yes" data-off="No"></span>
+                                        <span class="switchs-handle"></span>
+                                    </label>
+                                </td>
+                                <td>
+
+                                    <label class="switchs switchs-flat">
+                                        <input class="switchs-input" type="checkbox" name="isActive"
+                                            checked="{{pagesList[i].isActiveCheck}}"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [(ngModel)]="pagesList[i].isActiveCheck">
+                                        <span class="switchs-label" data-on="Yes" data-off="No"></span>
+                                        <span class="switchs-handle"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+                <div class="card-header">
+                    <div class="row text-right">
+                        <div class="form-group col-lg-11 col-xl-11 col-sm-6 col-md-4 col-xs-6 text-end">
+                            <button *ngIf="performUserPermission.isAuthorized== 1 || newArray.isSuperAdmin == 1 || newArray.isAuthorized== 1" type="button" (click)="addPermission()" class="btn btn-secondary btn-round" [disabled]="submitPermissionButton">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    how_to_reg
+                                    </span> Permission</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

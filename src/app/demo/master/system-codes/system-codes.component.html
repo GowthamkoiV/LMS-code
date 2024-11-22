@@ -1,0 +1,339 @@
+<!-- <p>system-code works!</p> -->
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            
+            <form [formGroup]="SystemCodeListForm" class="p-0">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                            <h4>System Codes</h4>
+                        </div>
+                        
+                        <div *ngIf="performUserPermission.add == 1 || newArray.isSuperAdmin == 1"
+                        class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
+                        data-bs-target="#systemCode" (click)="onClick()">
+                        <span class="material-symbols-outlined" style="float: left;">
+                                        add_circle
+                                    </span> Add
+                                </button>
+                            </div>
+                            <!-- <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                                <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" 
+                                data-bs-target="#systemCode" (click)="onClick()">
+                                 <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                                 data-bs-target="#systemCode" (click)="onClick()">  
+                                    <span class="material-symbols-outlined" style="float: left;"> 
+                                        add_circle</span> 
+                                        Add
+                                    </button>
+                                </div> -->
+                            </div>
+                        </div>
+                        
+                        <div class="card-body">
+                    <div class="row">
+                        <!-- <div class="col-lg-7  col-md-7 col-sm-12 text-right">
+                            <button class="btn btn-outline btn-primary btn-round " (click)="exportTableData()"> <i
+                                    class="zmdi zmdi-file"></i> PDF</button>
+                            <button class="btn btn-outline btn-primary btn-round " (click)="exportTableData1()"> <i
+                                    class="zmdi zmdi-file-text"></i> Excel</button>
+                        </div> -->
+    
+                        <div class="col-lg-12 col-sm-12 col-xl-12 col-md-12 col-xs-12">
+                            <div class="col-lg-50 col-md-50 col-sm-50">
+                                <div class="tab-content m-t-10">
+                                    <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" #datatableObject
+                                        id="systemcodes" class="table table-striped row-border hover"
+                                        style="border-color: mediumpurple; width: 100% !important;">
+                                        <tfoot>
+                                            <tr>
+                                                <ng-container *ngFor="
+                                              let columnData of dataTableColomnDef;
+                                              let i = index">
+                                                    <th>
+                                                        <ng-container *ngIf="i !== 0 && i !==3">
+                                                            <input type="text" [placeholder]="'Search ' + columnData.title"
+                                                                [name]="'search-' + columnData.data" /></ng-container>
+                                                    </th>
+                                                </ng-container>
+                                            </tr>
+                                        </tfoot>
+                                        <td>
+                                            <div *ngIf="showContextMenu" style="position: absolute; background: white; z-index: 1;"
+                                            [style.top.px]="yPos" [style.left.px]="xPos">
+                                            <!-- Dropdown content goes here -->
+                                            <!-- <button type="button" data-bs-toggle="modal" data-bs-target="#systemCode" class="btn"
+                                        [routerLink]="['/master/course-master']"
+                                        [queryParams]="{id:tableElementData.id, courseCode: tableElementData.courseCode}">
+                                        Edit</button> -->
+                                            <button type="button" *ngIf="performUserPermission.edit == 1 || newArray.isSuperAdmin == 1"
+                                                class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#systemCode"
+                                                (click)="editDetails(tableElementData)">
+                                                <span class="material-symbols-outlined" style="float: left;">
+                                                    edit
+                                                </span>Edit</button>
+        
+                                        </div>
+                                        </td>
+                                    </table>
+                                    
+    
+    
+                                    <!-- <div *ngIf="showContextMenu" style="position: absolute; background: white;"
+                                        [style.top.px]="yPos" [style.left.px]="xPos">
+                                         Dropdown content goes here 
+    
+                                        <button type="button" data-bs-toggle="modal" data-bs-target="#systemCode"
+                                            (click)="editDetails(tableElementData)" class="btn">
+                                            Edit</button>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- model to adding system codes and application codes -->
+
+<div class="modal fade" id="systemCode" tabindex="-1" role="dialog" aria-bs-hidden="true" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="model-title">System Codes</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" #closebutton></button>
+            </div>
+
+            <div class="modal-body">
+                <form [formGroup]="SystemCodesForm" (ngSubmit)="submitSystemCodesForm(SystemCodesForm.value)">
+                    <div class="col-lg-12">
+
+                        <div class="row">   
+                            <div *ngIf="id" class="form-group col-xl-3 col-lg-3 col-sm-8 col-md-3 col-xs-8">
+                                <label><strong>System Code</strong></label>
+                                <input type="text" class="form-control" placeholder="System Code"
+                                    [ngModelOptions]="{standalone: true}" [(ngModel)]="codeType" readonly>
+                            </div>
+                            <div class="form-group col-xl-3 col-lg-3 col-sm-8 col-md-3 col-xs-8">
+                                <label><strong>Code Description</strong><sup class="text-danger">*</sup></label>
+                                <input type="text" class="form-control" placeholder="Description"
+                                    onkeypress="return /[a-zA-Z0-9\s-]/.test(event.key)" formControlName="codeTypeDesc"
+                                    [(ngModel)]="codeTypeDesc" maxlength="25">
+                            </div>
+                            <div class="form-group col-xl-3 col-lg-3 col-sm-8 col-md-3 col-xs-8">
+                                <label><strong>Code Id</strong><sup class="text-danger">*</sup></label>
+                                <input *ngIf="!id" type="text" class="form-control" placeholder="Code Id"
+                                    formControlName="codeId" [(ngModel)]="codeId" (change)="selCheckCode($event)"
+                                    (input)="onInputChange($event)" maxlength="4"
+                                    onkeypress="return /[a-zA-Z0-9\s-]/.test(event.key)">
+
+                                <input *ngIf="id" class="form-control" placeholder="Code Id" formControlName="codeId"
+                                    [(ngModel)]="codeId" readonly>
+                            </div>
+
+                            <br>
+                            <br>
+                            <br>
+                            <br>
+                            <h5>Application Codes</h5>
+                            <div class="body">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="table-responsive table-editable">
+                                            <table class="table  table-responsive-md text-center" style="width:100% ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>S.No</th>
+                                                        <th>Application Code <sup class="text-danger">*</sup></th>
+                                                        <th>Application Description <sup class="text-danger">*</sup>
+                                                        </th>
+                                                        <th>Default Status</th>
+                                                        <th *ngIf="id">Status</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+
+                                                    <tr>
+                                                        <td>0</td>
+                                                        <td>
+                                                            <input type="text" class="form-control"
+                                                                placeholder="Application Code" maxlength="10"
+                                                                [ngModelOptions]="{standalone: true}"
+                                                                onkeypress="return /[a-zA-Z0-9\s-]/.test(event.key)"
+                                                                [(ngModel)]="applicationDetails.applicationCode"
+                                                                (change)="validaApplicationCode($event)">
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" class="form-control"
+                                                                placeholder="Application Description"
+                                                                [ngModelOptions]="{standalone: true}" maxlength="50"
+                                                                onkeypress="return /[a-zA-Z0-9\s-]/.test(event.key) || event.charCode === 32"
+                                                                [(ngModel)]="applicationDetails.applicationCodeDesc">
+                                                        </td>
+                                                        <td>
+                                                            <label class="form-check form-switch">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    [(ngModel)]="applicationDetails.defaultStatus"
+                                                                    id="defalutState" [checked]="activeDefaultStatus" (click)="checkDefaultStatus()"
+                                                                    [ngModelOptions]="{standalone: true}" style="margin-left: 23%;">
+                                                                <span class="switch-label" data-on="Yes"
+                                                                    data-off="No"></span>
+                                                            </label>
+                                                        </td>
+                                                        <td *ngIf="id">
+                                                            <label class="form-check form-switch">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    [(ngModel)]="applicationDetails.status"
+                                                                    id="defalutState" [checked]="activeDefaultStatus"
+                                                                    [ngModelOptions]="{standalone: true}">
+                                                                <span class="switch-label" data-on="Yes"
+                                                                    data-off="No"></span>
+                                                            </label>
+                                                        </td>
+                                                        <td *ngIf="!id">
+                                                            <div class="col-lg-12">
+                                                                <button type="button" (click)="addappItems()"
+                                                                    class="btn btn-primary btn-sm">
+                                                                    <span class="material-symbols-outlined"
+                                                                        style="float: left;">
+                                                                        add_circle
+                                                                    </span>add</button>
+
+
+                                                            </div>
+                                                        </td>
+
+
+
+                                                        <!-- <div class="col-lg-12">
+                                                                <button type="button" (click)="addappItems()"
+                                                                    class="btn btn-secondary btn-sm"><i
+                                                                        class="zmdi zmdi-plus"></i>add</button>
+                                                            </div> -->
+
+                                                        <td *ngIf="id">
+                                                            <div class="col-lg-12">
+                                                                <button type="button" (click)="addappItems()"
+                                                                    class="btn btn-primary btn-sm">
+                                                                    <span class="material-symbols-outlined"
+                                                                        style="float: left;">
+                                                                        add_circle
+                                                                    </span>add</button>
+
+
+                                                            </div>
+
+                                                            <!-- <div class="col-lg-12">
+                                                                <button type="button" (click)="addAppCode()"
+                                                                    class="btn btn-secondary btn-sm">
+                                                                        class="zmdi zmdi-plus">  <span class="material-symbols-outlined" style="float: left;">
+                                                                            add_circle
+                                                                            </span> Add</button>
+                                                            </div> -->
+                                                        </td>
+                                                    </tr>
+
+                                                    <tr *ngFor="let list of children; let i=index">
+                                                        <td>{{i+1}}</td>
+                                                        <td>
+                                                            <input type="text" [readOnly]="isReadonly"
+                                                                class="form-control" placeholder="Application Code"
+                                                                maxlength="10" [ngModelOptions]="{standalone: true}"
+                                                                onkeypress="return /[a-zA-Z0-9]/.test(event.key)"
+                                                                [(ngModel)]="children[i].applicationCode">
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" class="form-control"
+                                                                placeholder="Application Description" maxlength="50"
+                                                                [ngModelOptions]="{standalone: true}"
+                                                                onkeypress="return /[a-zA-Z0-9]/.test(event.key) || event.charCode === 32"
+                                                                [(ngModel)]="children[i].applicationCodeDesc">
+                                                        </td>
+                                                            <td>
+                                                                <label class="form-check form-switch">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        [(ngModel)]="children[i].defaultStatus"
+                                                                        id="defalutState" [checked]="activeDefaultStatus" (click)="checkDefaultStatus()"
+                                                                        [ngModelOptions]="{standalone: true}"  style="margin-left: 23%;" [disabled]="isReadonlyDefault">
+                                                                    <span class="switch-label" data-on="Yes"
+                                                                        data-off="No"></span>
+                                                                </label>
+                                                            </td>
+                                                        <td *ngIf="id">
+                                                            <label class="form-check form-switch">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    [(ngModel)]="children[i].status" id="defalutState"
+                                                                    [ngModelOptions]="{standalone: true}"
+                                                                    (click)="systemCodeActiveStatus(list,$event)">
+                                                                <span class="switch-label" data-on="Yes"
+                                                                    data-off="No"></span>
+                                                            </label>
+                                                        </td>
+                                                        <td>
+                                                            <div *ngIf="!id" class="col-lg-12">
+                                                                <button type="button" (click)="removeappitems(i)"
+                                                                    class="btn btn-warning btn-circle btn-sm">
+                                                                    <span class="material-symbols-outlined"
+                                                                        style="float: left;">
+                                                                        delete_forever
+                                                                    </span>remove</button>
+                                                            </div>
+                                                            <div *ngIf="id">
+                                                                <button type="button" (click)="updateSystemCode(list)"
+                                                                    class="btn btn-secondary btn-round">
+                                                                    <span class="material-symbols-outlined"
+                                                                        style="float: left;">
+                                                                        update
+                                                                    </span>Update</button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="!id" class="modal-footer">
+                        <div class="col-xl-12 col-lg-12 col-sm-12 col-md-12 col-xs-12 text-right">
+                            <button type="submit" class="btn btn-secondary" style="margin-right: 5px;"
+                                [disabled]="submitSystemCodeButton" id="closeModal">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Submit &nbsp;&nbsp;
+                            </button>
+                            <!-- <i class="zmdi zmdi-card-sd"></i> Submit</button> -->
+                            <button type="button" data-bs-dismiss="modal" class="btn btn-warning" (click)="onClick()"><i
+                                    class="zmdi zmdi-close-circle"> </i>
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span>Cancel</button>
+
+                            <!-- <button type="button" data-bs-dismiss="modal" class="btn btn-secondary btn-simple btn-round"
+                                (click)="onClick()"><i class="zmdi zmdi-close-circle"></i> Cancel</button> -->
+                        </div>
+                    </div>
+                </form>
+            </div><!-- modal-body -->
+        </div>
+    </div>
+</div>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+
+<!-- model for system codes ends nd application codes 
+<div class="row text-right">
+    <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12 text-right">
+        <button *ngIf="!id" type="submit" class="btn btn-secondary"
+            (click)="onSubmit()">
+            <span class="material-symbols-outlined" style="float: left;">
+                done_all
+                </span>Submit</button> &nbsp;&nbsp;-->

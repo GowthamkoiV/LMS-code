@@ -1,0 +1,82 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <form [formGroup]="courceDetailForm" (ngSubmit)="onSubmitCourse(courceDetailForm.value)">
+                <!-- <div class="card-header">
+                    <h5>Course Details</h5>
+                </div>
+                <div class="card-block">
+                    <div class="row">
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label for="">Academic year</label>
+                            <ng-select [items]="cars" bindLabel="name" bindValue="id" placeholder="Select Academic year"
+                                formControlName="academicYear" [(ngModel)]="academicYear"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label for="">Course</label>
+                            <ng-select [items]="cars" bindLabel="name" bindValue="id" placeholder="Select Course"
+                                [searchable]="true" formControlName="course" [(ngModel)]="course"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label for="">Class</label>
+                            <ng-select [items]="cars" bindLabel="name" bindValue="id" placeholder="Select Class"
+                                [searchable]="true" formControlName="class" [(ngModel)]="class"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label for="">Semester</label>
+                            <ng-select [items]="cars" bindLabel="name" bindValue="id" placeholder="Select Semester"
+                                [searchable]="true" formControlName="semester" [(ngModel)]="semester"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label for="">Section</label>
+                            <ng-select [items]="cars" bindLabel="name" bindValue="id" placeholder="Select Section"
+                                [searchable]="true" formControlName="section" [(ngModel)]="section"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label for="">Subject</label>
+                            <ng-select [items]="cars" bindLabel="name" bindValue="id" placeholder="Select Subject"
+                                [searchable]="true" formControlName="subject" [(ngModel)]="subject"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label for="">Chapter</label>
+                            <ng-select [items]="cars" bindLabel="name" bindValue="id" placeholder="Select Chapter"
+                                [searchable]="true" formControlName="chapter" [(ngModel)]="chapter"></ng-select>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="card-header">
+                    <h5>Chapter Details</h5>
+                </div>
+                <div class="card-block">
+                    <div class="row">
+                        <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <h5><b><u>Chapters</u></b></h5>
+                            <div class="row" style="border-right: 1px solid #e1d8f1 ;">
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12"
+                                    *ngFor="let data of chapters;let i=index">
+                                    <button type="button" class="btn btn-default" (click)="onClickVideo(data.name)">
+                                      {{i+1}}  {{data.name}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                            <video *ngIf="videoPath" controls controlsList="nodownload" style="width: 100%;"
+                                #videoPlayer >
+                                <source src="/lms-video/{{videoPath}}" type="video/mp4" (contextmenu)="preventContextMenu($event)">
+                            </video>
+                        </div><br>
+                        <button *ngIf="videoPath" type="button" class="btn btn-primary" (click)="onClickScreenshot()">Capture</button>
+                    </div>
+                    <div class="row">
+                        <div>
+                            <!-- <img *ngIf="screenshotUrl"  [src]="screenshotUrl" alt="Captured Screenshot" width="100%"> -->
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

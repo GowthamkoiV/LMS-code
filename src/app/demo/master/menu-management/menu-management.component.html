@@ -1,0 +1,258 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h5>Menu Management</h5>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary "
+                        [routerLink]="['/master/menu-creation-list']">
+                        <span class="material-symbols-outlined" style="float: left;">
+                            arrow_left_alt
+                            </span>Back
+                        
+                    </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                <button type="button" class="btn btn-secondary" [routerLink]="['/master/course-list']">
+                    <span class="material-symbols-outlined" style="float: left;">
+                        arrow_left_alt
+                        </span>Back
+                </button>
+            </div> -->
+
+            <div class="card-block">
+                <form [formGroup]="PageSettingsForm">
+                <div class="row">
+                    <div class="body">
+                            <div class="row">
+                                <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12 p-0">
+                                    <div class="row">
+                                        <div class="col-lg-12 text-right">
+
+                                        </div>
+                                        <div class="form-group col-lg-4 col-xl-3 col-sm-4 col-md-4 col-xs-12">
+                                            <label>Main menu <span style="color: #BB1B1B">*</span></label>
+                                            <!-- <ng-select [data]="mainMenuList" [(ngModel)]="mainMenu"
+                                                    formControlName="mainMenu" (valueChanged)="selMainMenu($event)"
+                                                    [placeholder]="'Main menu'">
+                                                </ng-select> -->
+                                            <input class="form-control"type="text" list="id" placeholder="Main Menu" maxlength="100" 
+                                            [(ngModel)]="mainMenu"  (change)="getSubMeniList()" 
+                                                [readonly]="disableforEdit" formControlName="mainMenu"                              
+                                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                                            <datalist id="id">
+                                                <option *ngFor="let s of mainMenuArray">{{s.menuName}}
+                                                </option>
+                                            </datalist> 
+
+                                            <small
+                                                *ngIf="PageSettingsForm.controls['mainMenu'].hasError('required')&&(PageSettingsForm.controls['mainMenu'].touched ||PageSettingsForm.controls['mainMenu'].dirty)"
+                                                class="text-danger">Main Menu Required</small>
+                                        </div>
+                                        <div class="form-group col-lg-4 col-xl-3 col-sm-4 col-md-4 col-xs-12">
+                                            <label>Sub menu</label>
+                                            <!-- <ng-select [data]="subMenuList" [(ngModel)]="subMenu"
+                                                    formControlName="subMenu" (valueChanged)="selSubMenu($event)"
+                                                    [placeholder]="'Sub menu'">
+                                                </ng-select> -->
+                                            <input class="form-control" type="text" list="submenuid" placeholder="Sub Menu" maxlength="100"
+                                                [(ngModel)]="subMenu" (change)="getTailMenuList()" formControlName="subMenu"
+                                                [readonly]="disableforEdit" onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                                             <datalist id="submenuid">
+                                                <option *ngFor="let a of subMenuArray">{{a.subMenuName}}
+                                                </option>
+                                            </datalist> 
+                                            <small
+                                                *ngIf="PageSettingsForm.controls['subMenu'].hasError('required')&&(PageSettingsForm.controls['subMenu'].touched ||PageSettingsForm.controls['subMenu'].dirty)"
+                                                class="text-danger">Sub Menu Required</small>
+                                        </div>
+                                        <div class="form-group col-lg-4 col-xl-3 col-sm-4 col-md-4 col-xs-12">
+                                            <label>Tail menu</label>
+                                            <!-- <ng-select [data]="tailMenuList" [(ngModel)]="tailMenu"
+                                                    formControlName="tailMenu" (valueChanged)="selTailMenu($event)"
+                                                    [placeholder]="'Tail menu'">
+                                                </ng-select> -->
+                                            <input class="form-control" type="text" placeholder="Tail Menu" maxlength="100"
+                                                [(ngModel)]="tailMenu" list="tailManuId" formControlName="tailMenu"
+                                                [readonly]="disableforEdit" onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                                            <datalist id="tailManuId">
+                                                <option *ngFor="let b of tailManuArray">{{b.tailMenuName}}
+                                                </option>
+                                            </datalist>
+                                            <small
+                                                *ngIf="PageSettingsForm.controls['tailMenu'].hasError('required')&&(PageSettingsForm.controls['tailMenu'].touched ||PageSettingsForm.controls['tailMenu'].dirty)"
+                                                class="text-danger">Tail Menu Required</small>
+                                        </div>
+                                        <div class="form-group col-lg-3 col-xl-3 col-sm-4 col-md-4 col-xs-12">
+                                            <label>Page name <span style="color: #BB1B1B">*</span></label>
+                                            <input type="text" id=" "  [(ngModel)]="pageDesc" formControlName="pageDesc"
+                                                class="form-control pageDesc" placeholder="Enter page Name" maxlength="100"
+                                                onkeypress='return (event.charCode == 32) ||(event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91)'>
+                                            <small
+                                                *ngIf="PageSettingsForm.controls['pageDesc'].hasError('required')&&(PageSettingsForm.controls['pageDesc'].touched ||PageSettingsForm.controls['pageDesc'].dirty)"
+                                                class="text-danger">Page Name Required</small>
+                                        </div>
+                                        <div class="form-group col-lg-3 col-xl-3 col-sm-4 col-md-4 col-xs-12">
+                                            <label>Url <span style="color: #BB1B1B">*</span></label>
+                                            <input type="text"  onkeypress="return /[a-zA-Z0-9\s\/-]/.test(event.key)"
+                                             id=" "  [(ngModel)]="pageUrl" formControlName="pageUrl"
+                                                class="form-control pageUrl" placeholder="Enter url" >
+                                            <small
+                                                *ngIf="PageSettingsForm.controls['pageUrl'].hasError('required')&&(PageSettingsForm.controls['pageUrl'].touched ||PageSettingsForm.controls['pageUrl'].dirty)"
+                                                class="text-danger">Url Required</small>
+                                        </div>
+                                        <div class="form-group col-lg-3 col-xl-3 col-sm-4 col-md-4 col-xs-12">
+                                            <label>Title <span style="color: #BB1B1B">*</span></label>
+                                            <input type="text" id=" " 
+                                                [(ngModel)]="pageTitle" class="form-control pageTitle "
+                                                placeholder="Enter title" maxlength="100" formControlName="pageTitle"
+                                                onkeypress='return (event.charCode == 32) ||(event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91)'>
+                                            <small
+                                                *ngIf="PageSettingsForm.controls['pageTitle'].hasError('required')&&(PageSettingsForm.controls['pageTitle'].touched ||PageSettingsForm.controls['pageTitle'].dirty)"
+                                                class="text-danger">Title Required</small>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <br>
+                            <br>
+                            <!-- <div>
+                                <label>
+                                    <h6>Menu Link</h6>
+                                </label>
+                            </div>
+                            <div class="body">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="table-responsive table-editable" style="overflow-y: auto;">
+                                            <table class="table  table-responsive-md text-center" style="width:100% ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>SL.No</th>
+                                                        <th>Organization ID</th>
+                                                        <th>Group ID</th>
+                                                        <th>Institution ID</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>0</td>
+                                                        <td>
+
+                                                            <ng-select [items]="organId" bindLabel="name" bindValue="id"
+                                                                [(ngModel)]="MenuArrayObj.organisationName"
+                                                                [ngModelOptions]="{standalone: true}"
+                                                                [disabled]="disableforEdit"></ng-select>
+                                                        </td>
+                                                        <td>
+                                                            <ng-select [items]="groupId" bindLabel="name" bindValue="id"
+                                                                [(ngModel)]="MenuArrayObj.groupName"
+                                                                [ngModelOptions]="{standalone: true}"
+                                                                [disabled]="disableforEdit"></ng-select>
+
+                                                        </td>
+                                                        <td>
+                                                            <ng-select [items]="InstitutionId" bindLabel="name"
+                                                                bindValue="id" [ngModelOptions]="{standalone: true}"
+                                                                [(ngModel)]="MenuArrayObj.businessName"
+                                                                [disabled]="disableforEdit"></ng-select>
+                                                        </td>
+                                                        <td>
+                                                            <div class="col-lg-12">
+                                                                <button type="button" (click)="add()"
+                                                                    class="btn btn-primary btn-circle btn-sm"><i
+                                                                        class="zmdi zmdi-plus"></i>add</button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr *ngFor="let data of MenuArray;let i=index">
+                                                        <td>{{i+1}}</td>
+                                                        <td>
+
+                                                            {{data.organisationNameValue}}
+                                                        </td>
+                                                        <td>
+                                                            {{data.groupNameValue}}
+
+                                                        </td>
+                                                        <td>
+                                                            {{data.businessNameValue}}
+                                                        </td>
+
+
+                                                        <td>
+                                                            <button type="button" (click)="remove(i)"
+                                                                class="btn btn-danger btn-circle btn-sm"><i
+                                                                    class="zmdi zmdi-delete"></i>remove</button>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <!-- <div class="card">
+                                </div> -->
+                            <!-- [disabled]="!PageSettingsForm.valid" -->
+
+                            <div class="row">
+                                <div class="col-sm-12 text-right">
+                                    <button *ngIf="!id" type="button" (click)="submitPageSettingsForm()" class="btn btn-secondary btn-round" [disabled]="submitMenuManagementButton"><i
+                                            class="zmdi zmdi-card-sd" ></i>
+                                            <span class="material-symbols-outlined" style="float: left;">
+                                                done_all
+                                                </span>Submit &nbsp;
+                                    </button>
+                                    <button *ngIf="id" type="button" (click)="submitPageSettingsForm()" class="btn btn-warning btn-round" [disabled]="updateMenuManagementButton"><i
+                                            class="zmdi zmdi-card-sd"></i>
+                                        Update</button> &nbsp;&nbsp;
+                                    <button type="reset" (click)="onCancel()"
+                                        class="btn btn-warning btn-round btn-simple"><i
+                                            class="zmdi zmdi-close-circle"></i> 
+                                            <span class="material-symbols-outlined" style="float: left;">
+                                                cancel
+                                                </span>Cancel</button>
+                                </div>
+                            </div>
+
+                            <!-- <div class="col-xl-12 col-lg-12 col-sm-12 col-md-12 col-xs-12 text-right">
+                                <button type="submit" class="btn btn-secondary" style="margin-right: 5px;"
+                                    id="closeModal">
+                                    <span class="material-symbols-outlined" style="float: left;">
+                                        done_all
+                                        </span>Submit &nbsp;&nbsp;
+                                </button>
+                                    <i class="zmdi zmdi-card-sd"></i> Submit</button> 
+                                    <button type="button" data-bs-dismiss="modal" class="btn btn-warning"
+                                        (click)="onClick()"><i class="zmdi zmdi-close-circle"> </i> 
+                                        <span class="material-symbols-outlined" style="float: left;">
+                                            cancel
+                                            </span>Cancel</button>
+                            </div> -->
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <div class="row text-right">
+                        <!-- <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12 text-right">
+                        <button type="button" class="btn btn-primary btn-round">Submit</button>
+                        <button type="button" class="btn btn-default btn-round" >Cancel</button>
+                    </div> -->
+                    </div>
+                </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

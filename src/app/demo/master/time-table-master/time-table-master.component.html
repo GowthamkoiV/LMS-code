@@ -1,0 +1,394 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <form [formGroup]="timeTableForm" (ngSubmit)="onSubmitTimeTable(timeTableForm.value)">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                            <h5>Time Table</h5>
+                        </div>
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                            <button type="button" class="btn btn-secondary" [routerLink]="['/master/time-table-list']">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    arrow_left_alt
+                                </span>Back
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-block">
+                    <div class="row">
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Academic Year <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="acdemicYearArray" bindLabel="academicYear" bindValue="academicYear"
+                                (change)="onChangeAcademicYear($event)" formControlName="academicYear"
+                                placeholder="Academic Year" [(ngModel)]="academicYear">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Graduation <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="graduationDetailArray" bindLabel="graduationTypeVal"
+                                bindValue="graduationType" formControlName="graduationType" placeholder="Education"
+                                (change)="onChangeGraduation($event)" [(ngModel)]="graduationType">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Department <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="departmentArray" bindLabel="departmentName" bindValue="departmentCode"
+                                formControlName="departmentCode" placeholder="Department"
+                                (change)="onChangeDepartmentType($event)" [(ngModel)]="departmentCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Course <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="courseDetailsArray" bindLabel="courseVal" bindValue="courseCode"
+                                formControlName="courseCode" placeholder="Course" (change)="onChangeCourse($event)"
+                                [(ngModel)]="courseCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Stream <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="streamDetailsArray" bindLabel="streamName" bindValue="streamCode"
+                                formControlName="streamCode" placeholder="Stream" [(ngModel)]="streamCode"
+                                (change)="onChangeStream($event)">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Class <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="yearDetailsArray" bindLabel="yearVal" bindValue="year"
+                                formControlName="year" placeholder="Class" (change)="onChangeClass($event)"
+                                [(ngModel)]="year">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Semester <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="semesterDetailsArray" bindLabel="semesterVal" bindValue="semester"
+                                formControlName="semester" placeholder="Semester" (change)="onChangeSemester($event)"
+                                [(ngModel)]="semester">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Section <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="sectionDetailsArray" bindLabel="sectionVal" bindValue="section"
+                                formControlName="section" placeholder="Section" (change)="onChangeSection()"
+                                [(ngModel)]="section">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                            <label>From Date <sup class="text-danger">*</sup></label>
+                            <input type="date" class="form-control" placeholder="Select from date"
+                                [(ngModel)]="fromDate" [min]="getToday()" (change)="updateTodate()"
+                                formControlName="fromDate">
+                        </div>
+                        <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                            <label>To Date</label>
+                            <input type="date" class="form-control" placeholder="Select from date" [(ngModel)]="toDate"
+                                [ngModelOptions]="{standalone: true}" [min]="minToDate" [disabled]="disableButton">
+                        </div>
+                        <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                            <label>Duration(Min) <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="durationArray" bindLabel="applicationCodeDesc"
+                                bindValue="applicationCode" placeholder="Select Duration" [(ngModel)]="duration"
+                                formControlName="duration" (change)="onChangeDuration($event)"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                            <label>Number Of Period/Day <sup class="text-danger">*</sup></label>
+                            <input type="text" class="form-control" placeholder="Number Of Period"
+                                (change)="onChangePeriod(this.numberofPeriods)" [(ngModel)]="numberofPeriods"
+                                (input)="validateperiods()" formControlName="numberofPeriods"
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31">
+                        </div>
+                        <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                            <label>Number Of Break/Day <sup class="text-danger">*</sup></label>
+                            <input type="text" class="form-control" placeholder="Number Of Period"
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                maxlength="1" (blur)="validatebreaks()" [(ngModel)]="numberofBreaks"
+                                formControlName="numberofBreaks" (blur)="getbreakitems()" (blur)="validPeriod()">
+                        </div>
+                        <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                            <label>Start Time <sup class="text-danger">*</sup></label>
+                            <input type="time" id="start-time" class="form-control" [(ngModel)]="startTime"
+                                formControlName="startTime" />
+                        </div>
+                    </div>
+                    <br>
+                    <div *ngIf="!editTimeTable" class="header" style="background: white">
+                        <div class="row">
+                            <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-4 col-xs-12">
+                                <h5>Break Details</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="!editTimeTable" class="row">
+                        <table class="table table-resposive table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Break Name <sup class="text-danger">*</sup></th>
+                                    <th>After Period <sup class="text-danger">*</sup></th>
+                                    <th>Duration(min) <sup class="text-danger">*</sup></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <tr *ngFor="let index of periodBreakArray; let i = index">
+                                    <td>
+                                        <ng-select [items]="BreakArray" bindLabel="applicationCodeDesc"
+                                            bindValue="applicationCode" placeholder="Select Break" [disabled]="disableButton"
+                                            (change)="onChangebreaks(i,$event)" [(ngModel)]="index.breakCode"
+                                            [ngModelOptions]="{standalone: true}"></ng-select>
+                                    </td>
+                                    <td>
+                                        <ng-select [items]="periodArray" bindLabel="period" bindValue="period"
+                                            placeholder="Select period" [(ngModel)]="index.periodName" 
+                                            [ngModelOptions]="{standalone: true}" [disabled]="disableButton"
+                                            (blur)="checkForDuplicate(index)"></ng-select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" placeholder="Duration In Minutes"
+                                            maxlength="2" [(ngModel)]="index.duration"
+                                            [ngModelOptions]="{standalone: true}" [disabled]="disableButton"
+                                            (input)="validateBreaktime(index)"
+                                            onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <br>
+                    <div [hidden]="hideProceedButton" class="row">
+                        <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                            <button type="button" class="btn btn-secondary" (click)="onClickProceed()">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    Done
+                                </span>Proceed
+                            </button>&nbsp;
+                            <button type="reset" (click)="onclick()" class="btn btn-warning">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span>Cancel</button>
+                        </div>
+                    </div>
+                    <br>
+                    <div *ngIf="hideTable" class="row">
+                        <div class="col-lg-12 col-xl-12 col-sm-8 col-md-6 col-xs-12 text-end">
+                            <button *ngIf="editTimeTable" type="button" class="btn btn-secondary"
+                                data-bs-target="#addperiod" data-bs-toggle="modal" (click)="addperiod()">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    add_circle
+                                </span>Add Period
+                            </button>
+                        </div>
+                        <br>
+                        <br>
+                        <!-- *ngIf="editTimeTable" data-bs-target="#addperiod"
+                                data-bs-toggle="modal"(click)="addperiod()"-->
+                        <div style="overflow-y: auto;">
+                            <table class="table table-resposive table-hover">
+                                <thead *ngIf="!editTimeTable">
+                                    <!-- <tr *ngFor="let day of weekArray;let i=index">
+                                        <td>{{day.name}}</td>
+                                        <td *ngFor="let day of tutorList ;let j=index">
+                                            <input type="text" class="form-control" placeholder="new"
+                                                [(ngModel)]="combinedArray[i][j]" [ngModelOptions]="{standalone: true}">
+                                            <p>{{ combinedArray[i][j] }}</p>    
+                                        </td>
+                                    </tr> -->
+                                    <!-- <tr style="height: 100px;width: 100px; border: 3px solid #673ab785;">
+                                        <td colspan="1">
+                                            <p>Time</p>
+                                        </td>
+                                        <td style="height: 100px;width: 100px; border: 3px solid #673ab785;"
+                                            *ngFor="let data of periodArray;let k = index">
+                                            <h5 *ngIf="!data.break" class="text-center">{{data.periodName}}</h5><br>
+                                            <h5 *ngIf="data.break" class="text-center"> {{data.breakName}} Break</h5><br>
+                                            <p class="text-center" *ngIf="k==0">{{this.startTime}} -
+                                                {{data.calculateNextHour}}</p>
+                                            <P class="text-center" *ngIf="k!=0">{{periodArray[k-1].calculateNextHour}} -
+                                                {{periodArray[k].calculateNextHour}} </P>
+    
+                                        </td>
+                                    </tr> -->
+                                    <!-- <div style="width: 100%;" > -->
+                                    <tr style="height: 100px;width: 100px; border: 3px solid #673ab785;"
+                                        *ngFor="let day of weekArray;let j = index">
+                                        <td style="height: 100px;width: 100px; border: 3px solid #673ab785;">
+                                            <h6>{{day.name}}</h6>
+                                        </td>
+
+                                        <td style="height: 100px;width: 100px; border: 3px  solid #673ab785;"
+                                            *ngFor="let per of day.perioad;let i = index">
+                                            <div *ngIf="j == 0" class="text-center">
+                                                <h5>{{per.breakName}}</h5>
+                                                <br>
+                                                <label>{{per.fromTime}} - {{per.toTime}}</label><br>
+                                            </div>
+                                            <div *ngIf="j != 0 && !per.breakName">
+                                                <label>Tutor</label><br>
+                                                <ng-select [items]="tutorList" bindLabel="text" bindValue="id"
+                                                    placeholder="Select Tutor" (change)="onChangeCars($event, i)"
+                                                    [(ngModel)]="per.tutorCode" [ngModelOptions]="{standalone: true}">
+                                                </ng-select>
+                                                <br>
+                                                <label>Subject</label><br>
+                                                <ng-select [items]="subjectDetailsArray" bindLabel="subjectName"
+                                                    bindValue="subjectCode" placeholder="Select subject"
+                                                    [(ngModel)]="per.subjectCode" [ngModelOptions]="{standalone: true}">
+                                                </ng-select>
+                                            </div>
+
+                                        </td>
+                                    </tr>
+                                    <!-- </div>
+                                    <div style="width: 100%;" *ngIf="editTimeTable"> -->
+
+                                    <!-- </div> -->
+
+                                </thead>
+                                <thead *ngIf="editTimeTable">
+                                    <tr style="height: 100px;width: 100px; border: 3px solid #673ab785;"
+                                        *ngFor="let day of weekArray;let j = index">
+                                        <td style="height: 100px;width: 100px; border: 3px solid #673ab785;">
+                                            <h5>{{day.name}}</h5>
+                                        </td>
+                                        <td style="height: 100px;width: 100px; border: 3px  solid #673ab785;"
+                                            *ngFor="let per of day.perioad;let i = index">
+                                            <div *ngIf="j == 0" class="text-center">
+                                                <h5>{{per.subjectName}}</h5><br>
+                                                <h5 *ngIf="per.isExtraPeriod == 1">Extra Periods</h5><br>
+                                                <h5>{{per.fromTime}} - {{per.toTime}}</h5><br>
+                                            </div>
+                                            <div *ngIf="j != 0 && per.period !='B'">
+                                                <h5 *ngIf="per.isExtraPeriod == 1">{{per.fromTime}} - {{per.toTime}}
+                                                </h5>
+                                                <br>
+                                                <label>Tutor</label><br>
+                                                <ng-select [items]="tutorList" bindLabel="text" bindValue="id"
+                                                    placeholder="Select Tutor" [(ngModel)]="per.tutorCode"
+                                                    [ngModelOptions]="{standalone: true}"></ng-select>
+                                                <br>
+                                                <label>Subject</label><br>
+                                                <ng-select appendTo="body" [items]="subjectDetailsArray" bindLabel="subjectName"
+                                                    bindValue="subjectCode" placeholder="Select subject"
+                                                    [(ngModel)]="per.subjectCode" [ngModelOptions]="{standalone: true}">
+                                                </ng-select>
+                                            </div>
+
+                                        </td>
+                                    </tr>
+                                </thead>
+
+                                <!-- <tbody>
+                                    <tr *ngFor="let item of timeTableDetailArray;let i=index">
+                                        <td>{{item.day}}</td>
+                                    </tr>
+                                </tbody> -->
+                            </table>
+                        </div>
+
+
+                        <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                            <button type="submit" class="btn btn-secondary">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Submit
+                            </button>&nbsp;
+                            <button type="button" class="btn btn-warning" [routerLink]="['/master/time-table-list']">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span>Cancel
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="card-footer">
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="addperiod" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Add Extra Period In Time Table</h4>
+                <button type="button" class="btn-close" #closeButtonperiod data-bs-dismiss="modal"></button>
+            </div>
+            <!-- Modal body -->
+            <div class="row" style="padding: 1%;">
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>From Date <sup class="text-danger">*</sup></label>
+                    <input type="date" class="form-control" [min]="getToday()"
+                        placeholder="Select from date" [(ngModel)]="periodfromDate"
+                        [ngModelOptions]="{standalone: true}">
+                </div>
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>To Date <sup class="text-danger">*</sup></label>
+                    <input type="date" class="form-control" placeholder="Select to date" [min]="periodfromDate"
+                        [(ngModel)]="periodtoDate" [ngModelOptions]="{standalone: true}">
+                </div>
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>Duration(Min) <sup class="text-danger">*</sup></label>
+                    <input type="text" class="form-control" placeholder="Enter Duration" [(ngModel)]="periodDuration"
+                        [ngModelOptions]="{standalone: true}"
+                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                        (ngModelChange)="updateEndTime()" maxlength="2">
+                </div>
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>Start Time <sup class="text-danger">*</sup></label>
+                    <input type="time" id="start-time" class="form-control" [(ngModel)]="fromTime"
+                        [ngModelOptions]="{standalone: true}" (ngModelChange)="updateEndTime()" />
+                </div>
+                <!-- <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>End Time <sup class="text-danger">*</sup></label>
+                            <input type="text" id="end-time" class="form-control" [(ngModel)]="toTime"
+                                [ngModelOptions]="{standalone: true}" placeholder="End Time" readonly>
+                        </div> -->
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>Period<sup class="text-danger">*</sup></label>
+                    <input type="text" class="form-control" [(ngModel)]="period" [maxlength]="2" max="12" value={{period}}
+                    onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                        [ngModelOptions]="{standalone: true}" />
+                </div>
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>Day <sup class="text-danger">*</sup></label>
+                    <ng-select [items]="weeksArray" bindLabel="name" bindValue="id" placeholder="Select Day"
+                        [(ngModel)]="periodday" [ngModelOptions]="{standalone: true}">
+                    </ng-select>
+                </div>
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>Tutor <sup class="text-danger">*</sup></label>
+                    <ng-select [items]="tutorList" bindLabel="text" bindValue="id" placeholder="Select tutor"
+                        [(ngModel)]="tutorCode" [ngModelOptions]="{standalone: true}">
+                    </ng-select>
+                </div>
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>Subject <sup class="text-danger">*</sup></label>
+                    <ng-select [items]="subjectDetailsArray" bindLabel="subjectName" bindValue="subjectCode"
+                        placeholder="Select subject" [(ngModel)]="extrasubjectCode" [ngModelOptions]="{standalone: true}">
+                    </ng-select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                        <button type="submit" class="btn btn-secondary"
+                            (click)="onSubmitAddPeriod(timeTableForm.value)">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                done_all
+                            </span>Add Period
+                        </button>&nbsp;
+                        <button type="button" class="btn btn-warning" (click)="cancelAddPeriod()">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                cancel
+                            </span>Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

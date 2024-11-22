@@ -1,0 +1,412 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h4>Employee / Student List </h4>
+                    </div>
+                    <div *ngIf="performUserPermission.add == 1 || newArray.isSuperAdmin == 1"
+                        class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary" [routerLink]="['/master/employee-master']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                add_circle
+                            </span> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="container-fluid">
+                <div class="card">
+
+                    <div class="card">
+                        <div class="body">
+                            <ul class="tabs">
+                                <li class="tab" [class.active]="userType === 'R0002'" (click)="selectTab('R0002')"
+                                    data-bs-toggle="tab" href="#empList" style="font-size: 11px;">
+                                    <h6>Employee List</h6>
+                                </li>
+                                <li class="tab" [class.active]="userType === 'R0001'" (click)="selectTab('R0001')"
+                                    data-bs-toggle="tab" href="#studList" style="font-size: 11px;">
+                                    <h6>Students List</h6>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- <div class="tabs">
+                        <div class="tab" [class.active]="selectedTab === 'employee'" (click)="selectTab('employee')">Employee List</div>
+                        <div class="tab" [class.active]="selectedTab === 'students'" (click)="selectTab('students')">Students List</div>
+                      </div> -->
+
+
+                    <div class="tab-content" style="padding:1%">
+
+
+                        <!-- employee list tab -->
+
+                        <div role="tabpanel" class="tab-pane" [class.active]="userType === 'R0002'" id="empList">
+                            <div class="body p-0">
+                                <div class="header" style="background: white">
+                                    <div class="row">
+                                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                                            <h4><b>Employee List</b></h4>
+                                        </div>
+
+                                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                                            <button class="btn btn-secondary btn-round " (click)="downloadExcel()"
+                                            *ngIf="performUserPermission.edit == 1 || newArray.isSuperAdmin == 1">
+                                                <span class="material-symbols-outlined" style="float: left;">
+                                                    export_notes
+                                                </span>Employee Excel</button>&nbsp;
+                                            <button class="btn btn-secondary btn-round " data-bs-toggle="modal"
+                                                *ngIf="performUserPermission.edit == 1 || newArray.isSuperAdmin == 1"
+                                                data-bs-target="#modal">
+                                                <span class="material-symbols-outlined" style="float: left;">
+                                                    upload_file
+                                                </span>Upload
+                                                Employee</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin: 10px;">
+                                    <div class="table-responsive">
+                                        <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+                                            #datatableObject id="employeemaster"
+                                            class="table table-responsive table-striped row-border hover"
+                                            style="border-color: mediumpurple;">
+
+                                            <tfoot>
+                                                <tr>
+                                                    <ng-container *ngFor="
+                                                              let columnData of dataTableColomnDef;
+                                                              let i = index">
+                                                        <th>
+                                                            <ng-container *ngIf="i !== 0 && i !== 9">
+                                                                <input type="text"
+                                                                    [placeholder]="'Search ' + columnData.title"
+                                                                    [name]="'search-' + columnData.data" /></ng-container>
+                                                            <ng-container *ngIf="i == 3">
+                                                                <!-- <input class="form-check-input" type="checkbox"
+                                                                    (change)="activateUser($event)"> -->
+                                                            </ng-container>
+                                                        </th>
+                                                    </ng-container>
+                                                </tr>
+                                            </tfoot>
+                                            <td>
+                                                <div *ngIf="showContextMenu"
+                                                    style="position: absolute; background: white; z-index: 1;"
+                                                    [style.top.px]="yPos" [style.left.px]="xPos" class="dropdown">
+                                                    <!-- Dropdown content goes here -->
+                                                    <button type="button" class="dropdown-item"
+                                                        *ngIf="performUserPermission.edit == 1 ||newArray.isSuperAdmin==1"
+                                                        (click)="updateEmployeeDetails(tableElementData.id,tableElementData)"
+                                                        style="background-color: #673ab7; color: white;">
+                                                        <span class="material-symbols-outlined" style="float: left;">
+                                                            edit
+                                                        </span> Edit
+                                                    </button>
+                                                    <button type="button" class="dropdown-item"
+                                                        *ngIf="tableElementData.createUser == 0 && (performUserPermission.edit == 1 ||newArray.isSuperAdmin==1)"
+                                                        (click)="updateEmployeeDetails(tableElementData.id,tableElementData)"
+                                                        style="background-color: #673ab7;color: white;">
+                                                        <span class="material-symbols-outlined" style="float: left;">
+                                                            edit
+                                                        </span> Create User
+                                                    </button>
+                                                    <button type="button" class="dropdown-item"
+                                                        *ngIf="tableElementData.userActiveStaus == 0 && (performUserPermission.edit==1 || newArray.isSuperAdmin==1)"
+                                                        (click)="activateUser(tableElementData)"
+                                                        style="background-color: #673ab7; color: white;">
+                                                        <span class="material-symbols-outlined" style="float: left;">
+                                                            edit
+                                                        </span> Activate Status
+                                                    </button>
+                                                    <button type="button" class="dropdown-item"
+                                                        *ngIf="tableElementData.userActiveStaus == 1 && (performUserPermission.edit==1 || newArray.isSuperAdmin==1)"
+                                                        (click)="activateUser(tableElementData)"
+                                                        style="background-color: #673ab7; color: white;">
+                                                        <span class="material-symbols-outlined" style="float: left;">
+                                                            edit
+                                                        </span> In-Activate Status
+                                                    </button>
+                                                    <!-- <button type="button" (click)="getResentLink(data)" class="dropdown-item">
+                                                        <i class="zmdi zmdi-edit"></i> Resend Link
+                                                    </button>
+                                                    <div>
+                                                        <div *ngFor="let list of data.templateData">
+                                                            <button type="button" class="dropdown-item" data-toggle="modal"
+                                                                data-target="#ckmodel" (click)="getTemplate(list,data.emailId)">
+                                                                <i class="zmdi zmdi-eye"></i>{{list.templateName}}
+                                                            </button>
+                                                        </div>
+                                                        <button type="button" class="dropdown-item">
+                                                            <i class="zmdi zmdi-edit"></i> Assign Duty Roaster
+                                                        </button>
+                                                        <button type="button" class="dropdown-item"
+                                                            [routerLink]="['/hr-and-payroll-management/separation-screen']"
+                                                            (click)="senddata(data.id,data.employeeCode,data.departmentName,
+                                                             data.Designation,data.dateOfJoining,data.displayName,data.locationPosted)">
+                                                            <i class="zmdi zmdi-edit"></i> Employee Separation
+                                                        </button>
+                
+                                                    </div> -->
+
+                                                </div>
+                                            </td>
+                                        </table>
+
+                                    </div>
+                                    <!-- </div> -->
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- student list tab -->
+
+                        <div role="tabpanel" class="tab-pane" [class.active]="userType === 'R0001'" id="studList">
+                            <!-- <div class="body p-0"> -->
+                            <div class="header" style="background: white">
+                                <div class="row">
+                                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                                        <h4><b>Student List</b></h4>
+                                    </div>
+
+                                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                                        <button *ngIf="performUserPermission.edit == 1 || newArray.isSuperAdmin == 1"
+                                         class="btn btn-secondary btn-round " (click)="downloadExcel()">
+                                            <span class="material-symbols-outlined" style="float: left;">
+                                                export_notes
+                                            </span>Student
+                                            Excel</button>&nbsp;
+                                        <button *ngIf="performUserPermission.edit == 1 || newArray.isSuperAdmin == 1"
+                                         class="btn btn-secondary btn-round " data-bs-toggle="modal"
+                                            data-bs-target="#modal">
+                                            <span class="material-symbols-outlined" style="float: left;">
+                                                upload_file
+                                            </span>Upload
+                                            Students</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                                            <h4><b>Students List</b></h4>
+                                        </div>
+                                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                                            <button class="btn btn-secondary btn-round " (click)="downloadExcel()"><span class="material-symbols-outlined" style="float: left;">
+                                                Student Excel</span>Student Excel</button> &nbsp;
+                                            <button class="btn btn-secondary btn-round " data-bs-toggle="modal" data-bs-target="#modal"><span class="material-symbols-outlined" style="float: left;">
+                                                 Upload Students</span></button> &nbsp;
+                                                      
+                                        </div>
+                                    </div> 
+                    
+                                </div> -->
+                            <div class="row" style="margin: 10px;">
+                                <div class="table-responsive">
+                                    <table
+                                    #datatableObjects datatable [dtOptions]="dtOptions1" [dtTrigger]="dtTrigger1" class="display"
+                                        id="studentmaster" class="table table-striped row-border hover"
+                                        style="width: 100%; border-color: mediumpurple;">
+
+                                        <tfoot>
+                                            <tr>
+                                                <ng-container *ngFor="
+                                                  let columnData of dataTableColomnDef1;
+                                                  let i = index">
+                                                    <th>
+                                                        <ng-container *ngIf="i !== 0 && i !==8">
+                                                            <input type="text"
+                                                                [placeholder]="'Search ' + columnData.title"
+                                                                [name]="'search-' + columnData.data" /></ng-container>
+                                                    </th>
+                                                </ng-container>
+                                            </tr>
+                                        </tfoot>
+                                        <td>
+                                            <div *ngIf="showContextMenu"
+                                                style="position: fixed; background: white; z-index: 1;"
+                                                [style.top.px]="yPos" [style.left.px]="xPos" class="dropdown">
+                                                <!-- Dropdown content goes here -->
+                                                <button type="button" class="dropdown-item"
+                                                    *ngIf="(performUserPermission.edit==1 || newArray.isSuperAdmin==1)"
+                                                    (click)="updateEmployeeDetails(tableElementData.id,tableElementData)"
+                                                    style="background-color: #673ab7;color: white; ">
+                                                    <span class="material-symbols-outlined" style="float: left;">
+                                                        edit
+                                                    </span> Edit
+                                                </button>
+                                                <button type="button" class="dropdown-item"
+                                                    *ngIf="tableElementData.createUser == 0 &&(performUserPermission.edit==1 || newArray.isSuperAdmin==1)"
+                                                    (click)="updateEmployeeDetails(tableElementData.id,tableElementData)"
+                                                    style="background-color: #673ab7;color: white; ">
+                                                    <span class="material-symbols-outlined" style="float: left;">
+                                                        edit
+                                                    </span> Create User
+                                                </button>
+                                                <button type="button" class="dropdown-item"
+                                                    *ngIf="tableElementData.userActiveStaus == 0 && (performUserPermission.edit==1 || newArray.isSuperAdmin==1)"
+                                                    (click)="activateUser(tableElementData)"
+                                                    style="background-color: #673ab7; color: white; ">
+                                                    <span class="material-symbols-outlined" style="float: left;">
+                                                        edit
+                                                    </span> Activate Status
+                                                </button>
+                                                <button type="button" class="dropdown-item"
+                                                    *ngIf="tableElementData.userActiveStaus == 1 && (performUserPermission.edit==1 || newArray.isSuperAdmin==1)"
+                                                    (click)="activateUser(tableElementData)"
+                                                    style="background-color: #673ab7; color: white; ">
+                                                    <span class="material-symbols-outlined" style="float: left;">
+                                                        edit
+                                                    </span> In-Activate Status
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </table>
+
+                                </div>
+                            </div>
+                            <!-- </div> -->
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal fade bd-example-modal-xl" id="modal">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="title" id="largeModalLabel">Upload Documents</h4>
+                    <button type="button" #closebuttonUpload class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <!-- <form [formGroup]="refundRequestForm" (ngSubmit)="submitrefundRequestForm(refundRequestForm.value)"> -->
+                <div class="modal-body">
+
+                    <div class="card">
+
+                        <div class="row" style="margin: 10px;">
+
+                            <div class="col-lg-12">
+                                <input [(ngModel)]="file" id="file" type="file" placeholder="upload"
+                                    class="form-control" (input)="onFileChange($event)">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row ">
+                        <div class="col-xl-12 col-lg-12 col-sm-12 col-md-12 col-xs-12 text-right ">
+                            <button type="submit" class="btn btn-secondary btn-round btn-sm" (click)="uploadSubmit()"
+                                style="margin-right: 5px;"><span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span> Save</button>
+
+                            <button type="reset" data-dismiss="modal"
+                                class="btn btn-warning btn-round btn-simple btn-sm" (click)="clear()"><span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span> Cancel</button>
+                        </div>
+                    </div>
+
+                </div><!-- modal-body -->
+                <!-- </form> -->
+
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- modal fade -->
+</div>
+
+<!--ckeditor Modal -->
+
+<!-- <div backdrop="static" class="modal fade" id="ckmodel" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog">
+        <div class="modal-content" style="width: max-content;">
+            <div class="modal-header">
+                <h4 class="title">CkEditor</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" #closebuttonckeditor>&times;</span>
+                    <span class="sr-only">Close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card">
+                    <div class="row" style="margin: 10px;">
+                        <div class="col-lg-12">
+                            <ckeditor id="editor1" [ngModelOptions]="{ standalone: true }" [(ngModel)]="textEditor"
+                                [config]="editorConfig" debounce="500">
+                            </ckeditor>
+                        </div>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-xl-12 col-lg-12 col-sm-12 col-md-12 col-xs-12 text-right ">
+                        <button type="submit" class="btn btn-primary btn-round btn-sm" (click)="SendMail()"
+                            style="margin-right: 5px;">
+                            <i class="zmdi zmdi-card-sd"></i> Send Mail
+                        </button>
+                        <button type="reset" data-dismiss="modal" class="btn btn-default btn-round btn-simple btn-sm"
+                            (click)="clearmodel()">
+                            <i class="zmdi zmdi-close-circle"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal fade bd-example-modal-xl" id="upLoadModel">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="title" id="largeModalLabel">Upload Documents</h4>
+                    <button type="button" class="close" (click)="clearList()" #closebuttonUploadSalary
+                        data-dismiss="modal"><span aria-hidden="true">&times;</span><span
+                            class="sr-only">Close</span></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="card">
+
+                        <div class="row" style="margin: 10px;">
+
+                            <div class="col-lg-12">
+                                <input [(ngModel)]="files" id="files" type="file" placeholder="upload"
+                                    class="form-control" (change)="onFileChanges($event)">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row ">
+                        <div class="col-xl-12 col-lg-12 col-sm-12 col-md-12 col-xs-12 text-right ">
+                            <button type="submit" class="btn btn-primary btn-round btn-sm" (click)="uploadSubmits()"
+                                style="margin-right: 5px;"><i class="zmdi zmdi-card-sd"></i> Save</button>
+
+                            <button type="reset" data-dismiss="modal" (click)="getEmpStdlist()"
+                                class="btn btn-default btn-round btn-simple btn-sm"><i
+                                    class="zmdi zmdi-close-circle"></i> Cancel</button>
+                        </div>
+                    </div>
+
+                </div><!-- modal-body -->
+                <!-- </form> -->
+
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- modal fade -->
+
+</div>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>

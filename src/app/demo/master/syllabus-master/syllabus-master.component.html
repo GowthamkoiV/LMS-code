@@ -1,0 +1,721 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h4>Syllabus Details</h4>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary" [routerLink]="['/master/syllabus-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                arrow_left_alt
+                            </span>Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card-block">
+                <form [formGroup]="syllabusForm" (ngSubmit)="submitSyllabus(syllabusForm.value)">
+                    <div class="row">
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12 hidden">
+                            <label>Academic Year <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="acdemicYearArray" bindLabel="academicYear" bindValue="academicYear"
+                                (change)="onChangeAcademicYear($event)" formControlName="academicYear"
+                                placeholder="Academic Year" [(ngModel)]="academicYear" [readonly]="isReadOnly">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12 hidden">
+                            <label>Graduation <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="graduationDetailArray" bindLabel="graduationTypeVal"
+                                bindValue="graduationType" formControlName="graduationType" placeholder="Education"
+                                (change)="onChangeGraduation($event)" [(ngModel)]="graduationType"
+                                [readonly]="isReadOnly">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12 hidden">
+                            <label>Department <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="departmentArray" bindLabel="departmentName" bindValue="departmentCode"
+                                formControlName="departmentCode" placeholder="Department" [readonly]="isReadOnly"
+                                (change)="onChangeDepartmentType($event)" [(ngModel)]="departmentCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Course <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="courseDetailsArray" bindLabel="applicationCodeDesc"
+                                bindValue="applicationCode" formControlName="courseCode" placeholder="Course"
+                                (change)="onChangeCourse($event)" [(ngModel)]="courseCode" >
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12 hidden">
+                            <label>Stream<sup class="text-danger">*</sup></label>
+                            <ng-select [items]="streamDetailsArray" bindLabel="streamName" bindValue="streamCode"
+                                formControlName="streamCode" placeholder="Stream" [(ngModel)]="streamCode"
+                                (change)="onChangeStream($event)" [readonly]="isReadOnly">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Class <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="yearDetailsArray" bindLabel="applicationCodeDesc"
+                                bindValue="applicationCode" formControlName="year" placeholder="Class"
+                                (change)="onChangeClass($event)" [(ngModel)]="year">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12 hidden">
+                            <label>Semester <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="semesterDetailsArray" bindLabel="semesterVal" bindValue="semester"
+                                formControlName="semester" placeholder="Semester" (change)="onChangeSemester($event)"
+                                [(ngModel)]="semester" [readonly]="isReadOnly">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12 hidden">
+                            <label>Section <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="sectionDetailsArray" bindLabel="sectionVal" bindValue="section"
+                                formControlName="section" placeholder="Section"
+                                [(ngModel)]="section" [readonly]="isReadOnly">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Subject <sup class="text-danger">*</sup></label>
+                            <ng-select [items]="subjectDetailsArray" bindLabel="applicationCodeDesc"
+                                bindValue="applicationCode" formControlName="subjectCode" placeholder="Subject"
+                                [(ngModel)]="subjectCode">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Chapter <sup class="text-danger">*</sup></label>
+                            <input type="text" class="form-control" formControlName="chapter" [(ngModel)]="chapter"
+                                placeholder="Chapter" maxlength="100">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Thumb Nail<sup class="text-danger">*</sup></label>
+                            <input #fileInput id="thumbfiles" type="file" class="form-control" placeholder="Thumb Nail"
+                                [ngModelOptions]="{standalone: true}" accept=".JPG, .PNG, .SVG/*"
+                                [(ngModel)]="chapterThumbnail" (change)="onFileChange($event)"> <br>
+                            <button *ngIf="chapterThumbnailData || chapterThumbnail" type="button"
+                                (click)="viewthumbNail(chapterThumbnailData || chapterThumbnail)"
+                                class="btn btn-primary btn-sm">
+                                <span class="material-symbols-outlined">visibility</span>
+                            </button>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Secret Key <sup class="text-danger">*</sup></label>
+                            <input type="text" class="form-control" formControlName="encryptionKey"
+                                [(ngModel)]="encryptionKey" placeholder="Mac Address" [readonly]="isReadOnly"
+                                maxlength="50">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Folder ID<sup class="text-danger">*</sup></label>
+                            {{ folderId }}
+                        </div>
+                        <div [hidden]="hideCreateFolder"
+                            class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <br>
+                            <button [disabled]="disableCreateButton" type="button" class="btn btn-secondary"
+                                (click)="createCode(syllabusForm.value)">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Create Folder</button>
+                        </div>
+                        <div [hidden]="hideupload" class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <br>
+                            <button #uploadButton type="button" class="btn btn-secondary" data-bs-toggle="modal"
+                                data-bs-target="#chapterUploadModal">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    upload_file
+                                </span>Upload
+                            </button>
+                        </div>
+                    </div>
+
+                    <br>
+
+                    <div class="card-header">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-6 col-md-4 col-xs-6 text-end">
+                            <button *ngIf="!id" [disabled]="disableSubmitButton" type="submit"
+                                class="btn btn-secondary">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Submit</button>
+                            <button *ngIf="id" [disabled]="disableSubmitButton" type="submit" class="btn btn-secondary">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Update</button> &nbsp;&nbsp;
+                            <button type="reset" class="btn btn-warning" [routerLink]="['/master/syllabus-list']"
+                                (click)="onclick()">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span>Cancel</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+<div data-bs-backdrop="static" class="modal" id="chapterUploadModal" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content" style="padding:1%">
+
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Content Upload</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" #closefileupload></button>
+            </div>
+
+            <div class="row">
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>Subject</label>
+                    <input type="text" class="form-control" placeholder="Subject" [(ngModel)]="subject"
+                        [ngModelOptions]="{standalone: true}" readonly>
+                </div>
+                <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                    <label>Chapter</label>
+                    <input type="text" class="form-control" placeholder="Chapter" [(ngModel)]="chapter"
+                        [ngModelOptions]="{standalone: true}" readonly>
+                </div>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="row">
+                    <table>
+                        <thead class="table table-hover">
+                            <tr>
+                                <th>File Type<sup class="text-danger">*</sup></th>
+                                <th>Topic Name<sup class="text-danger">*</sup></th>
+                                <th *ngIf="contentType != 'CNTT0006'">Browse<sup class="text-danger">*</sup></th>
+                                <th *ngIf="contentType == 'CNTT0001' ||contentType == 'CNTT0007'">Thumbnail<sup
+                                        class="text-danger">*</sup></th>
+                                <th>Action
+                                <th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <ng-select [items]="contentTypeArray" bindLabel="applicationCodeDesc"
+                                        bindValue="applicationCode" placeholder="File Type"
+                                        [(ngModel)]="topicDetailsObject.contentType"
+                                        (change)="onChangeContentType($event)">
+                                    </ng-select>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" placeholder="Topic Name"
+                                        [(ngModel)]="topicDetailsObject.topicName" maxlength="256"
+                                        [ngModelOptions]="{standalone: true}">
+                                </td>
+                                <td *ngIf="contentType != 'CNTT0006'">
+                                    <input #fileInput id="file" type="file" class="form-control"
+                                        [accept]="getAcceptTypes()" placeholder="Topic Name"
+                                        [ngModelOptions]="{standalone: true}" [(ngModel)]="topicDetailsObject.filePath"
+                                        (change)="onFileinput($event)">
+                                </td>
+                                <td *ngIf="contentType == 'CNTT0001'||contentType == 'CNTT0007'">
+                                    <input #fileInput id="file" type="file" class="form-control"
+                                        placeholder="Topic Name" [ngModelOptions]="{standalone: true}"
+                                        accept=".JPG, .PNG, .SVG/*" [(ngModel)]="topicDetailsObject.thumbNailImage"
+                                        (change)="onFileinputThumnail($event)">
+                                </td>
+                                <td *ngIf="contentType != 'CNTT0006'">
+                                    <button type="button" class="btn btn-secondary" (click)="onClickAddOfContent()">
+                                        <span class="material-symbols-outlined" style="float: left;">
+                                            save
+                                        </span> Upload
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+            <div *ngIf="contentType == 'CNTT0006' || contentType == 'CNTT0008'" class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="row">
+                            <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                                <h4>MCQ Deatils</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end"></div> -->
+                            <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12 text-end">
+                                <button *ngIf="contentType == 'CNTT0006'" class="btn btn-secondary btn-round " (click)="downloadExcel()">
+                                    <span class="material-symbols-outlined"
+                                        style="float: left;">
+                                        export_notes
+                                    </span>MCQ Excel</button>&nbsp;
+                                <button *ngIf="contentType == 'CNTT0008'" class="btn btn-secondary btn-round " (click)="downloadExcel()">
+                                    <span class="material-symbols-outlined"
+                                        style="float: left;">
+                                        export_notes
+                                    </span>Question Excel</button>&nbsp;
+                                <button *ngIf="contentType == 'CNTT0006'" class="btn btn-secondary btn-round"
+                                    data-bs-toggle="modal" data-bs-target="#modal">
+                                    <span class="material-symbols-outlined" style="float: left;">
+                                        upload_file
+                                    </span>Upload
+                                    MCQ</button>
+                                <button *ngIf="contentType == 'CNTT0008'" class="btn btn-secondary btn-round"
+                                    (click)="showQuestionuploadfile()">
+                                    <span class="material-symbols-outlined" style="float: left;">
+                                        upload_file
+                                    </span>Upload
+                                    Questions</button><br>&nbsp;
+                                <input *ngIf="contentType == 'CNTT0008' && showQstuploadfile == 1" type="file"
+                                    accept=".xls, .xlsx" placeholder="upload" class="form-control"
+                                    (change)="onFileChangeQuestion($event)">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <table class="table  table-responsive-md " style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th>Question</th>
+                                        <th *ngIf="contentType == 'CNTT0008'">Question Image</th>
+                                        <th>Options</th>
+                                        <th>Answer</th>
+                                        <th>Remarks</th>
+                                        <th *ngIf="contentType == 'CNTT0008'">Remarks Image</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <input type="text" class="form-control" placeholder="Question"
+                                                [ngModelOptions]="{standalone: true}"
+                                                [(ngModel)]="topicDetailsObject.question">
+                                        </td>
+                                        <td *ngIf="contentType == 'CNTT0008'">
+                                            <input #fileInput id="thumbfiles" type="file" class="form-control"
+                                                placeholder="Thumb Nail" [ngModelOptions]="{standalone: true}"
+                                                accept=".JPG, .PNG, .SVG/*"
+                                                [(ngModel)]="topicDetailsObject.questionImage"
+                                                (change)="onFileChangeQuestionimg($event)"> <br>
+                                            <button *ngIf="topicDetailsObject.questionImage" type="button"
+                                                (click)="viewthumbNail(topicDetailsObject.questionImage)"
+                                                class="btn btn-primary btn-sm">
+                                                <span class="material-symbols-outlined">visibility</span>
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <tag-input [(ngModel)]="itemsAsObjects" [editable]="true"
+                                                [identifyBy]="'id'" [displayBy]="'name'"
+                                                [ngModelOptions]="{standalone: true}">
+                                            </tag-input>
+                                        </td>
+                                        <td>
+                                            <ng-select class="vertical-select" [items]="itemsAsObjects" bindLabel="name"
+                                                bindValue="id" placeholder="Answer"
+                                                [(ngModel)]="topicDetailsObject.answer"
+                                                [ngModelOptions]="{standalone: true}">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <textarea id="file" type="file" class="form-control" placeholder="Remarks"
+                                                [ngModelOptions]="{standalone: true}"
+                                                [attr.title]="topicDetailsObject.remarks"
+                                                [(ngModel)]="topicDetailsObject.remarks"></textarea>
+                                        </td>
+                                        <td *ngIf="contentType == 'CNTT0008'">
+                                            <input #fileInput id="thumbfiles" type="file" class="form-control"
+                                                placeholder="Thumb Nail" [ngModelOptions]="{standalone: true}"
+                                                accept=".JPG, .PNG, .SVG/*" [(ngModel)]="topicDetailsObject.remarksImage"
+                                                (change)="onFileChangeAnswerImg($event)"> <br>
+                                            <button *ngIf="topicDetailsObject.remarksImage" type="button"
+                                                (click)="viewthumbNail(topicDetailsObject.remarksImage)"
+                                                class="btn btn-primary btn-sm">
+                                                <span class="material-symbols-outlined">visibility</span>
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <div class="col-lg-12">
+                                                <button type="button" (click)="onClickAddMCQ()"
+                                                    class="btn btn-secondary btn-sm"><span
+                                                        class="material-symbols-outlined" style="float: left;">
+                                                        add_circle
+                                                    </span></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngFor="let temp of mcqArray;">
+                                        <td class="text-left">{{temp.question}}</td>
+                                        <td *ngIf="!temp.questionImage && contentType == 'CNTT0008'" class="text-left">
+                                            <input #fileInput id="thumbfiles" type="file" class="form-control"
+                                                placeholder="Thumb Nail" [ngModelOptions]="{standalone: true}"
+                                                accept=".JPG, .PNG, .SVG/*"
+                                                [(ngModel)]="topicDetailsObject.questionImage"
+                                                (change)="onFileChangeQuestionimg($event)">
+                                        </td>
+                                        <td *ngIf="temp.questionImage && showQstuploadfile == 0 && contentType == 'CNTT0008'" class="text-left">
+                                            <button type="button" (click)="viewthumbNail(temp.questionImage)"
+                                                class="btn btn-primary btn-sm">
+                                                <span class="material-symbols-outlined">visibility</span>
+                                            </button>
+                                        </td>
+                                        <td class="text-left">
+                                            <p *ngFor="let data of temp.options;let i=index">{{i+1}}.{{data.name}}</p>
+                                        </td>
+
+                                        <td *ngIf="!temp.remarksImage && contentType == 'CNTT0008'" class="text-left">
+                                            <input #fileInput id="thumbfiles" type="file" class="form-control"
+                                                placeholder="Thumb Nail" [ngModelOptions]="{standalone: true}"
+                                                accept=".JPG, .PNG, .SVG/*" [(ngModel)]="temp.remarksImage"
+                                                (change)="onFileChangeQuestionimg($event)">
+                                        </td>
+                                        <td *ngIf="temp.remarksImage && showQstuploadfile == 0 && contentType == 'CNTT0008'" class="text-left">
+                                            <button type="button" (click)="viewthumbNail(temp.remarksImage)"
+                                                class="btn btn-primary btn-sm">
+                                                <span class="material-symbols-outlined">visibility</span>
+                                            </button>
+                                        </td>
+                                        <td class="text-left">{{temp.answerName}}</td>
+
+                                        <td class="text-left">{{temp.remarks}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="modal-body">
+                <div class="row">
+                    <table>
+                        <thead class="table table-hover table-striped">
+                            <tr>
+                                <th>Content Type</th>
+                                <th>Topic Name</th>
+                                <th>File Name</th>
+                                <th>File Type</th>
+                                <th>Date</th>
+                                <th *ngIf="id">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of topicDetailsArray">
+                                <td>{{item.contentTypeName}}</td>
+                                <td>{{item.topicName}}</td>
+                                <td>{{item.documentName ? item.documentName : 'NA'}}</td>
+                                <td>{{item.fileType ? item.fileType : 'NA'}}</td>
+                                <td>{{item.updatedAt | date : 'yyyy-MM-dd'}}</td>
+                                <td>
+                                    <div *ngIf="item.id" style="display: flex;">
+                                        <button type="button" (click)="deleteVideosMCQs(item)"
+                                            class="btn btn-danger btn-circle btn-sm">
+                                            <span class="material-symbols-outlined" style="float: left;">Delete</span>
+                                        </button>
+                                        &nbsp;&nbsp;
+                                        <button *ngIf="item.contentType === 'CNTT0006' || item.contentType === 'CNTT0008'" type="button"
+                                            class="btn btn-primary btn-circle btn-sm" data-bs-toggle="modal"
+                                            data-bs-target="#MCQmodal" (click)="getMcqQstDetails(item)">
+                                            <span class="material-symbols-outlined">visibility</span>
+                                        </button>
+                                        <button
+                                            *ngIf="item.contentType === 'CNTT0001' || item.contentType === 'CNTT0007'"
+                                            type="button" class="btn btn-primary btn-circle btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#SubTopicmodal"
+                                            (click)="getSubTopicDetails(item)">
+                                            Sub Topics
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button class="btn btn-secondary" (click)="onclickUpload()" [disabled]="uploadbutton">
+                    <span class="material-symbols-outlined" style="float: left;">
+                        done_all
+                    </span>Ok</button>
+                <button type="button" class="btn btn-warning btn-circle btn-sm" data-bs-dismiss="modal"
+                    (click)="resetUpload()">
+                    <span class="material-symbols-outlined" style="float: left;">
+                        cancel
+                    </span>Cancel</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div data-bs-backdrop="static" class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal fade bd-example-modal-xl" id="modal">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="title" id="largeModalLabel">Upload Documents</h4>
+                    <button type="button" #closebuttonUpload class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <!-- <form [formGroup]="refundRequestForm" (ngSubmit)="submitrefundRequestForm(refundRequestForm.value)"> -->
+                <div class="modal-body">
+
+                    <div class="card">
+                        <div class="row" style="margin: 10px;">
+                            <div class="col-lg-12">
+                                <input [(ngModel)]="file" accept=".xls, .xlsx" id="file" type="file"
+                                    placeholder="upload" class="form-control" (input)="onFileChangeMCQ($event)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ">
+                        <div class="col-xl-12 col-lg-12 col-sm-12 col-md-12 col-xs-12 text-right ">
+                            <button type="submit" class="btn btn-secondary btn-round btn-sm" (click)="uploadSubmit()"
+                                style="margin-right: 5px;"><span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span> Save</button>
+
+                            <button type="reset" data-bs-dismiss="modal"
+                                class="btn btn-warning btn-round btn-simple btn-sm" (click)="clear()"><span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span> Cancel</button>
+                        </div>
+                    </div>
+
+                </div><!-- modal-body -->
+                <!-- </form> -->
+
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- modal fade -->
+</div>
+
+<div data-bs-backdrop="static" class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal fade bd-example-modal-xl" id="MCQmodal">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="title" id="largeModalLabel">MCQs</h4>
+                    <button type="button" #closebuttonMCQmodel class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body" style="max-height: 400px; overflow-y: auto;">
+                    <div class="row">
+                        <div *ngFor="let question of MCQsDetailsArray;let ids=index">
+                            <h5 style="margin-left: 10px;">{{ids+1}}. {{ question.questions }} <span
+                                    class="material-symbols-outlined" (click)="deleteSingleMCQs(question,ids)"
+                                    style="cursor: pointer;color: red;float: right;margin-right: 10px;">delete</span>
+                            </h5>
+                            <ul style="display: row">
+                                <li style="margin-right: 25px" *ngFor="let option of question.options">
+                                    <label>
+                                        <span>{{ option.name }}</span>
+                                    </label>
+                                </li>
+                            </ul>
+                            <hr>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div data-bs-backdrop="static" class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal fade bd-example-modal-xl" id="SubTopicmodal">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="title" id="largeModalLabel">Add Sub-Topics For Video</h4>
+                    <button type="button" #closebuttonchapter class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div style="margin: 10px;" class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-6 text-end">
+                    <button class="btn btn-secondary btn-round" (click)="downloadchapterExcel()"
+                        *ngIf="newArray.isSuperAdmin == 1">
+                        <span class="material-symbols-outlined" style="float: left;">
+                            export_notes
+                        </span>Chapters Excel</button>&nbsp;
+                    <button class="btn btn-secondary btn-round" style="margin-right: 10px;"
+                        *ngIf="newArray.isSuperAdmin == 1" (click)="showuploadfile()">
+                        <span class="material-symbols-outlined" style="float: left;">
+                            upload_file
+                        </span>Upload Chapters</button>
+                </div>
+                <div *ngIf="showFile == 1" class="card">
+                    <div class="row" style="margin: 10px;">
+                        <div class="col-lg-12">
+                            <input type="file" accept=".xls, .xlsx" placeholder="upload" class="form-control"
+                                (change)="onFileChangeChapter($event)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="table-responsive table-editable">
+                                <table class="table  table-responsive-md text-center" style="width:100% ">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Sub Topic Name <sup class="text-danger">*</sup></th>
+                                            <th>Sub Topic Id <sup class="text-danger">*</sup></th>
+                                            <th>Chapter From Time <sup class="text-danger">*</sup></th>
+                                            <th>Chapter To Time</th>
+                                            <th>Chapter Thumbnail <sup class="text-danger">*</sup></th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>
+                                                <input type="text" class="form-control" placeholder="Sub Topic Name"
+                                                    maxlength="120" [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="chapterObj.subTopicName">
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control" placeholder="Sub Topic Id"
+                                                    maxlength="120" [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="chapterObj.oldSubTopicid">
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    (change)="validateInputStartTimeFormate(chapterObj.startTime)"
+                                                    placeholder="Start Time(HH:MM:SS)"
+                                                    [(ngModel)]="chapterObj.startTime"
+                                                    onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 58">
+                                                <small class="text-danger"
+                                                    *ngIf="StartTimeFormateErrorValidation != ''">{{
+                                                    StartTimeFormateErrorValidation
+                                                    }}</small>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    placeholder="End Time(HH:MM:SS)" [(ngModel)]="chapterObj.endTime"
+                                                    (change)="validateInputEndTimeFormate(chapterObj.endTime)"
+                                                    (change)="validateTotime(chapterObj.endTime)"
+                                                    onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 58">
+                                                <small class="text-danger"
+                                                    *ngIf="EndTimeFormateErrorValidation != ''">{{
+                                                    EndTimeFormateErrorValidation
+                                                    }}</small>
+                                            </td>
+                                            <td>
+                                                <input type="file" accept=".png, .jpg, .jpeg" class="form-control"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    (change)="onFileChangeSubTopic($event)"
+                                                    [(ngModel)]="chapterObj.thumbNailImage">
+                                            </td>
+                                            <td>
+                                                <div class="col-lg-12">
+
+                                                    <button type="button" (click)="addchapterItem()"
+                                                        class="btn btn-secondary btn-circle btn-sm"><span
+                                                            class="material-symbols-outlined" style="float: left;">
+                                                            add_circle
+                                                        </span></button>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr *ngFor="let list of chapterChildArray;let i=index">
+                                            <td>{{i+1}}</td>
+                                            <td>
+                                                <input type="text" class="form-control" placeholder="Sub Topic Name"
+                                                    maxlength="120" [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="chapterChildArray[i].subTopicName">
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control" placeholder="Sub Topic Id"
+                                                    maxlength="120" [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="chapterChildArray[i].oldSubTopicid">
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="chapterChildArray[i].startTime">
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="chapterChildArray[i].endTime">
+                                            </td>
+                                            <!-- <td *ngIf="showfileField != 0 && chapterChildArray[i].thumbNailImage">
+                                                <input type="text" class="form-control" placeholder="Chapter ThumbNail"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="chapterChildArray[i].thumbNailImage">
+                                            </td> -->
+                                            <td>
+                                                <div class="form-group" style="display: flex;
+                                                align-items: center;">
+                                                    <input type="file" class="form-control"
+                                                        placeholder="Chapter ThumbNail"
+                                                        (change)="onFileChangeChildSubTopic($event, i)">
+                                                    <button (click)="ViewUpload(chapterChildArray[i].thumbNailImage)"
+                                                        class="btn btn-primary btn-sm">
+                                                        <span class="material-symbols-outlined">visibility</span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div style="display: flex;">
+
+                                                    <button type="button" (click)="removechapterItem(i,list)"
+                                                        class="btn btn-warning btn-circle btn-sm"><span
+                                                            class="material-symbols-outlined">
+                                                            delete_forever
+                                                        </span> </button>
+                                                    &nbsp;&nbsp;
+                                                    <!-- <button *ngIf="list.id" type="button" (click)="editChapterItem(i,list)"
+                                                        class="btn btn-secondary btn-circle btn-sm"><span
+                                                            class="material-symbols-outlined">
+                                                            edit
+                                                        </span> </button> -->
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin: 1px;" class="row">
+                    <div class="col-xl-12 col-lg-12 col-sm-12 col-md-12 col-xs-12 text-right ">
+                        <button type="submit" class="btn btn-secondary btn-round btn-sm" (click)="SubmitSubTopic()"
+                            style="margin-right: 5px;"><span class="material-symbols-outlined" style="float: left;">
+                                done_all
+                            </span>Submit</button>
+
+                        <button type="reset" data-bs-dismiss="modal" class="btn btn-warning btn-round btn-simple btn-sm"
+                            (click)="clearchapter()"><span class="material-symbols-outlined" style="float: left;">
+                                cancel
+                            </span> Cancel</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<ngx-spinner type="ball-fussion" size="medium" bdColor="rgb(183 182 182 / 80%)"></ngx-spinner>

@@ -1,0 +1,607 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <form [formGroup]="organizationForm" (ngSubmit)="onSubmitOrganization(organizationForm.value)">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 ">
+                            <h5>Institution Structure</h5>
+                        </div>
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                            <button type="button" class="btn btn-secondary btn-round"
+                                [routerLink]="['/master/organization-structure-list']"><span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    arrow_left_alt
+                                </span>Back
+
+
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-block">
+                    <div class="row">
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Organization Name </label><sup class="text-danger">*</sup>
+                            <input class="form-control" type="text" list="codes" placeholder="Organization Name"
+                                maxlength="150" [(ngModel)]="organizationName" [readonly]="isFieldDisabled || instituteId"
+                                [ngModelOptions]="{standalone: true}"
+                                (change)="onChangeOrganization($event, 'organisationName')"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                            <datalist id="codes">
+                                <option *ngFor="let org of organizationListArray" [value]="org.organisationName">
+                                </option>
+                            </datalist>
+
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Group </label><sup class="text-danger">*</sup>
+                            <input class="form-control" type="text" list="codesGroup" placeholder="Group Name"
+                                maxlength="150" [(ngModel)]="groupName" (change)="onChangeGroup($event, 'groupName')"
+                                [readonly]="isFieldDisabled || instituteId" [ngModelOptions]="{standalone: true}"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                            <datalist id="codesGroup">
+                                <option *ngFor="let grp of listOfGroupArray" [value]="grp.groupName">
+                                </option>
+                            </datalist>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Institute Short Name </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="institutionShortName" class="form-control"
+                                maxlength="10" placeholder="Institute Short Name" [(ngModel)]="institutionShortName"
+                                [readonly]="isFieldDisabled"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Institute Name </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="institutionName" class="form-control" maxlength="70"
+                                placeholder="Institute Name" [(ngModel)]="institutionName" [readonly]="isFieldDisabled"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Institute Head </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="institutionHead" class="form-control" maxlength="150"
+                                placeholder="Institute Head" [(ngModel)]="institutionHead" [readonly]="isFieldDisabled"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Optional Description </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="optionalDiscription" class="form-control"
+                                maxlength="150" placeholder="Optional Description" [(ngModel)]="optionalDiscription"
+                                [readonly]="isFieldDisabled">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Address </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="address" class="form-control" placeholder="Address"
+                                maxlength="250" [(ngModel)]="address" [readonly]="isFieldDisabled">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Pincode </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="pinCode" class="form-control" placeholder="Pincode"
+                                [(ngModel)]="pinCode" [readonly]="isFieldDisabled" (change)="onChangePincode(pinCode)"
+                                maxlength="6"
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31">
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Post office </label><sup class="text-danger">*</sup>
+                            <ng-select [items]="postOfficeArray" formControlName="postOffice" bindLabel="postOffice"
+                                bindValue="id" placeholder="Post Office" [(ngModel)]="postOffice"
+                                [readonly]="isFieldDisabled" [ngModelOptions]="{standalone: true}"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Taluk </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="taluk" class="form-control" placeholder="Taluk"
+                                [(ngModel)]="taluk" readonly>
+
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>District </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="district" class="form-control" placeholder="District"
+                                [(ngModel)]="district" readonly>
+
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>State </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="state" class="form-control" placeholder="State"
+                                [(ngModel)]="state" readonly>
+
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Country </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="country" class="form-control" placeholder="Country"
+                                [(ngModel)]="country" readonly>
+
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+
+
+                            <label>Email </label><sup class="text-danger">*</sup>
+
+                            <input type="email" formControlName="email" class="form-control" placeholder="Email"
+                                [(ngModel)]="email" [readonly]="isFieldDisabled" maxlength="150"
+                                pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" (keypress)="selectEmail($event)" required email
+                                onkeypress="return (event.charCode==46) || (event.charCode == 64) || (event.charCode >= 95 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91) || (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31" />
+                            <small
+                                *ngIf="organizationForm.controls['email'].hasError('email')&&(organizationForm.controls['email'].touched ||organizationForm.controls['email'].dirty)"
+                                class="text-danger">Invalid Email Id</small>
+
+
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Mobile Number </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="mobile" class="form-control" placeholder="Mobile number"
+                                [(ngModel)]="mobile" [readonly]="isFieldDisabled"
+                                (change)="selectMobile()" maxlength="15" minlength="6"
+                                onkeypress='return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 40 || event.charCode === 41 || event.charCode === 45 || event.charCode === 43 || event.charCode <= 31'>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Landline </label>
+                            <input type="text" maxlength="12"
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                formControlName="landline" class="form-control" placeholder="Landline"
+                                [(ngModel)]="landline" [readonly]="isFieldDisabled">
+
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label for="webSite">Website </label><sup class="text-danger">*</sup>
+                            <input type="text" formControlName="webSite" class="form-control" placeholder="Website"
+                                maxlength="250" (keypress)="selectEmail($event)" [(ngModel)]="webSite"
+                                [readonly]="isFieldDisabled" pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$">
+                            <small
+                                *ngIf="organizationForm.controls['webSite'].hasError('webSite')&&(organizationForm.controls['webSite'].touched ||organizationForm.controls['webSite'].dirty)"
+                                class="text-danger">Invalid Website</small>
+                            <!-- <small *ngIf="webSite.invalid && (webSite.dirty || webSite.touched)">
+                                    <small *ngIf="webSite.errors.required">
+                                      Website is required.
+                                    </small>
+                                    <small *ngIf="webSite.errors.invalidWebsite">
+                                      Please enter a valid website URL.
+                                    </small>
+                                </small> -->
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Upload Logo </label>
+                            <input type="file" placeholder="Max.Size should be 1MB" class="form-control"
+                                (input)="onFileChange($event)" accept="image/x-png,image/jpg,image/jpeg" [(ngModel)]="logoName">
+                            <button *ngIf="logoName" type="button" (click)="ViewUpload()"
+                                class="btn btn-primary btn-circle btn-sm"><span class="material-symbols-outlined"
+                                    style="float: left;">
+                                    visibility
+                                </span>
+                            </button>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label></label>
+                            <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                                <button *ngIf="!instituteId" [hidden]="hideAdd" type="button" class="btn btn-sm btn-secondary btn-round"
+                                    (click)="onSubmitOrganization(organizationForm.value)"> <span
+                                        class="material-symbols-outlined" style="float: left;">
+                                        add_circle
+                                    </span> &nbsp; Add Institution
+                                </button>
+                                <button *ngIf="decryptedArray" type="button" class="btn btn-sm btn-secondary btn-round"
+                                    (click)="onSubmitOrganization(organizationForm.value)"> <span
+                                        class="material-symbols-outlined" style="float: left;">
+                                        update
+                                    </span>Update
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <div class="row">
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 ">
+                            <h5>Branch Details</h5>
+                        </div>
+                        <div [hidden]="hideOptAdd"
+                            class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                            <button type="button" (click)="addBranch()" data-bs-toggle="modal"
+                                data-bs-target="#branchAdd" class="btn btn-sm btn-secondary btn-round"> <span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    add_circle
+                                </span>&nbsp; Add Branch <span class="material-symbols-outlined" style="float: left;">
+
+                                </span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="table-responsive table-editable">
+                                <table class="table  table-responsive-md text-center" style="width:100% ">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Branch Name </th>
+                                            <th>Address </th>
+                                            <th>Pincode </th>
+                                            <!-- <th>Post Office </th> -->
+                                            <th>Taluk </th>
+                                            <th>District </th>
+                                            <th>State </th>
+                                            <th>Country </th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let list of allBranchList;let i=index">
+                                            <td>{{i+1}}</td>
+                                            <td>{{list.branchName}}</td>
+                                            <td>{{list.address}}</td>
+                                            <td>{{list.pinCode}}</td>
+                                            <!-- <td>{{list.PostOfficeName}}</td> -->
+                                            <td>{{list.thalukName}}</td>
+                                            <td>{{list.districtName}}</td>
+                                            <td>{{list.stateName}}</td>
+                                            <td>{{list.countryName}}</td>
+                                            <td>
+                                                <div>
+
+                                                    <button type="button" data-bs-toggle="modal"
+                                                        data-bs-target="#branchAdd"
+                                                        (click)="getBrachById(list.id, list.organizationId, list.groupId, list.institutionId)"
+                                                        class="btn btn-sm btn-secondary btn-round"> <span
+                                                            class="material-symbols-outlined" style="float: left;">
+                                                            edit
+                                                        </span> Edit
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+                <br>
+                <div class="card-header">
+                    <div class="row">
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 ">
+                            <h5>Statutory Information</h5>
+                        </div>
+                        <div [hidden]="hideOptAdd"
+                            class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                            <button type="button" (click)="addstatutory()" data-bs-toggle="modal"
+                                data-bs-target="#statutoryinformationAdd" class="btn btn-sm btn-secondary btn-round">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    add_circle
+                                </span>&nbsp; Add Statutory</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="table-responsive table-editable">
+                                <table class="table  table-responsive-md text-center" style="width:100% ">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Branch Name </th>
+                                            <th>Document Type </th>
+                                            <th>Document Name </th>
+                                            <th>Document Number</th>
+                                            <!-- <th>Document</th> -->
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <tr *ngFor="let list of allStatutoryList;let i=index">
+                                            <td>{{i+1}}</td>
+                                            <td>{{list.branchName}}</td>
+                                            <td>{{list.documentTypeDesc}}</td>
+                                            <td>{{list.documentName}}</td>
+                                            <td>{{list.documentNumber}}</td>
+                                            <!-- <td>
+                                                <div>
+                                                    <button type="button" (click)="view(list)"
+                                                        class="btn btn-sm btn-primary btn-round">View</button>
+                                                </div>
+                                            </td> -->
+                                            <td>
+                                                <div>
+                                                    <button type="button" data-bs-toggle="modal"
+                                                        data-bs-target="#statutoryinformationAdd"
+                                                        (click)="getStatutoryById(list.id, list.organizationId, list.groupId, list.institutionId)"
+                                                        class="btn btn-sm btn-secondary btn-round">
+                                                        <span
+                                                            class="material-symbols-outlined" style="float: left;">
+                                                            edit
+                                                        </span>Edit</button>
+                                                </div>
+                                            </td>
+                                            <!-- <td>{{list.taluk}}</td>
+                                            <td>{{list.district}}</td>
+                                            <td>{{list.state}}</td>
+                                            <td>{{list.country}}</td> -->
+                                            <!-- <td>
+                                                <ng-select [items]="branchlist" bindLabel="name" bindValue="id"
+                                                    [ngModelOptions]="{standalone: true}" placeholder="Branch Name"
+                                                    [(ngModel)]="statutorychildArray[i].statutorybranch">
+                                                </ng-select>
+                                            </td>
+                                            <td>
+                                                <ng-select [items]="doctypelist" bindLabel="name" bindValue="id"
+                                                    [ngModelOptions]="{standalone: true}" placeholder="Documnent Type"
+                                                    [(ngModel)]="statutorychildArray[i].docType">
+                                                </ng-select>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control" placeholder="Document Name"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="statutorychildArray[i].docName">
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control" placeholder="Document Number"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="statutorychildArray[i].docNo">
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control" placeholder="Upload Document"
+                                                    value="{{filename}}" [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="statutorychildArray[i].docUpload">
+                                            </td>
+                                            <td>
+                                                <div class="col-lg-12">
+
+                                                    <button type="button" (click)="removestatutoryitems(i)"
+                                                        class="btn btn-danger btn-circle btn-sm"><i
+                                                            class="zmdi zmdi-delete"></i>remove</button>
+
+                                                </div>
+                                            </td> -->
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="row text-end">
+                        <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12 text-right">
+                            <button type="button" (click)="swalFire()" class="btn btn-secondary btn-round"><span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Submit
+                            </button> &nbsp;&nbsp;
+                            <button type="button" [routerLink]="['/master/organization-structure-list']"
+                                class="btn btn-warning btn-round"><span class="material-symbols-outlined"
+                                    style="float: left;">
+                                    cancel
+                                </span>Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" id="branchAdd" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form [formGroup]="BranchSubmitForm" (ngSubmit)="onSubmitBranch(BranchSubmitForm.value)">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h4 class="modal-title">Branch Details</h4>
+                    <button type="button" class="btn-close" #closeButton data-bs-dismiss="modal"></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Branch Name</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch Name" maxlength="150"
+                                formControlName="branchName" [(ngModel)]="branchName"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Branch Short Name</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch Short Name" maxlength="10"
+                                formControlName="branchShortName" [(ngModel)]="branchShortName"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Head</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch Head" maxlength="100"
+                                formControlName="branchHead" [(ngModel)]="branchHead"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Mobile</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" maxlength="10"
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                placeholder="Branch Mobile" formControlName="mobile" [(ngModel)]="branchMobile"
+                                (change)="onChangeBranchMobileNumber($event)">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Landline</label><sup class="text-danger">*</sup>
+                            <input type="text" maxlength="12"
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                class="form-control" placeholder="Branch Landline" formControlName="landline"
+                                [(ngModel)]="branchlandline">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Email</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch Email" formControlName="email"
+                                [(ngModel)]="branchEmail" maxlength="150">
+                            <small
+                                *ngIf="BranchSubmitForm.controls['email'].hasError('email')&&(BranchSubmitForm.controls['email'].touched ||BranchSubmitForm.controls['email'].dirty)"
+                                class="text-danger">Invalid Email Id</small>
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Address</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch Address"
+                                formControlName="address" [(ngModel)]="branchAddress" maxlength="250">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Pincode</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch Pincode" maxlength="6"
+                                formControlName="pinCode" [(ngModel)]="branchpinCode"
+                                (change)="onChangePincodeBranch($event)" 
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Post Office</label><sup class="text-danger">*</sup>  
+                            <ng-select [items]="branchPostOfficeArray" [ngModelOptions]="{standalone: true}" 
+                                bindLabel="postOffice" bindValue="id" placeholder="Post Office"
+                                [(ngModel)]="branchPostOffice"></ng-select>
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Taluk</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch Taluk" formControlName="taluk"
+                                [(ngModel)]="branchTaluk" readonly>
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>District</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch District"
+                                formControlName="district" [(ngModel)]="branchDistric" readonly>
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>State</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch State" formControlName="state"
+                                [(ngModel)]="branchState" readonly>
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Country</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" placeholder="Branch Country"
+                                formControlName="country" [(ngModel)]="branchCountry" readonly>
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Logo</label><sup class="text-danger">*</sup>
+                            <input type="file" class="form-control" placeholder="Logo"
+                                [(ngModel)]="branchDoc" [ngModelOptions]="{standalone: true}" (input)="onFileChangeBranch($event)"
+                                accept="image/x-png,image/jpg,image/jpeg">
+                            <button *ngIf="branchUploadImage" type="button" (click)="ViewUploadBranch()" class="btn btn-primary btn-circle btn-sm"><span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    visibility
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div [hidden]="showBranchId" class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <button type="submit" (click)="submitBranch()" class="btn btn-secondary btn-sm"> <span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Submit</button> &nbsp;&nbsp;
+                        </div>
+                        <div [hidden]="showBranchIdUpdate" class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <button type="submit" class="btn btn-secondary btn-sm"><span class="material-symbols-outlined"
+                                    style="float: left;">
+                                    update
+                                </span>Update</button> &nbsp;&nbsp;
+                        </div>
+                        <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <button type="button" (click)="cancelBranch()" class="btn btn-warning"><span
+                                    class="material-symbols-outlined" style="float: left;">
+
+                                </span>Cancel
+                            </button>
+                        </div> -->
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <button type="button" (click)="cancelBranch()" class="btn btn-warning btn-sm"><span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span>Cancel</button>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="statutoryinformationAdd" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form>
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h4 class="modal-title">Statutory Information</h4>
+                    <button type="button" class="btn-close" #closeStatutoryButton data-bs-dismiss="modal"></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Branch Name</label><sup class="text-danger">*</sup>
+                            <ng-select [items]="allBranchList" [ngModelOptions]="{standalone: true}"
+                                bindLabel="branchName" bindValue="branchCode" [(ngModel)]="branch"
+                                placeholder="Branch Name"></ng-select>
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Document Type</label><sup class="text-danger">*</sup>
+                            <ng-select [items]="docList" [ngModelOptions]="{standalone: true}"
+                                bindLabel="applicationCodeDesc" bindValue="applicationCode" [(ngModel)]="document"
+                                placeholder="Document Type"></ng-select>
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Document Name</label><sup class="text-danger">*</sup>
+                            <input type="text" class="form-control" [ngModelOptions]="{standalone: true}"
+                                maxlength="150" [(ngModel)]="documentname" placeholder="Document Name"
+                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Document Number</label><sup class="text-danger">*</sup>
+                            <input type="text" [(ngModel)]="documentNumber" maxlength="20"
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                [ngModelOptions]="{standalone: true}" class="form-control"
+                                placeholder="Document Number">
+                        </div>
+                        <div class="form-group col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <label>Document Upload</label><sup class="text-danger">*</sup>
+                            <input id="file" type="file" [ngModelOptions]="{standalone: true}"
+                                placeholder="Max.Size should be 1MB" class="form-control" (input)="onFileChangeDocument($event)"
+                                [(ngModel)]="docUpload">
+                                <button *ngIf="documentUploadedImage" type="button" (click)="ViewUploadDocument()" class="btn btn-secondary btn-circle btn-sm"><span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    visibility
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="row">
+                        <div *ngIf="!this.statutoryId" class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <button type="submit" (click)="onSubmitStatutory($event)"
+                                class="btn btn-secondary btn-sm"><span class="material-symbols-outlined"
+                                    style="float: left;">
+                                    done_all
+                                </span>Submit</button>&nbsp;&nbsp;
+                        </div>
+                        <div *ngIf="this.statutoryId" class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <button type="button" (click)="onUpdateStatutory($event)" class="btn btn-secondary btn-sm"> <span
+                                    class="material-symbols-outlined" style="float: left;">update
+                                </span>Update</button>&nbsp;&nbsp;
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            <button type="button" (click)="cancelstatutory()" class="btn btn-warning btn-sm"><span
+                                    class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span>Cancel</button>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>

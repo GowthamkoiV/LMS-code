@@ -1,0 +1,226 @@
+<!-- <p>course-wise-subject-details works!</p> -->
+<div class="auth-main" style="font-family: sofia-pro, sans-serif;">
+    <div class="auth-wrapper-class v3">
+        <div class="auth-form" [ngStyle]="{'background-image': selectedTabBackground}"
+            style="background-image: url('assets/images/Group 1000002623.png'); width: 100% ;height: 100%;">
+            <div style="position: absolute; top: 10px; left: 10px; display: flex; gap: 10px;">
+                <!-- <button type="button" class="btn btn-secondary" style="background-color: transparent; border: none"
+                    (click)="onClickBack()">
+                    <img class="ico" src="assets/images/Arrow 1.png" style="height: 30px;" alt=""><br>
+                </button> -->
+
+            </div>
+            <div style="position: absolute; top: 10px; right: 10px; display: flex; gap: 10px;">
+                <app-my-profile></app-my-profile>
+            </div>
+            <!-- <button *ngIf="chapterData" type="button" (click)="onClickRoute()" class="myProfile-button" style="margin-left: 30px; margin-top: 10px; width: 85px">
+                <span class="material-symbols-outlined" style="float: left;">
+                    arrow_left_alt
+                </span>Back
+            </button> -->
+            <div
+                style="display: flex; flex-direction: row; margin-top: 80px; background-color: transparent; border: none;">
+
+                <div class="body" style="width: 18%;margin-left: 10px;">
+                    <div *ngIf="viewHome" style="background-color: transparent; border: none;">
+
+
+
+                        <!-- <div class="row">
+                            <div class="form-group col-lg-10"
+                                style="margin-left: 25px; color: rgba(12, 62, 159, 1)white">
+                                <label>Year</label><sup class="text-danger"> * </sup>
+                                <ng-select [items]="yearList" bindLabel="applicationCodeDesc"
+                                    bindValue="applicationCode" placeholder="Year" [(ngModel)]="year"
+                                    (change)="onChangeYear($event)">
+                                </ng-select>
+                            </div>
+                        </div> -->
+
+                        <br>
+
+                        <div *ngIf="subjectDetailsArray?.length > 0"
+                            style="display: flex; justify-content: space-between; color: rgba(12, 62, 159, 1);">
+                            <div style="text-align: left;margin-left: 25px;">All</div>
+                            <div style="text-align: right;margin-right: 30px;">{{ subjectDetailsArray?.length }} :
+                                Courses</div>
+                        </div>
+                        <div class="body"
+                            style="width: 285px; overflow-y: auto; background-color: transparent;">
+                            <ul class="tabs" style="list-style-type: none; padding: 0; margin: 0;">
+                                <li [class.selected-tab]="selectedSubject === subject.subjectCode ? 'red' : 'black'"
+                                    class="tab" *ngFor="let subject of subjectDetailsArray"
+                                    (click)="fetchchapterDetails(subject.subjectCode)"
+                                    style="font-size: 11px; border: 0px; padding: 10px; display: flex; align-items: center; width: 100%; background-color: transparent;">
+
+                                    <!-- Image Container -->
+                                    <div style="flex: 0 0 80px; margin-right: 10px;">
+                                        <img [src]="subject.chapterThumbnail" style="width: 100%; height: auto;">
+                                    </div>
+
+                                    <!-- Text Container -->
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: bold; font-size: 14px;">
+                                            {{ subject.subjectName }}
+                                        </div>
+                                        <div style="font-size: 12px; color: white">
+                                            Chapters: {{ chapterArray?.length }}
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <div class="container-fluid">
+                    <!-- View Home -->
+
+                    <div *ngIf="viewHome && activateTab && chapterArray?.length > 0"
+                        style="background-color: transparent; border: none; color:rgba(12, 62, 159, 1);">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12"
+                            style="display: flex;">
+                            <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3">
+                                <h4>Subject Details</h4> &nbsp;&nbsp;
+                            </div>
+                            <div class="form-group col-lg-9 col-xl-9 col-sm-9 col-md-9 col-xs-9"
+                                style="text-align: end;display: flex;">
+                                <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3"
+                                    style="text-align: start">
+                                    <ng-select [items]="chaptersListArray" bindLabel="chapter" bindValue="chapter"
+                                        placeholder="Chapter" [(ngModel)]="chapterName" (change)="chapterDetails('')">
+                                    </ng-select>
+                                </div> &nbsp;&nbsp;
+                                <!-- <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-6 col-xs-6" style="display: flex;height: 49px;margin-top: 10px;">
+                                    <button class="myProfile-button" 
+                                        (click)="chapterDetails('')">
+                                        <span class="material-symbols-outlined" style="float: left;">
+                                            done_all
+                                        </span>Search</button> &nbsp;
+                                    <button class="myProfile-button" 
+                                        (click)="fetchchapterDetails(this.fetchselectedSubject);clear()">
+                                        <span class="material-symbols-outlined" style="float: left;">
+                                            cancel
+                                        </span>Clear</button>
+                                </div> -->
+                            </div>
+                        </div>
+                        <!-- <h5 style="color: black;">Chapter</h5>
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-6 col-xs-6" style="display: flex;">
+                            <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3">
+                                <ng-select [items]="chaptersListArray" bindLabel="chapter" bindValue="chapter"
+                                    placeholder="Chapter" [(ngModel)]="chapterName">
+                                </ng-select>
+                            </div> &nbsp;&nbsp;
+                            <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3">
+                                <button type="submit" class="btn btn-secondary btn-round" (click)="chapterDetails('')">
+                                    <span class="material-symbols-outlined" style="float: left;">
+                                        done_all
+                                    </span>Go</button>
+                            </div>
+                        </div> -->
+                        <div class="body" style="padding-right: 3%; background-color: transparent; border: none">
+                            <br>
+                            <br>
+                            <ul class="tabs">
+                                <div class="row">
+                                    <div (click)="getChapterDetails(chapter)"
+                                        *ngFor="let chapter of chapterArray, let i = index"
+                                        class="col-md-3 col-lg-3 col-xl-3 col-sm-12 position-relative">
+                                        <img [src]="chapter.chapterThumbnail" class="img-fluid"
+                                            style="width: 100%; border-radius: 10px;">
+                                        <div class="overlay">
+                                            <div class="overlay-text">{{ i + 1 }}. {{ chapter.chapter }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Browse DT Files -->
+
+                    <div *ngIf="browseDTfiles" id="browseFromDT">
+
+                        <div style="text-align: end; background-color: transparent; border: none;">
+                            <button type="button" class="btn btn-secondary" (click)="onClickScreenshot()"> <i
+                                    class="fa-solid fa-pencil"></i></button>
+
+                        </div>
+                        <input type=file id="fileInput" style="width: 50%" (change)="onFileChange($event)"
+                            style="display: none;">
+                        <div class="row" style="width: 100%;height: 50%;margin: 1%;margin-left: 0px;">
+                            <div #documentsContainer id="documentContainer"
+                                style="width: 100%;height: 70%;margin-top: -4%;margin-bottom: 0%;margin-left: -8%;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- White Board -->
+
+                    <div *ngIf="whiteBoard" id="whiteBoard"
+                        style="height: 700px !important; width:1862px !important; margin-left: -270px;">
+                        <canvas-whiteboard class="canvaswhiteBoard" [options]="canvasOptions"></canvas-whiteboard>
+                    </div>
+
+                    <!-- to show the annotated screenshots -->
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <div
+                        style="display: flex; flex-direction: column; align-items: center; padding-top: 50px; background-color: transparent; border: none">
+                        <img id="myImageElementId" style="max-width: 800px" class="img-fluid" src="{{screenshotUrl}}"
+                            (click)="onClickImage($event.target)" />
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="phone">
+                <input class="inputClass" type="radio" name="s" id="s1" checked="checked">
+                <input class="inputClass" type="radio" name="s" id="s2">
+                <input class="inputClass" type="radio" name="s" id="s3">
+                <input class="inputClass" type="radio" name="s" id="s4">
+                <label for="s1" (click)="OpenHomes()"><img src="assets/images/home.png"></label>
+                <label for="s2" (click)="onClickBack()"><img src="assets/images/Create Session.png"></label>
+                <label for="s3" (click)="OpenBrowseFiles()"><img src="assets/images/Browse DT FIles.png"></label>
+                <label for="s4" (click)="OpenWhiteboard()"><img src="assets/images/White Board (1).png"></label>
+                <div class="circle"></div>
+                <div class="phone_content">
+                    <div class="phone_bottom">
+                        <span class="indicator"></span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<ngx-spinner type="ball-fussion" size="medium" bdColor="rgb(183 182 182 / 80%)"></ngx-spinner>

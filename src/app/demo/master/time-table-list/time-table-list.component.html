@@ -1,0 +1,154 @@
+<!-- <p>organization-struction-list works!</p> -->
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h5>Time Table List </h5>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button *ngIf="performUserPermission.add == 1 || localStorageData.isSuperAdmin == 1"
+                            type="button" class="btn btn-secondary btn-sm" [routerLink]="['/master/time-table']"
+                            (click)="onClickBack()">
+                            <span class="material-symbols-outlined" style="float: left;">add_circle</span> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin: 10px; line-height: 35px;">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" #datatableObject
+                            class="table table-responsive table-striped row-border hover"
+                            style="border-color: mediumpurple;">
+                            <tfoot>
+                                <tr>
+                                    <ng-container *ngFor="
+                                  let columnData of dataTableColomnDef;
+                                  let i = index
+                                ">
+                                        <th>
+                                            <ng-container *ngIf="i !== 10 && i !== 11 && i !== 0">
+                                                <input type="text" [placeholder]="'Search ' + columnData.title"
+                                                    [name]="'search-' + columnData.data" />
+                                            </ng-container>
+                                            <ng-container *ngIf="i == 10 || i == 11">
+                                                <input type="date" [placeholder]="'Search ' + columnData.title"
+                                                    [name]="'search-' + columnData.data" />
+                                            </ng-container>
+                                        </th>
+                                    </ng-container>
+                                </tr>
+                            </tfoot>
+                            <td>
+
+                                <div *ngIf="showContextMenu" style="position: absolute; background: white ;z-index: 1;"
+                                    [style.top.px]="yPos" [style.left.px]="xPos">
+                                    <!-- Dropdown content goes here -->
+                                    <button
+                                        *ngIf="performUserPermission.edit == 1 || localStorageData.isSuperAdmin == 1"
+                                        type="button" class="dropdown-item"
+                                        style="background-color: #673ab7; color: white;"
+                                        (click)="onClickEdit(tableElementData)">
+                                        <span class="material-symbols-outlined" style="vertical-align: middle;">
+                                            edit
+                                        </span> &nbsp; Edit </button>
+                                    <button
+                                        *ngIf="performUserPermission.view == 1 || localStorageData.isSuperAdmin == 1"
+                                        type="button" class="dropdown-item" (click)="onClickView(tableElementData)"
+                                        style="background-color: #673ab7; color: white;"
+                                        style="background-color: #673ab7; color: white;" data-bs-toggle="modal"
+                                        data-bs-target="#chapterUploadModal">
+                                        <span class="material-symbols-outlined" style="vertical-align: middle;">
+                                            visibility
+                                        </span>&nbsp; View
+                                    </button>
+                                </div>
+                            </td>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-sm-12" style="background-color: white;" id="printDetails" style="display: none;" style="font-family: sofia-pro, sans-serif;">
+    <div class="hidden_div">
+        <table class="table table-resposive table-hover">
+            <thead>
+                <tr style="height: 100px;width: 100px; border: 3px solid #673ab785;"
+                    *ngFor="let day of weekArray;let j = index">
+                    <td style="height: 100px;width: 100px; border: 3px solid #673ab785;">
+                        <h6>{{day.dayName}}</h6>
+                    </td>
+
+                    <td style="height: 100px;width: 100px; border: 3px  solid #673ab785;"
+                        *ngFor="let per of day.perioad;let i = index">
+                        <div *ngIf="j == 0" class="text-center">
+                            <h6>{{per.subjectName}}</h6><br>
+                            <h5>{{per.fromTime}} - {{per.toTime}}</h5><br>
+                        </div>
+                        <div *ngIf="j != 0 && per.period !='B'">
+                            <h5 *ngIf="per.isExtraPeriod == 1">{{per.fromTime}} - {{per.toTime}}
+                            </h5>
+                            <h6>subject : {{per.subjectName}}</h6>
+                            <br>
+                            <h6>Tutor : {{per.tutorName}}</h6>
+                        </div>
+
+                    </td>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+
+<div class="modal" id="chapterUploadModal" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content" style="padding:1%">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Time Table View</h4>
+                <button *ngIf="performUserPermission.print == 1 || localStorageData.isSuperAdmin == 1" type="button"
+                    class="btn btn-secondary btn-sm" (click)="PrintTimeTable()" style="margin-left: 70%;">
+                    <span class="material-symbols-outlined" style="float: left;">print</span> Print
+                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="overflow-y: auto;">
+                    <table class="table table-resposive table-hover">
+                        <thead>
+                            <tr style="height: 100px;width: 100px; border: 3px solid #673ab785;"
+                                *ngFor="let day of weekArray;let j = index">
+                                <td style="height: 100px;width: 100px; border: 3px solid #673ab785;">
+                                    <h6>{{day.dayName}}</h6>
+                                </td>
+
+                                <td style="height: 150px; border: 3px  solid #673ab785;"
+                                    *ngFor="let per of day.perioad;let i = index">
+                                    <div style="width: 100px;" *ngIf="j == 0">
+                                        <h6>{{per.subjectName}}</h6><br>
+                                        <h5>{{per.fromTime}} - {{per.toTime}}</h5><br>
+                                    </div>
+                                    <div style="width: 150px;" *ngIf="j != 0 && per.period !='B'">
+                                        <h5 *ngIf="per.isExtraPeriod == 1">{{per.fromTime}} - {{per.toTime}}
+                                        </h5>
+                                        <h6>subject : {{per.subjectName}}</h6>
+                                        <br>
+                                        <h6>Tutor : {{per.tutorName}}</h6>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>

@@ -1,0 +1,273 @@
+<!-- Horizontal View -->
+
+<!-- <div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Course Details</h5>
+            </div>
+            <div class="card-block" style="padding-bottom: 5px; padding-top: 5px; padding-left: 5px;">
+                <div class="row">
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Academic Year</label><sup class="text-danger"> * </sup>
+                        <ng-select [items]="acdemicYearArray" bindLabel="academicYear" bindValue="academicYear"
+                            (change)="onChangeAcademicYear()" placeholder="Academic Year" [(ngModel)]="academicYear">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Graduation <sup class="text-danger">*</sup></label>
+                        <ng-select [items]="graduationDetailArray" bindLabel="graduationTypeVal"
+                            bindValue="graduationType" placeholder="Education" (change)="onChangeGraduation()"
+                            [(ngModel)]="graduationType">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Department Type</label><sup class="text-danger"> * </sup>
+                        <ng-select [items]="departmentArray" bindLabel="departmentName" bindValue="departmentCode"
+                            placeholder="Department" (change)="onChangeDepartmentType()" [(ngModel)]="departmentCode">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Course</label><sup class="text-danger"> * </sup>
+                        <ng-select [items]="courseDetailsArray" bindLabel="courseVal" bindValue="courseCode"
+                            placeholder="Select Course" [(ngModel)]="courseCode" (change)="onChangeCourse()"
+                            class="courseCode"></ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Stream</label><sup class="text-danger"> *</sup>
+                        <ng-select [items]="streamDetailsArray" bindLabel="streamName" bindValue="streamCode"
+                            placeholder="Stream" [(ngModel)]="streamCode" (change)="onChangeStream()"
+                            class="streamCode">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Class</label><sup class="text-danger"> * </sup>
+                        <ng-select [items]="yearDetailsArray" bindLabel="yearVal" bindValue="year" placeholder="Class"
+                            (change)="onChangeClass()" [(ngModel)]="year">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Semester</label><sup class="text-danger"> * </sup>
+                        <ng-select [items]="semesterDetailsArray" bindLabel="semesterVal" bindValue="semester"
+                            placeholder="Semester" (change)="onChangeSemester()" [(ngModel)]="semester">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Section</label><sup class="text-danger"> * </sup>
+                        <ng-select [items]="sectionDetailsArray" bindLabel="sectionVal" bindValue="section"
+                            placeholder="Select Section" [(ngModel)]="section" (change)="onChangeSection()"
+                            class="section"></ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Subject</label><sup class="text-danger"> * </sup>
+                        <ng-select [items]="subjectDetailsArray" bindLabel="subjectName" bindValue="subjectCode"
+                            placeholder="Subject" [(ngModel)]="subjectCode" (change)="onChangeSubject()">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label for="">Chapter</label><sup class="text-danger"> * </sup>
+                        <ng-select [items]="chapterArray" bindLabel="chapter" bindValue="chapter"
+                            placeholder="Select Chapter" [searchable]="true" [(ngModel)]="chapter"
+                            (change)="onChangeChapter($event)" class="chapter"></ng-select>
+                    </div>
+                    <div class="form-group col-lg-1 col-xl-1 col-sm-1 col-md-1 col-xs-12">
+                        <br>
+                        <button type="button" class="btn btn-secondary form-control" (click)="onClickSearch()">
+                            Get Topic
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div> -->
+
+<!-- Verticle View -->
+
+<!-- <div class="auth-main">
+    <div class="auth-wrapper v3">
+        <div class="auth-form" style="background: #e1d8f1">
+            <div class="card">
+                <div class="card-body">
+                    <div class="container">
+                        <div class="card-header text-center">
+                            <h5>Course Details</h5>
+                        </div>
+
+                        <div class="card-block" style="padding-bottom: 5px; padding-top: 5px; padding-left: 5px;">
+                            <div class="row">
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Academic Year</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="acdemicYearArray" bindLabel="academicYear"
+                                        bindValue="academicYear" (change)="onChangeAcademicYear()"
+                                        placeholder="Academic Year" [(ngModel)]="academicYear">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Graduation <sup class="text-danger">*</sup></label>
+                                    <ng-select [items]="graduationDetailArray" bindLabel="graduationTypeVal"
+                                        bindValue="graduationType" placeholder="Education"
+                                        (change)="onChangeGraduation()" [(ngModel)]="graduationType">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Department Type</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="departmentArray" bindLabel="departmentName"
+                                        bindValue="departmentCode" placeholder="Department"
+                                        (change)="onChangeDepartmentType()" [(ngModel)]="departmentCode">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Course</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="courseDetailsArray" bindLabel="courseVal" bindValue="courseCode"
+                                        placeholder="Select Course" [(ngModel)]="courseCode" (change)="onChangeCourse()"
+                                        class="courseCode"></ng-select>
+                                        <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Stream</label><sup class="text-danger"> *</sup>
+                                    <ng-select [items]="streamDetailsArray" bindLabel="streamName"
+                                        bindValue="streamCode" placeholder="Stream" [(ngModel)]="streamCode"
+                                        (change)="onChangeStream()" class="streamCode">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Class</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="yearDetailsArray" bindLabel="yearVal" bindValue="year"
+                                        placeholder="Class" (change)="onChangeClass()" [(ngModel)]="year">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Semester</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="semesterDetailsArray" bindLabel="semesterVal"
+                                        bindValue="semester" placeholder="Semester" (change)="onChangeSemester()"
+                                        [(ngModel)]="semester">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Section</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="sectionDetailsArray" bindLabel="sectionVal" bindValue="section"
+                                        placeholder="Select Section" [(ngModel)]="section" (change)="onChangeSection()"
+                                        class="section"></ng-select>
+                                        <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label>Subject</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="subjectDetailsArray" bindLabel="subjectName"
+                                        bindValue="subjectCode" placeholder="Subject" [(ngModel)]="subjectCode"
+                                        (change)="onChangeSubject()">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label for="">Chapter</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="chapterArray" bindLabel="chapter" bindValue="chapter"
+                                        placeholder="Select Chapter" [searchable]="true" [(ngModel)]="chapter"
+                                        (change)="onChangeChapter($event)" class="chapter"></ng-select>
+                                        <br>
+                                </div>
+                                
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <br>
+                                    <button type="button" class="btn btn-secondary form-control" (click)="onClickSearch()">
+                                        Get Topic
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- Verticle View For Medimagic-->
+
+<div class="auth-main">
+    <div class="auth-wrapper v3">
+        <div class="auth-form" style="background-image: url('assets/images/Group 2264.png');">
+            <div style="position: absolute; top: 10px; right: 10px; display: flex; gap: 10px;">
+                <button type="button" (click)="onClickRoute()" class="btn btn-secondary"
+                style="background-color: transparent; border: none">
+                <img class="ico" src="assets/images/home (1).png"><br>
+              </button>
+                <app-my-profile></app-my-profile>
+            </div>
+            <div class="card card-blur" style=" display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 740px !important; /* Adjust this as necessary */
+            width: 100%;">
+
+                <div class="card-body" style="width: 503px;height: 659.08px;display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                width: 503px; /* Ensure this matches your card body width */
+                height: 659.08px; ">
+                    <a href="#" class="d-flex justify-content-center">
+                        <img src="assets/images/dalvkot_logo.png" style="width: 402px;height: 86px;margin-top: 0;" />
+                    </a>
+                    <div class="container p-0" style="width: 503px;">
+                        <h5 class="my-4 d-flex justify-content-center"
+                            style="font-family:'Sofia Sans', sans-serif;font-weight: 700;font-size: 25px; color: white; position: relative;">
+                            Course <span class="span-position" style="text-decoration: none;"> &nbsp;details</span>
+                            <div class="backgrond-rectangle-course"></div>
+                        </h5>
+
+                        <div class="card-block" style="padding-bottom: 5px; padding-top: 5px; padding-left: 5px;">
+                            <div class="row">
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label class="label" style="height: 0px;justify-content:left;margin-top: 10px;">Academic</label><sup class="text-danger"> * </sup>
+                                    <ng-select style="height: 50px; border-radius: 10px;" [items]="courseList"
+                                        bindLabel="applicationCodeDesc" bindValue="applicationCode"
+                                        placeholder="Academic" [(ngModel)]="courseCode">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label class="label" style="height: 0px;justify-content:left;margin-top: 10px;">Year</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="yearList" bindLabel="applicationCodeDesc"
+                                        bindValue="applicationCode" placeholder="Year" [(ngModel)]="year"
+                                        (change)="onChangeYear($event)">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label class="label" style="height: 0px;justify-content:left;margin-top: 10px;">Subject</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="subjectDeatails" bindLabel="subjectName" bindValue="subjectCode"
+                                        placeholder="Subject" [(ngModel)]="subjectCode" (change)="onClickSearch()">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <label class="label" style="height: 0px;justify-content:left;margin-top: 10px;">Competency</label><sup class="text-danger"> * </sup>
+                                    <ng-select [items]="chapterDetailsArray" bindLabel="chapter" bindValue="chapter"
+                                        placeholder="Competency" [(ngModel)]="chapter">
+                                    </ng-select>
+                                    <br>
+                                </div>
+                                <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12">
+                                    <div class="d-grid mt-4">
+                                        <button type="submit" class="btn btn-secondary btn-new"
+                                            (click)="onChangeSession()"><b>Start Session</b></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ngx-spinner type="ball-fussion" size="medium" bdColor="rgb(183 182 182 / 80%)"></ngx-spinner>

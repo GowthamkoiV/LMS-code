@@ -1,0 +1,188 @@
+<!-- <p>department-master works!</p> -->
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h5>Department</h5>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary btn-sm"
+                            [routerLink]="['/master/department-master-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                arrow_left_alt
+                            </span>Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="id" class="card-block">
+                <div class="row">
+                    <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Department Type <sup class="text-danger">*</sup></label>
+                        <ng-select [items]="dptTypeList" bindLabel="text" bindValue="id"
+                            [ngModelOptions]="{standalone: true}" placeholder="Department Type"
+                            [(ngModel)]="departmentType">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Department Name <sup class="text-danger">*</sup></label>
+                        <input type="text" class="form-control" [ngModelOptions]="{standalone: true}"
+                            placeholder="Department Name" maxlength="150" [(ngModel)]="departmentName"
+                            onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+
+                    </div>
+                    <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Departemnt Short Name <sup class="text-danger">*</sup></label>
+                        <input type="text" class="form-control" [ngModelOptions]="{standalone: true}"
+                            placeholder="Department Short Name" [(ngModel)]="departmentShortName" readonly>
+
+                    </div>
+                    <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Department Status <sup class="text-danger">*</sup></label>
+                        <ng-select [items]="statusList" bindLabel="text" bindValue="id"
+                            [ngModelOptions]="{standalone: true}" placeholder="Status" [(ngModel)]="departmentStatus">
+                        </ng-select>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="!id" class="body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive table-editable">
+                            <table class="table  table-responsive-md text-center" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Department Type <sup class="text-danger">*</sup></th>
+                                        <th>Department Name <sup class="text-danger">*</sup></th>
+                                        <th>Department Short Name <sup class="text-danger">*</sup></th>
+                                        <th>Department Status <sup class="text-danger">*</sup></th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>0</td>
+                                        <td>
+                                            <ng-select [items]="dptTypeList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Department Type"
+                                                [(ngModel)]="departobj.departmentType" appendTo="body"></ng-select>
+
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" maxlength="60"
+                                                [ngModelOptions]="{standalone: true}"
+                                                [(ngModel)]="departobj.departmentName" placeholder="Department Name"
+                                                [(ngModel)]="departobj.departmentName"
+                                                onkeypress="return (event.charCode >= 97 && event.charCode <= 122) || (event.charCode > 64 && event.charCode < 91) || event.charCode === 32">
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control"
+                                                [(ngModel)]="departobj.departmentShortName"
+                                                [ngModelOptions]="{standalone: true}"
+                                                (change)="onChangeDepartmentShortCode($event)"
+                                                placeholder="Department Short Name" maxlength="20">
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="statusList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Status"
+                                                [(ngModel)]="departobj.departmentStatus" appendTo="body">
+                                            </ng-select>
+                                        </td>
+                                        <td *ngIf="!id">
+                                            <div class="col-lg-12">
+                                                <button type="button" (click)="adddepartItems()"
+                                                    class="btn btn-secondary  btn-sm">
+                                                    <span class="material-symbols-outlined" style="float: left;">
+                                                        add_circle
+                                                    </span></button>
+                                            </div>
+                                        </td>
+                                        <td *ngIf="id">
+                                            <div class="col-lg-12">
+                                                <button type="button" (click)="updateDepartdetails()"
+                                                    [disabled]="updateDepartmentButton"
+                                                    class="btn btn-secondary btn-circle btn-sm">
+                                                    <span class="material-symbols-outlined" style="float: left;">
+                                                        update
+                                                    </span>Update</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngFor="let data of departchild; let i=index">
+                                        <td>{{i+1}}</td>
+                                        <td>
+                                            <ng-select [items]="dptTypeList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Department Type"
+                                                [(ngModel)]="departchild[i].departmentType" [readonly]="isFieldDisabled"
+                                                appendTo="body">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control"
+                                                [(ngModel)]="departchild[i].departmentName"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Department Name"
+                                                [readonly]="isFieldDisabled">
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control"
+                                                [(ngModel)]="departchild[i].departmentShortName"
+                                                [ngModelOptions]="{standalone: true}" maxlength="8"
+                                                placeholder="Department Short Name" [readonly]="isFieldDisabled">
+                                        </td>
+                                        <td>
+                                            <ng-select [items]="statusList" bindLabel="text" bindValue="id"
+                                                [ngModelOptions]="{standalone: true}" placeholder="Status"
+                                                [(ngModel)]="departchild[i].departmentStatus"
+                                                [readonly]="isFieldDisabled" appendTo="body">
+                                            </ng-select>
+                                        </td>
+                                        <td>
+                                            <div class="col-lg-12">
+                                                <button type="button" (click)="removedepartitems(i)"
+                                                    class="btn btn-warning btn-circle btn-sm">
+                                                    <span class="material-symbols-outlined" style="float: left;">
+                                                        delete_forever
+                                                    </span></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-header">
+                <div class="row text-right">
+                    <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12 text-right">
+                        <button *ngIf="!id" type="submit" class="btn btn-secondary btn-round"
+                            [disabled]="submitDeaprtmentButton" (click)="createDepart()">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                done_all
+                            </span>Submit</button>&nbsp;&nbsp;
+                        <button *ngIf="id" type="button " class="btn btn-secondary btn-round"
+                            [disabled]="updateDepartmentButton" (click)="updateDepartdetails()">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                update
+                            </span>Update</button>&nbsp;&nbsp;
+                        <button *ngIf="!id" type="button" class="btn btn-warning btn-round" (click)="onclick()"
+                            [routerLink]="['/master/department-master-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                cancel
+                            </span>Cancel</button>&nbsp;&nbsp;
+                        <button *ngIf="id" type="button" class="btn btn-warning btn-round" (click)="onclick()"
+                            [routerLink]="['/master/department-master-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                cancel
+                            </span>Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>

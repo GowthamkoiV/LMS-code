@@ -1,0 +1,230 @@
+<div class="auth-main">
+    <div class="auth-wrapper v3">
+        <div class="auth-form" style="background-image: url('assets/images/Group 2260.png');">
+            <div class="card my-5 card-blur">
+                <div class="card-body">
+                    <a href="#" class="d-flex justify-content-center">
+                        <img src="assets\images\dalvkot_logo.png" style="width: 402px;height: 86px;margin-top: 48px;" />
+                    </a>
+
+
+
+                    <!-- login.component.html -->
+
+
+                    <div class="container mt-5" style="width: 503px;height: 343px;">
+                        <form [formGroup]="loginForm" (ngSubmit)="onSubmit(loginForm.value)">
+                            <h5 class="my-4 d-flex justify-content-center"
+                                style="font-family:'Sofia Sans', sans-serif;font-weight: 700;font-size: 25px; color: white; position: relative;">
+                                Sign
+                                in <span class="span-position" style="text-decoration: none;"> &nbsp;Email
+                                    address</span>
+                                <div class="backgrond-rectangle"></div>
+                            </h5>
+
+
+                            <div class="mb-3">
+                                <label class="label" style="height: 0px;justify-content:left;margin-top: 10px;">Email</label>
+                                <div class="form-floating mb-3 mb-5">
+                                    <input type="email" class="form-control border-radius" [(ngModel)]="userName"
+                                        id="userName" formControlName="userName">
+                                    <label for="userName" class="form-label" style="font-size: 14px">Email
+                                        address</label>
+                                    <div *ngIf="shouldDisplayError('userName')" class="text-danger">
+                                        {{ getErrorMessage('userName') }}
+                                    </div>
+                                </div>
+
+                                <label *ngIf="!otpValidation" class="label" style="height: 0px;justify-content:left;margin-top: 10px;">Password</label>
+                                <div *ngIf="!otpValidation" class="form-floating mb-3 input-group input-lg">
+                                    <input type="{{ showPassword ? 'text' : 'password' }}" class="form-control "
+                                        id="password" formControlName="password" style="border-top-left-radius: 10px; 
+                                        border-bottom-left-radius: 10px;border-right: 0px;">
+                                    <!-- Eye icon to toggle password visibility -->
+                                    <span class="input-group-text eye-icon" (click)="togglePasswordVisibility()"
+                                        style="border-top-right-radius: 10px; border-bottom-right-radius: 10px;background-color: white;">
+                                        <i style="color: #80808059;"
+                                            [class]="showPassword ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+                                    </span>
+                                    <label for="password" class="form-label placeholder-style">Password</label>
+                                </div>
+                                <div *ngIf="shouldDisplayError('password')" class="text-danger">
+                                    {{ getErrorMessage('password') }}
+                                </div>
+
+
+                                <div [hidden]="OTPButtonHide" class="form-floating mb-3">
+                                    <input type="text" class="form-control" maxlength="6"
+                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                        id="otp" formControlName="otp">
+                                    <label for="otp" class="form-label">OTP</label>
+                                    <div *ngIf="shouldDisplayError('otp')" class="text-danger">
+                                        {{ getErrorMessage('otp') }}
+                                    </div>
+                                </div>
+
+                                <div style="margin-bottom: 53px;">
+                                    <!-- <input type="checkbox" (change)="clickOtpValidation($event)"
+                                        [ngModelOptions]="{standalone: true}" [(ngModel)]="otpValidation">
+                                    <label class="login-otp">login
+                                        with
+                                        OTP</label> -->
+
+                                    <a style="float: right;" class="login-otp" data-bs-toggle="modal"
+                                        data-bs-target="#forgotPassword" (click)="clickForgotPassword()" href="">Forgot
+                                        Password?</a>
+                                </div>
+
+                                <!-- <div class="d-flex mt-1 justify-content-between">
+                                <div class="form-check">
+                                    <input class="form-check-input input-primary" type="checkbox" id="customCheckc1"
+                                        checked="" />
+                                    <label class="form-check-label text-muted" for="customCheckc1">Remember me</label>
+                                </div>
+                            </div> -->
+                            </div>
+                            <div [hidden]="hideOtp" class="form-floating mb-3">
+                                <div [hidden]="hideOtp" class="d-grid mt-4">
+                                    <button type="button" class="btn btn-secondary btn-new" (click)="OnClickGetOTP()">Get
+                                        OTP</button>
+                                </div>
+                            </div>
+
+                            <div [hidden]="signInButtonHide" class="form-floating mb-3">
+                                <div class="d-grid mt-4">
+                                    <button type="submit" class="btn btn-secondary btn-new"><b>Sign
+                                            In</b></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- login.component.html -->
+                    <!-- <h5 class="d-flex justify-content-center">
+                        <a [routerLink]="['/guest/register']">Don't have an account?</a>
+                    </h5> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" style="" id="forgotPassword" data-bs-backdrop="static">
+    <div class="modal-dialog modal-xl" style="max-width: inherit; max-height: 200%; height: 100%; margin-top: 2%;">
+        <div class="modal-content"
+            style="background-image: url('assets/images/Group 2260.png'); background-size: cover;height: 120%; margin-top: -2%;">
+            <form [formGroup]="forgotForm" (ngSubmit)="onSubmitforgotPassword(forgotForm.value)">
+                <!-- Modal body -->
+                <img data-bs-dismiss="modal" #closePasswordButton style="margin-left: 95%; margin-top: 42px;"
+                        src="assets/images/Close.png">
+                <div class="card my-5 card-blur-fp" style="left:36%;top:0%;">
+                    <div class="modal-body">
+                        <div class="card-body">
+                            <a href="#" class="d-flex justify-content-center">
+                                <img src="assets\images\dalvkot_logo.png"
+                                    style="width: 402px;height: 86px;margin-top: 48px;" />
+                            </a>
+                            <h5 class="my-4 d-flex justify-content-center"
+                                style="font-family:'Sofia Sans', sans-serif;font-weight: 700;font-size: 25px; color: white; position: relative;">
+                                Forgot <span class="span-position" style="text-decoration: none;"> &nbsp;Password</span>
+                                <div class="backgrond-rectangle-fp"></div>
+                            </h5>
+                            <div class="container mt-5" style="font-size: 18px;">
+                                <h5 class="my-4 d-flex" style="color: white; font-size: 15px; font-weight: 400;"> Reset Password with Email Address </h5>
+                                <div class="mb-3">
+                                    <div class="form-floating mb-3">
+                                        <input type="email" class="form-control" [(ngModel)]="email"
+                                            id="forgotPasswordUserName" formControlName="email">
+                                        <label for="forgotPasswordUserName" class="form-label">Email Address</label>
+                                    </div>
+
+                                    <div [hidden]="forgotPasswordHide" class="form-floating mb-3 input-group input-lg">
+                                        <input [type]="fieldTextTypeFirst ? 'text' : 'password'"
+                                            placeholder="New Password" formControlName="password" class="form-control"
+                                            [(ngModel)]="password" (change)="checkPasswordValiditys($event)"
+                                            (cut)="$event.preventDefault()" (copy)="$event.preventDefault()"
+                                            (paste)="$event.preventDefault()" />
+
+                                        <span (click)="togglePasswordVisibilityForgotPassword('fieldTextTypeFirst')"
+                                            class="input-group-text eye-icon">
+                                            <i [class]="fieldTextTypeFirst ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+                                        </span>
+
+                                        <label for="password">New Password</label>
+                                    </div>
+                                    <small class="text-danger">
+                                        {{errMsg}}
+                                    </small>
+
+                                    <div [hidden]="forgotPasswordHide" class="form-floating mb-3 input-group input-lg">
+                                        <input [type]="fieldTextTypeSecond ? 'text' : 'password'"
+                                            placeholder="Confirm New Password" class="form-control"
+                                            [(ngModel)]="confirmPassword" [ngModelOptions]="{standalone: true}"
+                                            (change)="getChange($event)" (cut)="$event.preventDefault()"
+                                            (copy)="$event.preventDefault()" (paste)="$event.preventDefault()" />
+
+                                        <span (click)="togglePasswordVisibilityForgotPassword('fieldTextTypeSecond')"
+                                            class="input-group-text eye-icon">
+                                            <i [class]="fieldTextTypeSecond ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+                                        </span>
+
+                                        <label for="confirmPassword">Confirm New Password</label>
+                                    </div>
+
+                                    <div [hidden]="OTPButtonHideForgot" class="form-floating mb-3">
+                                        <input type="text" class="form-control" maxlength="6"
+                                            onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                            id="otp" [ngModel]="otp" formControlName="otp">
+                                        <label for="otp" class="form-label">OTP</label>
+                                    </div>
+
+
+                                    <div [hidden]="OTPButtonHideForgot">
+                                        <a [ngClass]="{ 'disabled-link': disableButton }" href="javascript:void(0)"
+                                            (click)="disableButton ? $event.preventDefault() : OnClickGetOTP()" style="color: white;">
+                                            Re-send OTP</a>&nbsp;&nbsp;
+                                        <span *ngIf="showTimer" style="color: white;"> ({{ timer }}s)</span>
+                                    </div>
+
+
+                                </div>
+                                <div [hidden]="forgotPasswordOTPHide" class="form-floating mb-3">
+                                    <div [hidden]="hideOtp" class="d-grid mt-4">
+                                        <button type="button" class="btn btn-secondary btn-new" (click)="OnClickGetOTP()">Get
+                                            OTP</button>
+                                    </div>
+                                </div>
+                                <div [hidden]="OTPButtonHideForgot" class="form-floating mb-3">
+                                    <div [hidden]="hideOtp" class="d-grid mt-4">
+                                        <button type="submit" class="btn btn-secondary btn-new">Verify OTP</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div [hidden]="forgotPasswordHide" class="modal-footer">
+
+                        <div class="row">
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                <button type="submit" class="btn btn-secondary btn-new-submit" [disabled]="forgotSubmit"><span
+                                        class="material-symbols-outlined" style="float: left;width: 20px;">
+                                        done_all
+                                    </span>Submit</button> &nbsp;&nbsp;
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                <button type="button" (click)="cancelforgotPassword()"
+                                    class="btn btn-warning btn-sm"><span class="material-symbols-outlined"
+                                        style="float: left;">
+                                        cancel
+                                    </span>Cancel</button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<ngx-spinner type="ball-fussion" size="medium" bdColor="rgb(183 182 182 / 80%)"></ngx-spinner>

@@ -1,0 +1,107 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h4>Fees Master</h4>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary" [routerLink]="['/master/fees-master-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                arrow_left_alt
+                            </span>Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card-block">
+                <form [formGroup]="FeesCreateForm" (ngSubmit)="submitFeesMaster(FeesCreateForm.value)">
+                    <div class="row">
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Fees Type<sup class="text-danger">*</sup></label>
+                            <ng-select [items]="StudentFeesTypes" bindLabel="text" bindValue="id"
+                                formControlName="feeType" placeholder="Fees Type" [(ngModel)]="feesType">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Fees Group<sup class="text-danger">*</sup></label>
+                            <ng-select [items]="StudentFeesGroupTypes" bindLabel="text" bindValue="id"
+                                formControlName="feeGroup" placeholder="Fees Group" 
+                                 [(ngModel)]="feesGroup"  >
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Fees Class<sup class="text-danger">*</sup></label>
+                            <ng-select [items]="StudentFeesClassTypes" bindLabel="text"
+                                bindValue="id" formControlName="feeClass" placeholder="Fees Class"
+                                 [(ngModel)]="feesClass">
+                            </ng-select>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Fees Short Name<sup class="text-danger">*</sup></label>
+                                        <input type="text" oninput="this.value = this.value.toUpperCase()"
+                                            class="form-control MiddleName" formControlName="feeCode" [readonly]="isReadOnly"
+                                            [(ngModel)]="feesShortName" (change)="validFeeShortName($event)"  placeholder="Fees short Name" maxlength="6"
+                                            onkeypress="return (event.charCode == 32) ||(event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91)" />
+                                        <small class="text-danger"></small>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Fees Name<sup class="text-danger">*</sup></label>
+                            <input type="text" oninput="this.value = this.value.toUpperCase()"
+                                class="form-control MiddleName" formControlName="feeName" maxlength="50"
+                                [(ngModel)]="feesName" placeholder="Fees Name" value="{{feesNameValue}}"
+                                onkeypress="return (event.charCode == 32) ||(event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91)" />
+                            <small class="text-danger"></small><small class="text-danger"
+                                *ngIf="feesNameValue !== ''">{{
+                                feesNameValue
+                                }}</small>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Fees Display Name<sup class="text-danger">*</sup></label>
+                            <input type="text" oninput="this.value = this.value.toUpperCase()" maxlength="60"
+                                class="form-control" formControlName="feeDisplayName" [(ngModel)]="feesDisplayName"
+                                placeholder="Fees Display Name" value="{{feesNameValue}}"
+                                onkeypress="return ((event.charCode >= 65 && event.charCode <= 90) || (event.charCode >= 97 && event.charCode <= 122) || event.charCode === 32 || event.charCode === 8 || event.charCode === 9)" />
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Rate<sup class="text-danger">*</sup></label>
+                            <input type="text" class="form-control MiddleName" formControlName="rate" [(ngModel)]="rate"
+                                placeholder="Rate" maxlength="8"
+                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31">
+                            <small class="text-danger"></small>
+                        </div>
+                        <div class="form-group col-lg-4 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                            <label>Rate Editable<sup class="text-danger">*</sup></label>
+                            <label class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="createuser" name="createuser"
+                                    [(ngModel)]="rateEditable" formControlName="rateEditable" (change)="getrateEditable($event)">
+                                <span class="switchs-label" data-on="Yes" data-off="No"></span>
+                                <span class="switchs-handle"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <br>
+
+                    <div class="card-header">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-6 col-md-4 col-xs-6 text-end">
+                            <button type="submit" class="btn btn-secondary" [disabled]="disablefeesMastercreate">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    done_all
+                                </span>Submit</button> &nbsp;&nbsp;
+                            <button type="reset" class="btn btn-warning" [routerLink]="['/master/fees-master-list']">
+                                <span class="material-symbols-outlined" style="float: left;">
+                                    cancel
+                                </span>Cancel</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>

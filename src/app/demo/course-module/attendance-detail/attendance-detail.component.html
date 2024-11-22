@@ -1,0 +1,193 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+  <div class="col-sm-12">
+    <div class="card">
+      <form [formGroup]="courceDetailForm" (ngSubmit)="onSubmitCourse(courceDetailForm.value)">
+        <div class="card-header">
+          <h5>Student Details</h5>
+        </div>
+        <div class="card-block">
+          <div class="row col-lg-12 col-xl-12">
+            <div class="form-group col-lg-2 col-xl-2">
+              <button type="button" data-bs-toggle="modal" style="margin-top: 8%;" data-bs-target="#syncAttendance"
+                class="btn btn-sm btn-secondary btn-round"> <span class="material-symbols-outlined"
+                  style="float: left;">
+                  directory_sync
+                </span>sync Attendance <span class="material-symbols-outlined" style="float: left;">
+
+                </span></button>
+            </div>
+            <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+              <label>From Date <sup class="text-danger">*</sup></label>
+              <input type="date" class="form-control" placeholder="Select from date" [(ngModel)]="fromDateSync"
+                (change)="fromDateValidation()" formControlName="fromDate" [max]="maxDate">
+            </div>
+            <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+              <label>To Date<sup class="text-danger">*</sup></label>
+              <input type="date" class="form-control" placeholder="Select from date" [(ngModel)]="toDateSync"
+                (change)="toDateValidation()" formControlName="toDate" [max]="maxDate">
+            </div>
+            <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+              <label>Student Reg Id</label>
+              <ng-select [items]="completeStudentDetail" bindLabel="stdRegnId" bindValue="stdRegnId"
+                placeholder="Student Reg Id" formControlName="usnNumber" [(ngModel)]="usnNumber"></ng-select>
+            </div>
+            <!-- [readonly]="isReadonly" -->
+            <div class="form-group col-lg-2 col-xl-2">
+              <button [disabled]="disableAttandanceForStudent" type="button" style="margin-top: 8%;"
+                class="btn btn-sm btn-secondary btn-round" (click)="getStudentDetailsForCalendarView()"> <span
+                  class="material-symbols-outlined" style="float: left;">
+                  directory_sync
+                </span>Get Attendance <span class="material-symbols-outlined" style="float: left;">
+                </span>
+              </button>
+            </div>
+            <div class="form-group col-lg-2 col-xl-2">
+              <button type="button" style="margin-top: 8%;" class="btn btn-sm btn-secondary btn-round"
+                (click)="getOtherAttendance()"> <span class="material-symbols-outlined" style="float: left;">
+                  directory_sync
+                </span>Get Other Attendance <span class="material-symbols-outlined" style="float: left;">
+                </span>
+              </button>
+            </div>
+
+            <div class="form-group col-lg-3 col-xl-3 col-sm-2 col-md-2 col-xs-12">
+              <label><b>Student Name</b></label>: &nbsp;&nbsp;<strong>{{studentName}}</strong>
+
+            </div>
+
+            <!-- <div class="form-group col-lg-3 col-xl-3 col-sm-2 col-md-2 col-xs-12">
+                            <label>Student Name</label>
+                            <ng-select  bindLabel="displayName" bindValue="displayName"
+                                placeholder="Student Name" (change)="onChangeCourse($event)"
+                                formControlName="departmentCode" [(ngModel)]="displayName"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-3 col-xl-3 col-sm-2 col-md-2 col-xs-12">
+                            <label>Semester</label>
+                            <ng-select [items]="completeStudentDetail" bindLabel="courseVal" bindValue="courseCode"
+                                placeholder="Semester" formControlName="courseCode" [(ngModel)]="courseCode"
+                                (change)="onChangeCourse($event)"></ng-select>
+                        </div>
+                        <div class="form-group col-lg-3 col-xl-3 col-sm-2 col-md-2 col-xs-12">
+                            <label>Section</label>
+                            <ng-select [items]="completeStudentDetail" bindLabel="semesterVal" bindValue="semester"
+                                placeholder="Section" formControlName="semester" [(ngModel)]="semester"
+                                (change)="onChangeSemester($event)"></ng-select>
+                        </div> -->
+          </div>
+        </div>
+        <div class="card-header">
+          <h5>Attendance Details</h5>
+        </div>
+        <div class="card-block">
+
+
+
+          <div class="row text-center">
+            <div class="col-md-4">
+              <div class="btn-group">
+                <div class="btn btn-primary" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+                  (viewDateChange)="closeOpenMonthViewDay()">
+                  Previous
+                </div>
+                <div class="btn btn-outline-secondary" mwlCalendarToday [(viewDate)]="viewDate">
+                  Today
+                </div>
+                <div class="btn btn-primary" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+                  (viewDateChange)="closeOpenMonthViewDay()">
+                  Next
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3>
+            </div>
+            <div class="col-md-4">
+              <div class="btn-group">
+                <!-- <div class="btn btn-primary" (click)="setView(CalendarView.Month)"
+                  [class.active]="view === CalendarView.Month">
+                  Month View
+                </div> -->
+                <!-- <div class="btn btn-primary" (click)="setView(CalendarView.Week)"
+                  [class.active]="view === CalendarView.Week">
+                  Week
+                </div>
+                <div class="btn btn-primary" (click)="setView(CalendarView.Day)"
+                  [class.active]="view === CalendarView.Day">
+                  Day
+                </div> -->
+              </div>
+            </div>
+          </div>
+          <br />
+          <div [ngSwitch]="view">
+            <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events"
+              [refresh]="refresh" [activeDayIsOpen]="activeDayIsOpen" (dayClicked)="dayClicked($event.day)"
+              (eventClicked)="handleEvent('Clicked', $event.event)" (eventTimesChanged)="eventTimesChanged($event)">
+              <ng-template mwlCalendarMonthCell let-day="day" let-events="events">
+                <div *ngFor="let event of events" [class]="event.cssClass"
+                  [ngStyle]="{ color: event.meta.colorPrimary, backgroundColor: event.meta.colorSecondary }">
+                  {{ event.title }}
+                </div>
+              </ng-template>
+            </mwl-calendar-month-view>
+            <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="viewDate" [events]="events"
+              [refresh]="refresh" (eventClicked)="handleEvent('Clicked', $event.event)"
+              (eventTimesChanged)="eventTimesChanged($event)">
+            </mwl-calendar-week-view>
+            <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="events"
+              [refresh]="refresh" (eventClicked)="handleEvent('Clicked', $event.event)"
+              (eventTimesChanged)="eventTimesChanged($event)">
+            </mwl-calendar-day-view>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="syncAttendance" style="font-family: sofia-pro, sans-serif;">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form [formGroup]="attendanceSynctForm" (ngSubmit)="onSubmitSyncAttendance(attendanceSynctForm.value)">
+
+        <div class="modal-header">
+          <h4 class="modal-title">Sync Details</h4>
+          <button type="button" class="btn-close" #closeButton data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row">
+            <div class="form-group col-lg-4 col-xl-4 col-sm-2 col-md-2 col-xs-12">
+              <label>From Date <sup class="text-danger">*</sup></label>
+              <input type="date" class="form-control" placeholder="Select from date" [(ngModel)]="fromDateSyncModel"
+                (change)="fromDateValidation()" [max]="maxDate" [ngModelOptions]="{standalone: true}">
+            </div>
+            <div class="form-group col-lg-4 col-xl-4 col-sm-2 col-md-2 col-xs-12">
+              <label>To Date<sup class="text-danger">*</sup></label>
+              <input type="date" class="form-control" placeholder="Select from date" [(ngModel)]="toDateSyncModel"
+                (change)="toDateValidation()" [max]="maxDate" [ngModelOptions]="{standalone: true}">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+              <button type="submit" class="btn btn-secondary btn-sm" [disabled]="SubmitAttendanceSync"> <span
+                  class="material-symbols-outlined" style="float: left;">
+                  done_all
+                </span>Submit</button> &nbsp;&nbsp;
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+              <button type="button" class="btn btn-warning btn-sm" (click)="ClearAll()"><span
+                  class="material-symbols-outlined" style="float: left;">
+                  cancel
+                </span>Cancel</button>
+
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

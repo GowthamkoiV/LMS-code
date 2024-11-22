@@ -1,0 +1,500 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h5>Fees Collection</h5>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button type="button" class="btn btn-secondary btn-sm"
+                            [routerLink]="['/course/fees-collection-list']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                arrow_left_alt
+                            </span>Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-block">
+                <div class="row">
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Student Reg ID</label><sup class="text-danger"> *</sup>
+                        <input type="text" class="form-control" placeholder="Student Reg ID"
+                            [ngModelOptions]="{standalone: true}" [(ngModel)]="studentId" maxlength="8"     
+                            onkeypress="return /[a-zA-Z0-9]/.test(event.key)">
+                    </div>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <br>
+                        <button type="submit" (click)="getStudentIdInfo()" class="btn btn-secondary btn-round btn-sm"
+                            style="float: left;display: inline-flex;"><span class="material-symbols-outlined">
+                                search
+                            </span>
+                            Search</button>
+                    </div>
+                    <div *ngIf="feesCollectioListMonth"
+                        class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-12">
+                        <label>Select Month</label>
+                        <ng-select bindLabel="monthName" bindValue="month" [items]="feesCollectioListMonth"
+                            [placeholder]="'Select Month'" [ngModelOptions]="{standalone: true}"
+                            [(ngModel)]="selectMonth" (change)="onChangeMonth($event)">
+                        </ng-select>
+                    </div>
+                    <div *ngIf="feesCollectioListMonth" class="form-group col-xl-2 col-lg-2 col-sm-2 col-md-2 col-xs-2">
+                        <label>Pay Full</label>
+                        <label class="form-check form-switch">
+                            <input style=" width: 75px; height: 30px;" class="form-check-input" type="checkbox"
+                                [(ngModel)]="fullPayment" id="defalutState" [ngModelOptions]="{standalone: true}"
+                                (change)="onChangeFullPay($event)" [checked]="payFull">
+                            <span class="switch-label" data-on="Yes" data-off="No"></span>
+                        </label>
+                    </div>
+                </div>
+                <!-- <div class="card-header">
+                    <div class="row">
+                        <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                            <h5>Fees Structure</h5>
+                        </div>
+                    </div>
+                </div> -->
+                <br>
+                <div *ngIf="feesCollectioListMonth" class="row">
+                    <table class="table  table-responsive-md text-center" style="width:100% ">
+                        <thead>
+                            <tr>
+                                <th>Sl.No</th>
+                                <th>Package/Fees Name<sub class="text-danger"> *</sub></th>
+                                <th>Package/Fees Code<sub class="text-danger"> *</sub></th>
+                                <th>Amount<sub class="text-danger"> *</sub></th>
+                                <th>Discount %</th>
+                                <th>Discount Amount</th>
+                                <th>Total Amount<sub class="text-danger"> *</sub></th>
+                                <th>Remarks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0</td>
+                                <td>
+                                    <ng-autocomplete [data]="listOfFeesServiceArray" [searchKeyword]="keyword"
+                                        placeholder="Select Package" (selected)='selectEvent($event)'
+                                        (inputChanged)='onChangeSearch($event)' (inputFocused)='onFocused($event)'
+                                        [itemTemplate]="itemTemplate" [notFoundTemplate]="notFoundTemplate"
+                                        [(ngModel)]="feesLinkingStructureObject.packageList"
+                                        [ngModelOptions]="{standalone: true}" multiple>
+                                    </ng-autocomplete>
+
+                                    <ng-template #itemTemplate let-item>
+                                        <a [innerHTML]="item.feeDisplayName"></a>
+                                    </ng-template>
+
+                                    <ng-template #notFoundTemplate let-notFound>
+                                        <div [innerHTML]="notFound"></div>
+                                    </ng-template>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructureObject.feeCode"
+                                        [ngModelOptions]="{standalone: true}" readonly>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructureObject.amount"
+                                        [ngModelOptions]="{standalone: true}" readonly>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructureObject.discountPercentage"
+                                        [ngModelOptions]="{standalone: true}"
+                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                        maxlength="3" (change)="onChangeDiscountPerForFee($event)">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructureObject.discountAmount"
+                                        [ngModelOptions]="{standalone: true}"
+                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                        (change)="onChangeDiscountAmountForFee($event)">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructureObject.totalAmount"
+                                        [ngModelOptions]="{standalone: true}" readonly>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructureObject.remarks"
+                                        [ngModelOptions]="{standalone: true}">
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                        (click)="onClickAddFeeService()">
+                                        <span class="material-symbols-outlined" style="float: left;">
+                                            add_circle
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr *ngFor="let data of feesLinkingStructure;let i=index">
+                                <td>{{i+1}}</td>
+                                <td *ngIf="data.feeName">
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructure[i].feeName"
+                                        [ngModelOptions]="{standalone: true}"  [title]= "feesLinkingStructure[i].feeName"readonly>
+                                </td>
+                                <td *ngIf="data.packageName">
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructure[i].packageName"
+                                        [ngModelOptions]="{standalone: true}"[title]="feesLinkingStructure[i].packageName " readonly>
+                                </td>
+                                <td *ngIf="data.feeCode">
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructure[i].feeCode"
+                                        [ngModelOptions]="{standalone: true}" [title]= "feesLinkingStructure[i].feeCode"readonly>
+                                </td>
+                                <td *ngIf="data.packageCode">
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructure[i].packageCode"
+                                        [ngModelOptions]="{standalone: true}" [title]= "feesLinkingStructure[i].packageCode" readonly>
+                                </td>
+                                <td><input type="text" class="form-control" [(ngModel)]="feesLinkingStructure[i].amount"
+                                        [ngModelOptions]="{standalone: true}"   [title]= "feesLinkingStructure[i].amount" readonly></td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructure[i].discountPercentage"
+                                        [ngModelOptions]="{standalone: true}"
+                                        maxlength="3"
+                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                        [title]= "feesLinkingStructure[i].discountPercentage"  (change)="onChangeDiscountPercentage($event,data,i)">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructure[i].discountAmount"
+                                        [ngModelOptions]="{standalone: true}"
+                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                                        [title]= "feesLinkingStructure[i].discountAmount" (change)="onChangeDiscountAmount($event,data,i)">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructure[i].totalAmount"
+                                        [ngModelOptions]="{standalone: true}"   [title]= "feesLinkingStructure[i].totalAmount"readonly>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control"
+                                        [(ngModel)]="feesLinkingStructure[i].remarks"
+                                        [ngModelOptions]="{standalone: true}"   [title]= "feesLinkingStructure[i].remarks">
+                                </td>
+                                <td>
+                                    <button *ngIf="data.feeCode" type="button" class="btn btn-warning btn-sm"
+                                        (click)="onClickRemoveFeeService(i)">
+                                        <span class="material-symbols-outlined">
+                                            delete_forever
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-end" colspan="4">
+                                    <h5>Total Of Rate : {{totalOfRate}}</h5>
+                                </td>
+                                <td class="text-end" colspan="2">
+                                    <h5>Total Of Discount : {{totalOfDiscount}}</h5>
+                                </td>
+                                <td class="text-end" colspan="1">
+                                    <h5>Total Of Total: {{totalOfTotalAmount}}</h5>
+                                </td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <br>
+                <div *ngIf="feesCollectioListMonth" class="row">
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-12">
+                        <label>Select Payment</label> <sup class="text-danger"> *</sup>
+                        <ng-select bindLabel="applicationCodeDesc" bindValue="applicationCode"
+                            [items]="paymentModeArray" [placeholder]="'Select Payment'"
+                            [ngModelOptions]="{standalone: true}" [(ngModel)]="paymentMode"
+                            (change)="onChangePayment($event)">
+                        </ng-select>
+                    </div>
+
+                </div>
+                <br>
+                <div class="row" *ngIf="paymentMode == 'CC'||paymentMode == 'DC'">
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Card Type</label>
+                        <ng-select bindLabel="applicationCodeDesc" bindValue="applicationCode" [items]="cardTypeList"
+                            [placeholder]="'Select Payment'" [ngModelOptions]="{standalone: true}"
+                            [(ngModel)]="paymentObject.cardType">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Card Number</label><span style="color: #bb1b1b"> *</span>
+                        <input type="text" class="form-control cardNumber" placeholder="Card Number" maxlength="16"
+                            [ngModelOptions]="{ standalone: true }"
+                            onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31"
+                            [(ngModel)]="paymentObject.cardNumber" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Approval Amount</label>
+                        <input type="text" class="form-control approvalAmount" placeholder="Approval Amount"
+                            onkeypress="return /^-?[0-9]*$/.test(this.value+event.key)"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="
+                            paymentObject.collectedAmount
+                          " readonly />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Service Charge</label>
+                        <input type="text" class="form-control serviceCharge" placeholder="Service Charge"
+                            onkeypress="return /^-?[0-9]*$/.test(this.value+event.key)" maxlength="10" (change)="onChangeServiceCharge($event)"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="paymentObject.serviceCharge" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Total Amount</label>
+                        <input type="text" class="form-control totalAmt" placeholder="total amount"
+                            onkeypress="return /^-?[0-9]*$/.test(this.value+event.key)"
+                            [ngModelOptions]="{ standalone: true }" value="{{paymentObject.totalAmt}}"
+                            [(ngModel)]="paymentObject.totalAmount" readonly />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Terminal Id</label>
+                        <input type="text" class="form-control terminalId" placeholder="Terminal Id"
+                            onkeypress="return /^-?[0-9]*$/.test(this.value+event.key)" maxlength="12"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="paymentObject.cardTerminalId" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Batch Number</label>
+                        <input type="text" oninput="this.value = this.value.toUpperCase()"
+                            class="form-control batchNumber" placeholder="Batch Number"
+                            [ngModelOptions]="{ standalone: true }" maxlength="12"
+                            [(ngModel)]="paymentObject.batchNumber" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Card Expiry</label>
+                        <input type="text" class="form-control cardExpiryDateSingle" placeholder="Card Expiry"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]=" 
+                            paymentObject.cardExpiry
+                          " maxlength="7"
+                            onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Reference Number</label>
+                        <input type="text" oninput="this.value = this.value.toUpperCase()"
+                            class="form-control referenceNumber" placeholder="Reference Number"
+                            [ngModelOptions]="{ standalone: true }" maxlength="50" [(ngModel)]="
+                            paymentObject.referenceNumber
+                          "
+                            onkeypress="return (event.charCode == 32) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91 || (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31)" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Card Holder Mobile Number</label>
+                        <input type="text" class="form-control phoneNumber" placeholder="Card Holder Mobile Number"
+                            maxlength="10" onkeypress="return /^-?[0-9]*$/.test(this.value+event.key)"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="paymentObject.cardHolderphNumber" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Card Holder Name</label>
+                        <input type="text" oninput="this.value = this.value.toUpperCase()"
+                            class="form-control cardHolderName" placeholder="Card Holder Name"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="
+                            paymentObject.cardHolderName
+                          " maxlength="25"
+                            onkeypress="return (event.charCode == 32) ||(event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91)" />
+                    </div>
+                </div>
+                <br>
+                <div class="row" *ngIf="paymentMode == 'EF'">
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Transfer Number</label><span style="color: #bb1b1b"> *</span>
+                        <input type="text" class="form-control transferNumber" placeholder="Transfer Number"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="paymentObject.referenceNumber"
+                            onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31" />
+                    </div>
+                    <!-- FOR ALL DATES SAVING IN SINGLE COLUMN IN NUMBERS -->
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Transfer Date</label><span style="color: #bb1b1b"> *</span>
+                        <input type="date" class="form-control" id="transferD1" placeholder="Registration Date"
+                            [(ngModel)]="paymentObject.chequeDate"
+                            [ngModelOptions]="{standalone: true}" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Amount</label><span style="color: #bb1b1b"> *</span>
+                        <input type="text" class="form-control collectedAmount" placeholder="Amount"
+                            onkeypress="return /^-?[0-9]*$/.test(this.value+event.key)"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="
+                            paymentObject.collectedAmount
+                          " readonly />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Transfer From Bank</label><span style="color: #bb1b1b"> *</span>
+                        <input type="text" class="form-control transferFromBank" placeholder="Transfer From Bank"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="
+                            paymentObject.branchName
+                          " maxlength="25"
+                            onkeypress="return (event.charCode == 32) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91) || event.charCode <= 31" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Transfer To Bank</label><span style="color: #bb1b1b"> *</span>
+                        <input type="text" class="form-control transferToBank" placeholder="Transfer To Bank"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="paymentObject.drawBank" maxlength="25"
+                            onkeypress="return (event.charCode == 32) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91) || event.charCode <= 31" />
+                    </div>
+                </div>
+                <br>
+                <div class="row" *ngIf="paymentMode == 'MW'">
+                    <div class="
+                    form-group
+                    col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Mobile Wallet Type</label><span style="color: #bb1b1b"> *</span>
+                        <ng-select bindLabel="applicationCodeDesc" bindValue="applicationCode" [items]="walletTypeArray"
+                            [placeholder]="'Select Payment'" [ngModelOptions]="{standalone: true}"
+                            [(ngModel)]="paymentObject.mobileWalletType">
+                        </ng-select>
+                    </div>
+                    <div class="
+                    form-group
+                    col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12
+                  ">
+                        <label>Reference Number</label><span style="color: #bb1b1b"> *</span>
+                        <input type="text" oninput="this.value = this.value.toUpperCase()"
+                            class="form-control referenceNumber" placeholder="Reference Number"
+                            onkeypress="return (event.charCode == 32) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91 || (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31)"
+                            maxlength="50" [(ngModel)]="
+                      paymentObject.referenceNumber
+                    " [ngModelOptions]="{ standalone: true }" />
+                    </div>
+                    <div class="
+                    form-group
+                    col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12
+                  ">
+                        <label>Mobile Wallet Number</label>
+                        <!-- <span style="color: #bb1b1b"> *</span> -->
+                        <input type="text" class="form-control phoneNumberMobileWallet"
+                            placeholder="Mobile Wallet Number"
+                            onkeypress="return /^-?[0-9]*$/.test(this.value+event.key)" maxlength="10"
+                            [(ngModel)]="paymentObject.phoneNumber" [ngModelOptions]="{ standalone: true }" />
+                    </div>
+                    <div class="form-group col-lg-3 col-xl-3 col-sm-12 col-md-3 col-xs-12">
+                        <label>Collected Amount</label><span style="color: #BB1B1B"> *</span>
+                        <input type="text" class="form-control collectedAmountCash" placeholder="Collected Amout"
+                            [ngModelOptions]="{standalone: true}" [(ngModel)]="paymentObject.collectedAmount" readonly>
+                    </div>
+                </div>
+                <br>
+                <div class="row" *ngIf="paymentMode == 'DD'">
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>DD Number</label><small class="text-mandatory"> *</small>
+                        <input type="text" class="form-control" placeholder="DD Number" maxlength="20"
+                            [(ngModel)]="paymentObject.referenceNumber">
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>DD Date</label><small class="text-mandatory"> *</small>
+                        <input type="date" class="form-control" placeholder="DD Date"
+                            [(ngModel)]="paymentObject.chequeDate">
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Amount</label>
+                        <input type="text" class="form-control" [(ngModel)]="paymentObject.collectedAmount"
+                            placeholder="Amount" readonly>
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Drawee Bank</label>
+                        <input type="text" class="form-control" [(ngModel)]="paymentObject.drawBank"
+                            placeholder="Drawee Bank" maxlength="50">
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Branch Name</label>
+                        <input type="text" class="form-control" [(ngModel)]="paymentObject.branchName"
+                            placeholder="Branch Name" maxlength="25">
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Signatory 1 Code</label>
+                        <input type="text" class="form-control" [(ngModel)]="paymentObject.signatory1Code"
+                            placeholder="Signatory 1 Code" maxlength="25">
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Signatory 2 Code</label>
+                        <input type="text" class="form-control" [(ngModel)]="paymentObject.signatory2Code"
+                            placeholder="Signatory 2 Code" maxlength="25">
+                    </div>
+                </div>
+                <br>
+                <div class="row" *ngIf="paymentMode == 'CH'">
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Cheque Number</label><small class="text-mandatory"> *</small>
+                        <input type="text" class="form-control" placeholder="Cheque Number" maxlength="20"
+                            [(ngModel)]="paymentObject.referenceNumber"
+                            onkeypress='return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31'>
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Cheque Date</label><small class="text-mandatory"> *</small>
+                        <input type="date" class="form-control" placeholder="Cheque Date"
+                            [(ngModel)]="paymentObject.chequeDate"   [min]="getToday()">
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Amount</label><small class="text-mandatory"> *</small>
+                        <input type="text" class="form-control" placeholder="Amount" readonly
+                            [(ngModel)]="paymentObject.collectedAmount"
+                            onkeypress='return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31'>
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Drawee Bank</label><small class="text-mandatory"> *</small>
+                        <input type="text" class="form-control" placeholder="Drawee Bank"
+                            [(ngModel)]="paymentObject.drawBank" maxlength="50"
+                            onkeypress='return (event.charCode == 32) ||(event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91)'>
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Cheque Owner Name</label><small class="text-mandatory"> *</small>
+                        <input type="text" class="form-control" placeholder="Cheque Owner Name"
+                            [(ngModel)]="paymentObject.chequeName" maxlength="50"
+                            onkeypress='return (event.charCode == 32) ||(event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91)'>
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Residing At</label>
+                        <input type="text" class="form-control" placeholder="Residing At"
+                            [(ngModel)]="paymentObject.residantAt" maxlength="150">
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Relation With Student</label><small class="text-mandatory"> *</small>
+                        <ng-select bindLabel="applicationCodeDesc" bindValue="applicationCode"
+                            [items]="relationshipArray" [placeholder]="'Select Payment'"
+                            [ngModelOptions]="{standalone: true}" [(ngModel)]="paymentObject.stdGuardianName">
+                        </ng-select>
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Mobile Number</label><small class="text-mandatory"> *</small>
+                        <input type="text" class="form-control" maxlength="10" placeholder="Mobile Number"
+                            [(ngModel)]="paymentObject.phoneNumber" (change)="onLengthOfaNumber($event)"
+                            onkeypress='return (event.charCode >= 48 && event.charCode <= 57) || event.charCode <= 31'>
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Police Station</label>
+                        <input type="text" class="form-control" placeholder="Police Station" maxlength="50"
+                            [(ngModel)]="paymentObject.policaStation" maxlength="150">
+                    </div>
+                    <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                        <label>Branch Name</label><small class="text-mandatory"> *</small>
+                        <input type="text" class="form-control" placeholder="Branch Name"
+                            [(ngModel)]="paymentObject.branchName" maxlength="25"
+                            onkeypress='return (event.charCode == 32) ||(event.charCode > 96 && event.charCode < 123) || (event.charCode > 64 && event.charCode < 91)'>
+                    </div>
+                </div>
+                <div class="row text-end">
+                    <div class="col-lg-12">
+                        <button type="submit" class="btn btn-secondary btn-round" (click)="onClickSubmit()"
+                            [disabled]="submitDisable"><span class="material-symbols-outlined" style="float: left;">
+                                done_all
+                            </span> Submit</button>&nbsp;
+                        <button type="button" class="btn btn-warning btn-round"
+                            [routerLink]="['/course/fees-collection-list']"> <span class="material-symbols-outlined"
+                                style="float: left;">
+                                cancel
+                            </span> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

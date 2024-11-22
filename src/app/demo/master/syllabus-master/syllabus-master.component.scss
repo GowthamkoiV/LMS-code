@@ -1,0 +1,20 @@
+/* Your component's CSS file */
+
+.vertical-select {
+    display: block;
+    width: 370px;
+  }
+  
+  .vertical-select .ng-option {
+    display: block;
+    width: 100%; /* Ensure the width takes up the container */
+    padding: 5px; /* Add padding for better readability */
+  }
+  
+  .vertical-select .ng-option-label {
+    white-space: normal; /* Allow text to wrap */
+  }
+  
+  .hidden {
+    display: none;
+  }

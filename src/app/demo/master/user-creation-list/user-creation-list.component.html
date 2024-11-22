@@ -1,0 +1,72 @@
+<!-- <p>user-creation-list works!</p> -->
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>User List </h5>
+            </div>
+            <div class="form-group col-lg-11 col-xl-11 col-sm-6 col-md-4 col-xs-6 text-end">
+                <button type="button" class="btn btn-primary btn-round" [routerLink]="['/master/user-creation-list']">
+                    Add
+                </button>
+            </div>
+            <div class="row" style="margin: 10px;">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" class="row-border hover"
+                            style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>S.NO</th>
+                                    <th>User Name</th>
+                                    <th>Email</th>
+                                    <th>Phone Number</th>
+                                    <th>Role</th>
+                                    <th>Action</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let data of userlistArray; index as ids;" style="line-height: 50px;">
+                                    <td>{{data.slNo}}</td>
+                                    <td>{{data.fullName}}</td>
+                                    <td>{{data.email}}</td>
+                                    <td>{{data.mobileNumber}}</td>
+                                    <td>{{data.role}}</td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <div>
+                                                <button class="btn btn-primary btn-sm" data-toggle="modal"
+                                                    (click)="update(data.id)" type="button">
+                                                    <i class="zmdi zmdi-edit"></i>Edit</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- <div class="row">
+                        <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" class="row-border hover">
+                            <tr>
+                                <ng-container *ngFor="
+                                let columnData of dataTableColomnDef;
+                                let i = index
+                              ">
+                                    <ng-container>
+                                        <input type="text" [placeholder]="'Search ' + columnData.title"
+                                            [name]="'search-' + columnData.data" /></ng-container>
+                                </ng-container>
+                            </tr>
+                        </table>
+                    </div> -->
+
+                    <!-- <pagination-controls id="equip_table" (pageChange)="handlePageChange($event)" maxSize="5"
+                            directionLinks="true">
+                        </pagination-controls> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

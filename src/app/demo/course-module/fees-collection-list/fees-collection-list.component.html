@@ -1,0 +1,60 @@
+<div class="row" style="font-family: sofia-pro, sans-serif;">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6">
+                        <h5>Fees Collection List</h5>
+                    </div>
+                    <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-4 col-xs-6 text-end">
+                        <button *ngIf="performUserPermission.print == 1 || newArray.isSuperAdmin == 1" type="button" class="btn btn-secondary btn-sm"
+                            [routerLink]="['/course/fees-collection']">
+                            <span class="material-symbols-outlined" style="float: left;">
+                                add_circle
+                            </span>Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-block">
+                <div class="row" style="margin: 10px;">
+                    <div class="col-lg-12">
+                        <div class="table-responsive">
+                            <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" #datatableObject
+                                id="systemcodes" class="table table-striped row-border hover" style="width: 100% !important;">
+
+                                <tfoot>
+                                    <tr>
+                                        <ng-container *ngFor="
+                                              let columnData of dataTableColomnDef;
+                                              let i = index">
+                                            <th>
+                                                <ng-container *ngIf="i !== 0">
+                                                    <input type="text" [placeholder]="'Search ' + columnData.title"
+                                                        [name]="'search-' + columnData.data" /></ng-container>
+                                            </th>
+                                        </ng-container>
+                                    </tr>
+                                </tfoot>
+                                <td>
+                              
+                                    <div *ngIf="showContextMenu" style="position: absolute; background: white; z-index: 1;"
+                                    [style.top.px]="yPos" [style.left.px]="xPos">
+                                        <!-- Dropdown content goes here -->
+                                        <button *ngIf="performUserPermission.view == 1 || newArray.isSuperAdmin == 1"  type="button" class="dropdown-item"
+                                        style="background-color: #673ab7; color: white;" (click)="onClickView(tableElementData)"
+                                            data-bs-toggle="modal" data-bs-target="#chapterUploadModal">
+                                            <span class="material-symbols-outlined" style="float: left;">  visibility</span> &nbsp;
+                                            View </button>
+                                    </div>
+                                </td>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>

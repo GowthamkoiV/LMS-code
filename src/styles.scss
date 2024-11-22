@@ -1,0 +1,441 @@
+/* You can add global styles to this file, and also import other style files */
+/**======================================================================
+=========================================================================
+Template Name: berry - Most Complete Bootstrap Admin Template
+Author: CodedThemes
+Support: https://codedthemes.support-hub.io/
+File: style.css
+=========================================================================
+=================================================================================== */
+
+// main framework
+
+// import 'bootstrap-tagsinput/dist/bootstrap-tagsinput.css';
+
+@import 'scss/settings/preset-variables';
+@import 'node_modules/bootstrap/scss/functions';
+@import 'node_modules/bootstrap/scss/variables';
+$pc-body-bg: map-get($preset-colors, 'preset-1', 'body');
+$pc-blue: map-get($preset-colors, 'preset-1', 'primary');
+$pc-secondary: map-get($preset-colors, 'preset-1', 'secondary');
+@import 'scss/settings/custom-variables';
+@import 'scss/settings/theme-variables';
+
+@import 'node_modules/bootstrap/scss/bootstrap';
+// main framework
+@import 'scss/themes/generic';
+@import 'scss/themes/general';
+
+// Layouts
+@import 'scss/themes/layouts/layouts';
+
+// Componants
+@import 'scss/themes/components/components';
+
+// pages
+@import 'scss/themes/pages/page';
+
+@import 'scss/themes/customizer';
+@import 'scss/style-preset.scss';
+
+// fonts
+@import url('scss/fonts/berry/berry-icons.css');
+/** custom font icons - berry **/
+@import 'scss/fonts/tabler-icons.min.css';
+@import "~@ng-select/ng-select/themes/default.theme.css";
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'select2/dist/css/select2.min.css';
+@import 'material-icons/iconfont/material-icons.css';
+@import "../node_modules/@syncfusion/ej2-base/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-buttons/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-lists/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-popups/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-splitbuttons/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-navigations/styles/material.css";
+// @import "../node_modules/@syncfusion/ej2-dropdowns/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-inputs/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-image-editor/styles/material.css";
+@import '../node_modules/@syncfusion/ej2-base/styles/material.css';
+@import '../node_modules/@syncfusion/ej2-buttons/styles/material.css';
+@import '../node_modules/@syncfusion/ej2-dropdowns/styles/material.css';
+@import '../node_modules/@syncfusion/ej2-inputs/styles/material.css';
+@import '../node_modules/@syncfusion/ej2-navigations/styles/material.css';
+@import '../node_modules/@syncfusion/ej2-popups/styles/material.css';
+@import '../node_modules/@syncfusion/ej2-splitbuttons/styles/material.css';
+@import '../node_modules/@syncfusion/ej2-pdfviewer/styles/material.css';
+@import '../node_modules/@syncfusion/ej2-notifications/styles/material.css';
+@import '../node_modules/ngx-spinner/animations/ball-fussion.css';
+
+
+[part=preset-1] .form-check-input:checked {
+    background-color: #673ab7;
+    border-color: #673ab7
+}
+
+.form-check-input:focus {
+    // background-color: #673ab7;
+    border-color: #673ab7
+}
+
+.autocomplete-container {
+    height: 30px !important;
+}
+
+.autocomplete-container .input-container input {
+    height: 30px !important;
+}
+
+.disabled-link {
+    color: #999;
+    /* Disabled link color */
+    pointer-events: none;
+    /* Prevents click events */
+    cursor: default;
+    /* Default cursor */
+    text-decoration: none;
+    /* Remove underline */
+}
+
+.tab {
+    display: inline-block;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+}
+
+.tab.active {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.highlight {
+    background-color: mediumpurple;
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: white;
+    cursor: pointer;
+}
+
+.modal-backdrop {
+    --bs-backdrop-zindex: 0 !important;
+    --bs-backdrop-bg: 0 !important;
+    --bs-backdrop-opacity: 0 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    background-color: 0 !important
+}
+
+.dashboardBackgroundImage {
+    background: url(assets/images/dalvkot_logo.png);
+    background-repeat: no-repeat;
+    background-size: auto;
+}
+
+
+.ng-select.ng-select-single .ng-select-container {
+    height: 0px;
+    min-height: 30px;
+}
+
+.pc-container .coded-content {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    padding-top: 10px !important;
+}
+
+li.highlight {
+    background-color: #b7e1cd;
+    /* Adjust the highlight color as needed */
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    // width: 100%;
+    // height: 100%;
+}
+
+.header {
+    height: 60px;
+    padding: 8px 8px 8px 16px;
+    background: #00a5e4;
+    box-sizing: border-box;
+    font-size: 1.2em;
+    line-height: 44px;
+    color: white;
+}
+
+app-webviewer {
+    flex: 1;
+    margin: 8px;
+    -webkit-box-shadow: 1px 1px 10px #999;
+    box-shadow: 1px 1px 10px #999;
+}
+
+.viewer {
+    width: 100%;
+    height: 1000px !important;
+}
+
+// .document-content-container,
+// .document-content-container .measurement-container {
+//     width: 100%;
+//     height: 1000px !important;
+// }
+
+.video-container {
+    position: relative;
+    overflow: hidden;
+    /* Hide overflowing content */
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Make video width 100% of container */
+    height: auto;
+    /* Maintain aspect ratio */
+}
+
+.image-container {
+    margin-bottom: 25px;
+    /* Adjust the value as needed */
+}
+
+.scroller {
+    height: 500px;
+    /* Adjust the height as needed */
+    overflow-y: auto;
+}
+
+.left-overlay,
+.right-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 30%;
+    width: 30%;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.left-overlay {
+    left: 0;
+}
+
+.right-overlay {
+    right: 0;
+}
+
+video {
+    position: relative;
+    z-index: 0;
+}
+
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    /* Adjust as needed */
+    background: rgba(255, 255, 255, 0.5);
+    /* Example style */
+    cursor: pointer;
+}
+
+.preview-thumbnail {
+    position: absolute;
+    border: 1px solid #ccc;
+    background: #000;
+    width: 120px;
+    /* Adjust size as needed */
+    height: 90px;
+    /* Adjust size as needed */
+    pointer-events: none;
+    /* Prevent interference with video controls */
+}
+
+.card-blur {
+    max-width: 690px !important;
+    width: 690px !important;
+    height: 690px !important;
+    background-color: rgba(88, 130, 193, 0.29) !important;
+    /* Use rgba for transparency */
+    border-radius: 40px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.card-blur-fp {
+    max-width: 680px !important;
+    width: 610px !important;
+    height: 690px !important;
+    background-color: rgba(88, 130, 193, 0.29) !important;
+    /* Use rgba for transparency */
+    border-radius: 40px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.modal-xl .card-profile {
+    max-width: 1000px !important;
+    width: 1000px !important;
+    height: 690px !important;
+    background-image: url('/assets/images/Group 1000002624.png') !important;
+    background-size: contain; /* Ensure the background image covers the card */
+    border-radius: 40px !important;
+    margin-left: 22%;
+    margin-top: 3%;
+}
+
+.span-position {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+}
+
+.backgrond-rectangle {
+    background-color: #05FBF3;
+    width: 165px;
+    height: 12px;
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-left: 50px;
+    z-index: 1;
+}
+
+.backgrond-rectangle-course {
+    background-color: #05FBF3;
+    width: 80px;
+    height: 12px;
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-left: 50px;
+    z-index: 1;
+}
+
+.backgrond-rectangle-fp {
+    background-color: #05FBF3;
+    width: 120px;
+    height: 12px;
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-left: 50px;
+    z-index: 1;
+}
+
+.label {
+    color: white !important;
+    font-family: 'Sofia Sans', sans-serif !important;
+    font-weight: 100 !important;
+    font-size: 16px !important;
+}
+
+.border-radius {
+    border-radius: 10px;
+}
+
+.placeholder-style {
+    padding-top: 20px;
+    font-size: 14px;
+}
+
+.login-otp {
+    color: white;
+    font-family: 'Sofia Sans', sans-serif;
+    font-weight: 400;
+    padding-left: 5px;
+}
+
+.btn-new {
+    background-color: #43E0FF !important;
+    border-color: #43E0FF !important;
+    height: 50px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+// .ng-select {
+//     width: 500px !important;
+//     height: 50px !important;
+// }
+
+.ng-select-container {
+    height: 50px !important;
+    border-radius: 10px !important;
+}
+
+.ng-dropdown-panel {
+    border-radius: 10px;
+}
+
+.ng-select-searchable .ng-select-clearable .ng-select .ng-select-single .ng-valid .ng-touched .ng-dirty .ng-select-opened .ng-select-bottom .ng-select-focused {
+    height: 50px;
+}
+
+.ng-arrow {
+    color: #AAAAAA !important;
+    width: 14px !important;
+    height: 11px !important;
+    border-top-width: 9px !important;
+}
+
+.myprofile-button {
+    border: none;
+    background: transparent;
+    color: black;
+    background: white;
+    border-radius: 80px !important;
+    width: 128px;
+    height: 48px;
+}
+.myprofile-button:hover {
+    background-color: red !important;
+    color: white;
+}
+
+.logout-button {
+    border: none;
+    background: transparent;
+    color: white;
+    // background: white;
+    opacity: 30%;
+    border-radius: 80px !important;
+    width: 128px;
+    height: 48px;
+}
+
+/* For Chrome, Safari, and Opera */
+::-webkit-scrollbar {
+    width: 8px;
+    /* Width of the entire scrollbar */
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    /* Color of the scrollbar track */
+    border-radius: 10px;
+    /* Border radius of the track */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    /* Color of the scrollbar thumb */
+    border-radius: 10px;
+    /* Border radius of the thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #888;
+    /* Color of the scrollbar thumb on hover */
+}
