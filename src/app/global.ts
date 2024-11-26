@@ -120,7 +120,11 @@ export const SyllabusMaster = {
     createSubTopics: APIURL + "create-subtopics",
     removeSubTopics: APIURL + "remove-subtopic",
     getVideoStream: APIURL + "video",
-    getImageView: APIURL + "image"
+    getImageView: APIURL + "image",
+    getGeneralRepo: APIURL + "general-repo-details",
+    getVideo: APIURL + 'video',
+    getPdf: APIURL + 'get-pdf',
+    getImage: APIURL + 'image',
 }
 
 // Employee Master APIs

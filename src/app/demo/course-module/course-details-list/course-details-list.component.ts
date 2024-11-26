@@ -179,18 +179,34 @@ export class CourseDetailsListComponent implements OnInit {
       "subjectCode": this.subjectCode,
       "chapter": this.chapter
     }
-    if(this.localStorageData.isSuperAdmin == '1'){
-    this.Router.navigate(['/course/course-detail']);
+    if (this.year == 'CLS0001' || this.year == 'CLS0003') {
+      if (this.localStorageData.isSuperAdmin == '1') {
+        this.Router.navigate(['/course/course-detail']);
+      } else {
+        this.Router.navigate(['/course-detail']);
+      }
     } else {
-    this.Router.navigate(['/course-detail']);
+      if (this.localStorageData.isSuperAdmin == '1') {
+        this.Router.navigate(['/course/new-course-detail']);
+      } else {
+        this.Router.navigate(['/new-course-detail']);
+      }
     }
     var encrypted = this.EncrDecr.set('123456$#@$^@1ERF', JSON.stringify(temp));
 
-    if(this.localStorageData.isSuperAdmin == '1'){
-      this.Router.navigate(['/course/course-detail'], { queryParams: { encrypted } });
+    if (this.year == 'CLS0001' || this.year == 'CLS0003') {
+      if (this.localStorageData.isSuperAdmin == '1') {
+        this.Router.navigate(['/course/course-detail'], { queryParams: { encrypted } });
       } else {
-      this.Router.navigate(['/course-detail'], { queryParams: { encrypted } });
+        this.Router.navigate(['/course-detail'], { queryParams: { encrypted } });
       }
+    } else {
+      if (this.localStorageData.isSuperAdmin == '1') {
+        this.Router.navigate(['/course/new-course-detail'], { queryParams: { encrypted } });
+      } else {
+        this.Router.navigate(['/new-course-detail'], { queryParams: { encrypted } });
+      }
+    }
   }
 }
 

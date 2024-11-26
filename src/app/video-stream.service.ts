@@ -10,7 +10,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 })
 export class VideoStreamService {
 
-  private streamUrl = 'http://localhost:1111/video';  // Adjust this to your server's URL
+  // private streamUrl = 'http://localhost:1111/video';  // Adjust this to your server's URL
 
   constructor(private http: HttpClient,
     private spinner: NgxSpinnerService,
@@ -20,6 +20,6 @@ export class VideoStreamService {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     const body = JSON.stringify({ videoPathStream: videoPath });
 
-    return this.http.post(this.streamUrl, body, { headers, responseType: 'blob' });
+    return this.http.post(globals.SyllabusMaster.getVideo, body, { headers, responseType: 'blob' });
   }
 }

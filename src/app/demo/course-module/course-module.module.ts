@@ -35,6 +35,7 @@ import { VideoPlayerComponent } from './video-player/video-player.component';
 
 
 import { NgxGalleryModule, NgxGalleryOptions, NgxGalleryImage } from '@kolkov/ngx-gallery';
+import { NewCourseDetailsComponent } from './new-course-details/new-course-details.component';
 @NgModule({
   declarations: [
     CourseDetailComponent,
@@ -47,7 +48,8 @@ import { NgxGalleryModule, NgxGalleryOptions, NgxGalleryImage } from '@kolkov/ng
     FeesCollectionReportComponent,
     CourseDetailsListComponent,
     CourseWiseSubjectDetailsComponent,
-    VideoPlayerComponent
+    VideoPlayerComponent,
+    NewCourseDetailsComponent
     // NavBarComponent
   ],
   imports: [
