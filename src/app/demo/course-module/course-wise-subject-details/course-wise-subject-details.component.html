@@ -13,11 +13,32 @@
             <div style="position: absolute; top: 10px; right: 10px; display: flex; gap: 10px;">
                 <app-my-profile></app-my-profile>
             </div>
-            <!-- <button *ngIf="chapterData" type="button" (click)="onClickRoute()" class="myProfile-button" style="margin-left: 30px; margin-top: 10px; width: 85px">
-                <span class="material-symbols-outlined" style="float: left;">
-                    arrow_left_alt
-                </span>Back
-            </button> -->
+
+            <!-- General Repo for clinical cases -->
+
+            <div *ngIf="viewRepo">
+                <div class="body" style="padding-right: 3%; background-color: transparent; border: none;">
+                    <br>
+                    <div class="form-group col-lg-2 col-xl-2 col-sm-2 col-md-2 col-xs-2" style="margin-left: 100px;">
+                        <ng-select [items]="repoDetails" bindLabel="text" bindValue="id" placeholder="Topic Name"
+                            [(ngModel)]="topicId" (change)="getGeneralRepoDetails($event)">
+                        </ng-select>
+                    </div>
+                    <ul class="tabs">
+                        <div class="row" style="text-align: center;">
+                            <div (click)="onClickPerticular(pdf)" *ngFor="let pdf of PdfArrayDetails; let i = index"
+                                data-bs-toggle="modal" data-bs-target="#pdfModal"
+                                class="col-8 col-sm-4 col-md-3 col-lg-1 position-relative" style="margin-bottom: 20px;">
+                                <img src="assets/images/PDF-Thumbnail.png"
+                                    style="width: 100px; height: 150px; cursor: pointer;" class="img-fluid">
+                                <div class="pdfOverlay">
+                                    <div class="overlay-text">{{ i + 1 }}. {{ pdf.topicName }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </ul>
+                </div>
+            </div>
             <div
                 style="display: flex; flex-direction: row; margin-top: 80px; background-color: transparent; border: none;">
 
@@ -45,8 +66,7 @@
                             <div style="text-align: right;margin-right: 30px;">{{ subjectDetailsArray?.length }} :
                                 Courses</div>
                         </div>
-                        <div class="body"
-                            style="width: 285px; overflow-y: auto; background-color: transparent;">
+                        <div class="body" style="width: 285px; overflow-y: auto; background-color: transparent;">
                             <ul class="tabs" style="list-style-type: none; padding: 0; margin: 0;">
                                 <li [class.selected-tab]="selectedSubject === subject.subjectCode ? 'red' : 'black'"
                                     class="tab" *ngFor="let subject of subjectDetailsArray"
@@ -201,16 +221,21 @@
                 </div>
             </div>
 
-
             <div class="phone">
                 <input class="inputClass" type="radio" name="s" id="s1" checked="checked">
                 <input class="inputClass" type="radio" name="s" id="s2">
                 <input class="inputClass" type="radio" name="s" id="s3">
                 <input class="inputClass" type="radio" name="s" id="s4">
-                <label for="s1" (click)="OpenHomes()"><img src="assets/images/home.png"></label>
-                <label for="s2" (click)="onClickBack()"><img src="assets/images/Create Session.png"></label>
-                <label for="s3" (click)="OpenBrowseFiles()"><img src="assets/images/Browse DT FIles.png"></label>
-                <label for="s4" (click)="OpenWhiteboard()"><img src="assets/images/White Board (1).png"></label>
+                <input class="inputClass" type="radio" name="s" id="s5">
+                <label for="s1" data-title="Whiteboard" (click)="OpenHomes()"><img src="assets/images/home.png"></label>
+                <label for="s2" data-title="Create Session" (click)="onClickBack()"><img
+                        src="assets/images/Create Session.png"></label>
+                <label for="s3" data-title="Browse" (click)="OpenBrowseFiles()"><img
+                        src="assets/images/Browse DT FIles.png"></label>
+                <label for="s4" data-title="Whiteboard" (click)="OpenWhiteboard()"><img
+                        src="assets/images/White Board (1).png"></label>
+                <label for="s5" data-title="General Repository" (click)="OpenGeneralRepo()"><img
+                        src="assets/images/cases.png" style="height: 30px; width: 25px;"></label>
                 <div class="circle"></div>
                 <div class="phone_content">
                     <div class="phone_bottom">
@@ -220,6 +245,32 @@
             </div>
 
 
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="pdfModal" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-xl"
+        style="max-width: 80%; max-height: 100%; margin-top: 1%;height: 100%; font-family: sofia-pro, sans-serif;">
+        <!-- Modal Header -->
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-lg-12" style="display: flex;text-align: end; margin-left: 1300px;">
+                    <button type="button" class="btn btn-secondary"
+                        style="cursor: pointer; background: transparent; border: none" (click)="onClickScreenShot()">
+                        <img class="ico" src="assets/images/Vector.png"><br>
+                    </button>
+                    &nbsp;
+                    <button type="button" #closebuttonImgmodel class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="pdf-container">
+                    <pdf-viewer [src]="PPTdocumentPath" [rotation]="0" [original-size]="false" [show-all]="true"
+                        [fit-to-page]="false" [zoom]="1" [zoom-scale]="'page-width'" [stick-to-page]="false"
+                        [render-text]="true" [external-link-target]="'blank'" [autoresize]="true" [show-borders]="false"
+                        style="width: 100%; height: 100vh;">
+                    </pdf-viewer>
+                </div>
+            </div>
         </div>
     </div>
 </div>

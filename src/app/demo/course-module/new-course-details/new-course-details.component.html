@@ -1,0 +1,478 @@
+<!-- <p>new-course-details works!</p> -->
+<div class="auth-main" style="font-family: sofia-pro, sans-serif;">
+    <div class="auth-wrapper v3">
+        <div class="auth-form" [ngStyle]="{'background-image': selectedTabBackground}"
+            style="padding-bottom: 10px;background-color: white;">
+            <div class="container mt-5" style="margin: 0px !important;position: absolute; top: 20px;">
+                <div class="row" style="display: flex">
+                    <div class="col-xl-12 col-lg-12" style="display: flex;">
+                        <div class="col-xl-8 col-lg-8"
+                            style="font-family:'SofiaPro-Bold', sans-serif;font-weight: 700;font-size: 28px; position: relative;display: flex;">
+                            {{ this.chapterDetailsArray[0].chapter }} &nbsp;&nbsp;
+                            <div>
+                                <label *ngIf="videoTab && video3DUrl" class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" [(ngModel)]="videoType"
+                                        [checked]="videoTypeChecked" (click)="get3Dvideo($event)">
+                                    <span class="switch-label">{{ videoType ? '3D' : '2D' }}</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-4" style="margin-left: 100px;display: flex;">
+                            <button *ngIf="browseDTTab || notesTab || PPTTab" type="button" class="btn btn-secondary"
+                                style="background-color: transparent; border: none" (click)="onClickScreenshot()">
+                                <img class="ico" src="assets/images/Vector.png"><br>
+                            </button>
+                            <button type="button" (click)="onClickRoute(); deleteVideos()" class="btn btn-secondary"
+                                style="background-color: transparent; border: none">
+                                <img class="ico" src="assets/images/home (1).png"><br>
+                            </button>
+                            <button title="Exit Session" type="button" class="btn btn-secondary"
+                                style="background-color: transparent; border: none"
+                                (click)="deleteVideos();deletechapterData()">
+                                <img class="ico" src="assets/images/exit_session.png"><br>
+                            </button>
+                            <app-my-profile></app-my-profile>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="videoTab" style="overflow-y: auto; padding-right: 15px;margin-top: 20px;">
+          
+                    <div *ngIf="videoUrl || videoPath">
+                        <div class="scroll-container" *ngIf="showSubTopics == 0">
+                            <div *ngFor="let data of subTopicVideos; let i = index" class="scroll-item">
+                                <img src="{{data.thumbNailImage}}" class="thumbnail-image" style="padding: 0px;"
+                                    (click)="seekToTimestamp(data.startSecond)">
+                                <button type="button" class="btn btn-default" style="color:rgba(12, 62, 159, 1);"
+                                    (click)="seekToTimestamp(data.startSecond)">
+                                    {{i+1}}.{{data.subTopicName}} - {{data.startTime}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+
+
+                    <div [style.display]="isHidden ? 'none' : 'block'" id="videoId" class="row">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12"
+                            style="margin-bottom: 100px">
+                            <div style="position: relative; width: 100%;">
+                                <div id='player'>
+                                    <video controls controlsList="nodownload" #videoPlayer *ngIf="videoUrl"
+                                        crossorigin="anonymous" oncontextmenu="return false;" appPip id="videoPlay">
+                                        <source [src]="videoUrl" type="video/mp4"
+                                            (contextmenu)="preventContextMenu($event)">
+                                    </video>
+                                    <div *ngIf="videoUrl" id='controls'>
+                                        <div class="col-xl-4 col-lg-4"
+                                            style="margin-left: 50%; margin-bottom: -24px; margin-top: -20px;">
+                                            <button (click)="rewind()">&#9664;&#9664; 10s</button>
+                                            <button (click)="forward()">10s &#9654;&#9654;</button>
+                                        </div>
+                                        <div class="col-lg-2 stop" style="width: 3.666667% !important">
+                                            <button id='btnEdit' class='edit' title='Annotate'
+                                                (click)='onClickScreenshot();'>
+                                                <i class="fas fa-edit" style="color:white"></i>
+                                            </button>
+                                        </div>
+                                        <div #progressBar class="progress-bar" (mousemove)="onMouseMove($event)"
+                                            (mouseleave)="hidePreview()" (click)="onClickbar($event)">
+                                            <!-- Custom progress bar content or styles if needed -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden video element for capturing frames -->
+                                <div style="display:none;">
+                                    <video #hiddenVideo [src]="videoUrl"></video>
+                                </div>
+
+                                <div *ngIf="showPreview" [ngStyle]="{'top.px': previewTop, 'left.px': previewLeft}"
+                                    class="preview-thumbnail">
+                                    <img [src]="previewThumbnailDataURL" alt="Preview Thumbnail"
+                                        style="width: 120px;height: 90px;">
+                                </div>
+                            </div><br>
+                        </div>
+                    </div>
+
+                    <canvas #screenshotCanvas style="display: none;"></canvas>
+                </div>
+
+                <div *ngIf="clinicalVideoTab">
+                    <div class="image-containerss"
+                        style="max-height: 700px; overflow-y: auto; padding-right: 15px;margin-top: 20px;">
+                        <div *ngFor="let data of imageUrl; let i = index" class="image-itemss">
+                            <img [src]="data.image" class="thumbnail-imagess" style="height: 250px; width:350px"
+                                data-bs-toggle="modal" data-bs-target="#ImgModal" (click)="openModal(data)">
+                            <button type="button" class="btn btn-default" style="color: black;" data-bs-toggle="modal"
+                                data-bs-target="#ImgModal" (click)="openModal(data)">
+                                {{i+1}}.{{data.filename}}
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div *ngIf="disscetionVideoTab" style="overflow-y: auto; padding-right: 15px; margin-top: 20px;">
+                    <div *ngIf="disectionVideoPath || dissectionVideoUrl">
+                        <div class="scroll-container">
+                            <div *ngFor="let data of dissectionVideo; let i = index" class="scroll-item">
+                                <img src="{{data.thumbNailImage}}" class="thumbnail-image" style="padding: 0px;"
+                                    (click)="onClickDissectionVideo(data)">
+                                <button type="button" class="btn btn-default" style="color: white;"
+                                    (click)="onClickDissectionVideo(data)">
+                                    {{i+1}}.{{data.topicName}}-{{data.startTime}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div [style.display]="isHidden ? 'none' : 'block'" id="videoId" class="row">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12"
+                            style="margin-bottom: 100px">
+                            <div style="position: relative; width: 100%;">
+                                <div *ngIf="disectionVideoPath && videoPlay" id='player'>
+                                    <video controls controlsList="nodownload" #dissectionVideoPlayer
+                                        oncontextmenu="return false;" appPip id="dissectionVideoPlay">
+                                        <source [src]="dissectionVideoUrl" type="video/mp4"
+                                            (contextmenu)="preventContextMenu($event)">
+                                    </video>
+                                    <div id='controls'>
+                                        <div class="col-xl-4 col-lg-4"
+                                            style="margin-left: 50%; margin-bottom: -24px; margin-top: -20px;">
+                                            <button (click)="disrewind()">&#9664;&#9664; 10s</button>
+                                            <button (click)="disforward()">10s &#9654;&#9654;</button>
+                                        </div>
+                                        <div class="col-lg-2 stop" style="width: 3.666667% !important">
+                                            <button id='btnEdit' class='edit' title='Annotate'
+                                                (click)='onClickScreenshot();'><i class="fas fa-edit"
+                                                    style="color:white"></i>
+                                            </button>
+                                        </div>
+                                        <div #progressBar class="progress-bar" (mousemove)="onMouseMove($event)"
+                                            (mouseleave)="hidePreview()">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="showPreview" [ngStyle]="{'top.px': previewTop, 'left.px': previewLeft}"
+                                class="preview-thumbnail">
+                                <img [src]="previewThumbnailDataURL" alt="Preview Thumbnail"
+                                    style="width: 120px;height: 90px;">
+                            </div>
+                        </div><br>
+                    </div>
+                    <canvas #screenshotCanvas style="display: none;"></canvas>
+                </div>
+
+                <div *ngIf="browseDTTab" style="height: 100%;">
+                    <input type=file id="fileInput" (change)="onFileChange($event)" style="display: none;">
+                    <div class="row" style="width: 100%;">
+                        <div #documentsContainer id="documentContainer"></div>
+                    </div>
+                </div>
+
+                <div *ngIf="annotationTab" style="height: 100%;">
+                    <div class="row">
+                        <div *ngFor="let image of imagesArray;let i=index"
+                            class="col-lg-3 col-xl-3 col-md-3 col-sm-12 col-xs-12">
+                            <img class="img-fluid" src="{{image.image}}" (click)="toggleSelection(image)" />
+                            <input type="checkbox" [checked]="isSelected(image)" (change)="toggleSelection(image)">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-xl-3 col-md-3 col-sm-12 col-xs-12">
+                            <h5>Year<sup class="text-danger"> * </sup></h5>
+                            <ng-select [items]="yearList" bindLabel="applicationCodeDesc" bindValue="applicationCode"
+                                placeholder="Year" [(ngModel)]="year" [ngModelOptions]="{standalone: true}">
+                            </ng-select>
+                        </div>
+                        <div class="col-lg-3 col-xl-3 col-md-3 col-sm-12 col-xs-12">
+                            <br>
+                            <button type="button" class="btn btn-secondary btn-round"
+                                (click)="onClickSendAnnotations()">share</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="notesTab">
+                    <div class="scroll-container">
+                        <div *ngFor="let data of notesArrayDetails; let i = index" class="scroll-item">
+                            <img src="assets/images/PDF-Thumbnail.png"
+                                style="padding: 0px;width: 100px;height: 150px;cursor: pointer;"
+                                (click)="onClickPerticularPDF(data)">
+                            <br>
+                            <button type="button" class="btn btn-default" style="color: black;"
+                                (click)="onClickPerticularPDF(data)">
+                                {{i+1}}.{{data.topicName}}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="pdf-container" style="margin-top: 50px;">
+                            <pdf-viewer [src]="notesPathNew" [rotation]="0" [original-size]="false" [show-all]="true"
+                                [fit-to-page]="false" [zoom]="1" [zoom-scale]="'page-width'" [stick-to-page]="false"
+                                [render-text]="true" [external-link-target]="'blank'" [autoresize]="true"
+                                [show-borders]="false" style="width: 100%; height: 100vh;"></pdf-viewer>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="PPTTab">
+                    <div class="scroll-container">
+                        <div *ngFor="let data of PdfArrayDetails; let i = index" class="scroll-item">
+                            <img src="assets/images/PDF-Thumbnail.png"
+                                style="padding: 0px;width: 100px;height: 150px;cursor: pointer;"
+                                (click)="onClickPerticular(data)">
+                            <br>
+                            <button type="button" class="btn btn-default" style="color: black;"
+                                (click)="onClickPerticular(data)">
+                                {{i+1}}.{{data.topicName}}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="ppt-container" style="margin-top: 50px;">
+                            <pdf-viewer [src]="PPTdocumentPath" [rotation]="0" [original-size]="false" [show-all]="true"
+                                [fit-to-page]="false" [zoom]="1" [zoom-scale]="'page-width'" [stick-to-page]="false"
+                                [render-text]="true" [external-link-target]="'blank'" [autoresize]="true"
+                                [show-borders]="false" style="width: 100%; height: 100vh;"></pdf-viewer>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div *ngIf="mcqTab" style="max-height: 700px; overflow-y: auto; padding-right: 15px;margin-top: 20px;">
+                    <div *ngIf="mcqDetailsArray.length > 0">
+                        <h3>MCQs</h3>
+                        <div *ngFor="let question of mcqDetailsArray; let ids = index">
+                            <div [style.backgroundColor]="question.divBackgroundColor"
+                                style="display: flex; flex-direction: column; margin-bottom: 20px; padding-left: 100px; padding-top: 30px; border-radius: 30px; backdrop-filter: blur(10px);">
+                                <h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ids+1}}. {{ question.questions }}</h5>
+                                <ul style="list-style-type: none; padding-left: 0;">
+                                    <li *ngFor="let option of question.options"
+                                        style="display: flex; align-items: center; margin-bottom: inherit; padding: 8px 0;">
+                                        <label class="MCQclass">
+                                            <input type="radio" name="{{ question.id }}" value="{{ option.id }}"
+                                                (change)="selectOption(question.id, option.id, option.name)"
+                                                style="margin-right: 10px;">
+                                            <span [style.background-color]="option.bgcolour"
+                                                [style.color]="option.color"
+                                                [style.background]="'linear-gradient(to top, ' + option.bgcolour + ' 25%, transparent 0%)'"
+                                                style="display: inline-block; padding: 5px; border-radius: 5px;"
+                                                (click)="selectOption(question.id, option.id, option.name)">
+                                                {{ option.name }}
+                                            </span>
+                                        </label>
+                                    </li>
+                                </ul>
+                                <p *ngIf="answerSubmit"><u>ANSWER</u> : <b>{{question.ansDesc ? question.ansDesc :
+                                        question.answer}}</b>
+                                </p>
+                                <p *ngIf="answerSubmit && question.remarks"><i><u>EXPLANATION</u> :
+                                        <b>{{question.remarks}}</b></i></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="mcqDetailsArray.length > 0 && !answerSubmit" class="col-lg-12 text-center">
+                        <button style="margin-bottom: 10%;" class="myProfile-button" (click)="confirmFinish()">Finish
+                        </button>&nbsp;
+                    </div>
+                </div>
+
+                <div *ngIf="questionTab"
+                    style="max-height: 700px; overflow-y: auto; padding-right: 15px;margin-top: 20px;">
+                    <div *ngIf="QuestionDetailsArray.length > 0">
+                        <h3>Questions</h3>
+                        <div *ngFor="let question of QuestionDetailsArray; let ids = index">
+                            <div [style.backgroundColor]="question.divBackgroundColor"
+                                style="display: flex; flex-direction: column; margin-bottom: 20px; padding-left: 100px; padding-top: 30px; border-radius: 30px; backdrop-filter: blur(10px);">
+                                <h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ids+1}}. {{ question.questions }}</h5>
+                                <img *ngIf="question.questionImage" style="width: 325px; height: 200px;"
+                                    [src]="question.questionImage"><br>
+                                <ul style="list-style-type: none; padding-left: 0;">
+                                    <li *ngFor="let option of question.options"
+                                        style="margin-bottom: 10px; list-style-type: none;">
+                                        <div style="display: flex; align-items: flex-start;">
+                                            <input type="radio" name="{{ question.id }}" value="{{ option.id }}"
+                                                (change)="selectQstOption(question.id, option.id, option.name)"
+                                                style="margin-right: 10px; margin-top: 4px;">
+                                            <label class="MCQclass"
+                                                style="display: block; word-wrap: break-word; white-space: normal; flex: 1;">
+                                                <div [style.background-color]="option.bgcolour"
+                                                    [style.color]="option.color"
+                                                    [style.background]="'linear-gradient(to top, ' + option.bgcolour + ' 25%, transparent 0%)'">
+                                                    {{ option.name }}
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <p *ngIf="QuestionanswerSubmit"><u>ANSWER</u> : <b>{{question.ansDesc ? question.ansDesc
+                                        :
+                                        question.answer}}</b></p>
+                                <div
+                                    *ngIf="QuestionanswerSubmit && question.expanded ? question.remarks : getShortRemarks(question.remarks)">
+                                    <p><i><u>EXPLANATION</u> : <b>{{question.expanded ? question.remarks :
+                                                getShortRemarks(question.remarks)}}</b></i></p>
+                                    <img *ngIf="question.remarksImage && question.expanded"
+                                        style="width: 325px; height: 200px;margin-left: 35%;"
+                                        [src]="question.remarksImage">
+                                </div>
+                                <br>
+                                <button *ngIf="QuestionanswerSubmit && showReadButtons(question)"
+                                    class="myProfile-button" (click)="toggleRemarks(question)">
+                                    {{question.expanded ? 'Read Less' : 'Read More'}}
+                                </button>
+                            </div>
+                        </div>
+                        <div *ngIf="QuestionDetailsArray.length > 0 && !QuestionanswerSubmit" class="col-lg-12">
+                            <button type="button" style="margin-bottom: 10%;" class="btn btn-secondary btn-new"
+                                (click)="confirmQuestionFinish()">
+                                <span class="material-symbols-outlined"
+                                    style="float: left; cursor: pointer;">check_small</span>
+                                Finish
+                            </button>&nbsp;
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="whiteBoardTab == 1" (click)="click($event)">
+                    <div [hidden]="false" (click)="click($event)">
+                        <div
+                            style="height: 600px !important; width:1645px !important; margin-left: -180px;margin-top: 20px;">
+                            <span class="material-symbols-outlined" title="New Whiteboard" (click)="getNewWhiteboard()"
+                                style="color: white;margin-left: 98%;cursor:pointer;">
+                                add_circle
+                            </span>
+                            <canvas-whiteboard style="height: 600px !important; width: 1000px !important"
+                                [options]="canvasOptions"></canvas-whiteboard>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="phone">
+                <input class="inputClass" type="radio" name="s" id="s1" (change)="onRadioChange('s1')"
+                    checked="checked">
+                <input class="inputClass" type="radio" name="s" id="s2" (change)="onRadioChange('s2')">
+                <input class="inputClass" type="radio" name="s" id="s3" (change)="onRadioChange('s3')">
+                <input class="inputClass" type="radio" name="s" id="s4" (change)="onRadioChange('s4')">
+                <input class="inputClass" type="radio" name="s" id="s5" (change)="onRadioChange('s5')">
+                <label for="s1" data-title="Notes" (click)="onClickPPTTab()"
+                    [ngClass]="{'no-tooltip': selectedRadioId === 's1'}">
+                    <img src="assets/images/PPT.png">
+                    <span class="tab-name" style="width: 50px;">Notes</span>
+                </label>
+                <label for="s2" data-title="Clinical Cases" (click)="onClickNotesTab()"
+                    [ngClass]="{'no-tooltip': selectedRadioId === 's2'}">
+                    <img src="assets/images/Notes.png">
+                    <span class="tab-name" style="width: 120px;">Clinical Cases</span>
+                </label>
+                <label for="s3" data-title="Whiteboard" (click)="onClickWhiteBoardTab()"
+                    [ngClass]="{'no-tooltip': selectedRadioId === 's3'}">
+                    <img src="assets/images/WhiteBoard.png">
+                    <span class="tab-name" style="width: 98px;">Whiteboard</span>
+                </label>
+                <label for="s4" data-title="Browse" (click)="onClickBrowseDTFile()"
+                    [ngClass]="{'no-tooltip': selectedRadioId === 's4'}">
+                    <img src="assets/images/Browse.png">
+                    <span class="tab-name" style="width: 68px;">Browse</span>
+                </label>
+                <label for="s5" data-title="Annotated" (click)="onClickAnnotationTab()"
+                    [ngClass]="{'no-tooltip': selectedRadioId === 's5'}">
+                    <img src="assets/images/Annotation.png">
+                    <span class="tab-name" style="width: 85px;">Annotated</span>
+                </label>
+                <div class="circle"></div>
+                <div class="phone_content">
+                    <div class="phone_bottom">
+                        <span class="indicator"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; padding-top: 0px;">
+    <img id="myImageElementId" style="max-width: 800px" class="img-fluid" src="{{screenshotUrl}}"
+        (click)="onClickImage($event.target)" />
+</div>
+
+<div class="modal" id="studentDetailModal" style="font-family: sofia-pro, sans-serif;">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content" style="padding:1%">
+            <div class="modal-header">
+                <h4 class="modal-title">Students Details</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="overflow-y: auto;">
+                    <table class="table table-striped row-border hover">
+                        <thead>
+                            <tr>
+                                <th>S.NO</th>
+                                <th>Student Name</th>
+                                <th>Student Id</th>
+                                <th>Student E-mail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of listOfStudents ; index as ids;">
+                                <td>{{ids+1}}</td>
+                                <td>{{data.displayName}}</td>
+                                <td>{{data.stdRegnId}}</td>
+                                <td>{{data.emailId}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="ImgModal" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-xl"
+        style="max-width: 80%; max-height: 100%; margin-top: 1%;height: 100%; font-family: sofia-pro, sans-serif;">
+        <!-- Modal Header -->
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-lg-12" style="display: flex;">
+                    <div class="col-lg-10">
+                        <h5>{{ selectedImageName }}</h5>
+                    </div>
+                    <div class="col-md-2" style="text-align: center;">
+                        <button type="button" class="btn btn-secondary"
+                            style="cursor: pointer; background: transparent; border: none"
+                            (click)="onClickScreenshot()">
+                            <img class="ico" src="assets/images/Vector.png"><br>
+                        </button>
+                        &nbsp;
+                        <button type="button" #closebuttonImgmodel class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                </div>
+                <div class="col-lg-12 text-center">
+                    <img #clinicalVideoPlayer style="max-width: 1300px; height: 1300px" [src]="selectedImage"
+                        (click)="toggleZoom()" [ngClass]="{'zoom-image': isZoomed}">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ngx-spinner type="ball-fussion" size="medium" bdColor="rgb(183 182 182 / 80%)"></ngx-spinner>
+<div class="progress-wrapper" *ngIf="isLoading">
+    <p style="font-size: 16px;"><b>{{progressBarPara}}</b></p>
+    <div class="progress-bar-new" *ngIf="isLoading">
+        <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+    <div class="progress-text">{{ progress }}%</div>
+</div>

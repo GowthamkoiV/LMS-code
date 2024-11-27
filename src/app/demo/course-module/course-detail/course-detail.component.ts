@@ -55,13 +55,6 @@ declare var $: any;
   encapsulation: ViewEncapsulation.None // Add this line
 })
 export class CourseDetailComponent {
-  /**
-   * Course Detail
-   *
-   * author = Pooja
-   *
-   * 04-12-2023
-  */
   // @ViewChild('videoElement') videoElement: ElementRef;
 
   pdfDoc: any; // This will hold the PDF document

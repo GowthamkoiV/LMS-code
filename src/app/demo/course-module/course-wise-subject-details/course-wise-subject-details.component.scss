@@ -17,6 +17,20 @@
     margin-bottom: 20px;
 }
 
+.pdfOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.7); /* White background with transparency */
+  padding: 5px;
+  border-radius: 10px; /* Match the image border radius */
+  width: 80%;
+  text-align: center;
+  margin-left: 30px;
+  margin-bottom: -30px;
+}
+
 .overlay-text {
     font-size: 1rem;
     color: #000; /* Black text color */
@@ -52,7 +66,7 @@
 }
 
 .phone {
-    width: 585px;
+    width: 700px;
     height: 90px;
     margin: 0;
     display: flex;
@@ -163,7 +177,7 @@
   
       ~.circle,
       ~div div .indicator {
-        left: -75%;
+        left: -80%;
       }
     }
   }
@@ -176,7 +190,7 @@
   
       ~.circle,
       ~div div .indicator {
-        left: -25%;
+        left: -40%;
       }
     }
   }
@@ -189,7 +203,7 @@
   
       ~.circle,
       ~div div .indicator {
-        left: 25%;
+        left: 0%;
       }
     }
   }
@@ -202,7 +216,20 @@
   
       ~.circle,
       ~div div .indicator {
-        left: 75%;
+        left: 40%;
+      }
+    }
+  }
+
+  #s5 {
+    &:checked {
+      ~[for="s5"]>img {
+        top: -57px;
+      }
+  
+      ~.circle,
+      ~div div .indicator {
+        left: 80%;
       }
     }
   }

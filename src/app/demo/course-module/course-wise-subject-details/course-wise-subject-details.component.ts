@@ -8,8 +8,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import Swal from 'sweetalert2';
 import * as XLSX from 'xlsx';
 import { EncrDecrService } from 'src/app/EncrDecrService.service';
+import { MarkerService } from '../../../marker.service';
 import * as markerjs2 from 'markerjs2';
 import html2canvas from 'html2canvas';
+import { PdfService } from '../../../pdf.service';
 import {
   CanvasWhiteboardComponent,
   CanvasWhiteboardService,
@@ -41,6 +43,7 @@ export class CourseWiseSubjectDetailsComponent {
   whiteBoard: any
   browseDTfiles: any
   viewHome: any = 1
+  viewRepo: any
   fileInput: any;
   newArray: any = [];
   year: any;
@@ -48,6 +51,7 @@ export class CourseWiseSubjectDetailsComponent {
   selectedTabBackground: any = "Url('assets/images/Group 1000002614.png')"
   hideImage: boolean = false
   @ViewChild('fileInput') fileInputRef: ElementRef;
+  @ViewChild('closebuttonImgmodel') closebuttonImgmodel;
   canvasWhiteboardComponent: CanvasWhiteboardComponent;
 
   canvasOptions: CanvasWhiteboardOptions = {
@@ -78,8 +82,10 @@ export class CourseWiseSubjectDetailsComponent {
     private renderer: Renderer2,
     private Router: Router,
     private toastr: ToastrService,
-    private EncrDecr: EncrDecrService, 
+    private EncrDecr: EncrDecrService,
     private spinner: NgxSpinnerService,
+    private pdfService: PdfService,
+    private markerService: MarkerService,
     private canvasWhiteboardService: CanvasWhiteboardService,
     private canvasWhiteboardShapeService: CanvasWhiteboardShapeService) {
   }
@@ -98,6 +104,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.browseDTfiles = 1
     this.whiteBoard = 0
     this.viewHome = 0
+    this.viewRepo = 0
     this.browseDTfiles = true;
     setTimeout(() => {
       const fileInput = document.getElementById('fileInput');
@@ -110,6 +117,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.browseDTfiles = 0
     this.whiteBoard = 1
     this.viewHome = 0
+    this.viewRepo = 0
     this.selectedTabBackground = "url('assets/images/Group 1000002617.png')";
   }
 
@@ -117,8 +125,70 @@ export class CourseWiseSubjectDetailsComponent {
     this.browseDTfiles = 0
     this.whiteBoard = 0
     this.viewHome = 1
+    this.viewRepo = 0
     // this.getSubjectDetails()
     this.selectedTabBackground = "url('assets/images/Group 1000002614.png')";
+  }
+
+  OpenGeneralRepo() {
+    this.browseDTfiles = 0
+    this.whiteBoard = 0
+    this.viewHome = 0
+    this.viewRepo = 1
+    this.selectedTabBackground = "url('assets/images/Group 1000002614.png')";
+    this.getGeneralRepoDetails('')
+    this.getRepo()
+  }
+  
+  topicId: any
+  topicCode: any
+  PdfArrayDetails: any = []
+  getGeneralRepoDetails(e){
+    let generalRepoObj = {
+      'organizationId': this.newArray.organizationId,
+      'groupId': this.newArray.groupId,
+      'institutionId': this.newArray.institutionId,
+      'subjectCode': 'GNRPS',
+      'topicId': e.id,
+      'topicCode': e.topicCode,
+    }
+    this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
+      (data) => {
+        if (data['error'] == false) {
+          this.PdfArrayDetails = data['result'];
+        } else {
+          Swal.fire({
+            text: data['message'],
+            icon: 'error'
+          })
+        }
+      }
+    )
+  }
+
+  repoDetails: any
+  repoValue: any
+  getRepo(){
+    let temp = []
+    let generalRepoObj = {
+      'organizationId': this.newArray.organizationId,
+      'groupId': this.newArray.groupId,
+      'institutionId': this.newArray.institutionId,
+      'subjectCode': 'GNRPS',
+    }
+    this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
+      (data: { result: any }) => {
+        if (data.result.lenght != 0) {
+          this.repoValue = data['result'];
+          if (this.repoValue.length > 0) {
+            this.repoValue.forEach(element => {
+              temp.push({ id: element.topicId, text: element.topicName,topicCode: element.topicCode })
+            });
+            this.repoDetails = temp;
+          }
+        }
+      }
+    )
   }
 
   onClickScreenshot() {
@@ -278,7 +348,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.http.post(globals.SyllabusMaster.syllabusSubjectDetail, JSON.stringify(tempYear), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
         if (data['error'] == false) {
-          this.subjectDetailsArray = data['result'];
+          this.subjectDetailsArray = data['result'].filter(subject => subject.subjectCode !== 'GNRPS');
           this.spinner.hide();
           this.chapterDetails(this.subjectDetailsArray[0].subjectCode)
           this.fetchchapterDetails(this.subjectDetailsArray[0].subjectCode)
@@ -292,7 +362,7 @@ export class CourseWiseSubjectDetailsComponent {
     )
   }
 
-  clear(){
+  clear() {
     this.chapterName = null
   }
 
@@ -308,7 +378,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.http.post(globals.SyllabusMaster.subjectDetails, JSON.stringify(subjectObj), { headers: globals.HeaderValue1 }).subscribe(
       data => {
         if (data['error'] == false) {
-          this.subjectDetailsArray = data['result'];
+          this.subjectDetailsArray = data['result'].filter(subject => subject.subjectCode !== 'GNRPS');
           this.spinner.hide();
         } else {
           Swal.fire({
@@ -324,7 +394,7 @@ export class CourseWiseSubjectDetailsComponent {
   chapterArray: any = []
   selectedSubject: any
   activateTab: number = 0
-  subCode: any 
+  subCode: any
   chapterDetails(subjectCode) {
     this.subCode = subjectCode
     this.spinner.show();
@@ -334,7 +404,7 @@ export class CourseWiseSubjectDetailsComponent {
       "organizationId": this.newArray.organizationId,
       "groupId": this.newArray.groupId,
       "institutionId": this.newArray.institutionId,
-      "subjectCode": subjectCode?subjectCode:this.fetchselectedSubject,
+      "subjectCode": subjectCode ? subjectCode : this.fetchselectedSubject,
       "chapter": this.chapterName
     }
     this.http.post(globals.SyllabusMaster.onlyChapterDetails, JSON.stringify(tempChapter), { headers: globals.HeaderValue1 }).subscribe(
@@ -353,7 +423,7 @@ export class CourseWiseSubjectDetailsComponent {
 
   fetchselectedSubject: any
   chaptersListArray: any = []
-    fetchchapterDetails(subjectCode) {
+  fetchchapterDetails(subjectCode) {
     this.spinner.show();
     this.activateTab = 1
     this.fetchselectedSubject = subjectCode;
@@ -378,10 +448,9 @@ export class CourseWiseSubjectDetailsComponent {
         }
       })
   }
-  
+
   chapterArrayList: any = []
   getchapterDetails() {
-    alert(0)
     this.spinner.show();
     this.activateTab = 1
     // this.selectedSubject = subjectCode;
@@ -425,8 +494,8 @@ export class CourseWiseSubjectDetailsComponent {
 
 
   onClickBack() {
-  localStorage.removeItem("chapterData")
-  localStorage.removeItem("showChapter")
+    localStorage.removeItem("chapterData")
+    localStorage.removeItem("showChapter")
     Swal.fire({
       title: "Are you sure you want to Exit",
       icon: "warning",
@@ -469,8 +538,8 @@ export class CourseWiseSubjectDetailsComponent {
     )
   }
 
-  showChapter : number = 0
-  onClickRoute(){
+  showChapter: number = 0
+  onClickRoute() {
     this.showChapter = 1;
     localStorage.setItem("showChapter", JSON.stringify(this.showChapter));
     if (this.newArray.isSuperAdmin === '1') {
@@ -478,6 +547,66 @@ export class CourseWiseSubjectDetailsComponent {
     } else {
       this.Router.navigate(['/course-detail']);
     }
+  }
+
+  PPTdocumentPath: any
+  onClickPerticular(data) {
+    this.pdfService.getPdf(data.documentName, 'D:\\LMS-CONTENT\\general_repo\\').subscribe(
+      (blob) => {
+        const objectURL = URL.createObjectURL(blob);
+        this.PPTdocumentPath = (objectURL);
+      },
+    );
+  }
+
+  onClickScreenShot(){
+    if (this.viewRepo == 1) {
+      const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
+
+      if (!pdfViewerElement) {
+        console.error('PDF viewer element not found or not initialized.');
+        return;
+      }
+
+      html2canvas(pdfViewerElement).then(canvas => {
+        // Convert canvas to base64 image
+        const imageData = canvas.toDataURL('image/png');
+        this.screenshotUrl = imageData;
+        if (imageData) {
+          const imageInput = document.getElementById('myImageElementId');
+          // Trigger click event on the file input
+          imageInput.click();
+        }
+      this.closebuttonImgmodel.nativeElement.click()
+
+        // Create a new window to display the screenshot
+        // const screenshotWindow = window.open();
+        // screenshotWindow.document.write('<img src="' + imageData + '" alt="Screenshot">');
+      }).catch(error => {
+        console.error('Error capturing screenshot:', error);
+      });
+    }
+  }
+
+  takeScreenshot() {
+
+    const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
+
+    if (!pdfViewerElement) {
+      console.error('PDF viewer element not found or not initialized.');
+      return;
+    }
+
+    html2canvas(pdfViewerElement).then(canvas => {
+      // Convert canvas to base64 image
+      const imageData = canvas.toDataURL('image/png');
+      // Create a new window to display the screenshot
+      // const screenshotWindow = window.open();
+      // screenshotWindow.document.write('<img src="' + imageData + '" alt="Screenshot">');
+    }).catch(error => {
+      console.error('Error capturing screenshot:', error);
+    });
+
   }
 }
 

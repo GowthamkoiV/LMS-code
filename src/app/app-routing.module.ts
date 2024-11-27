@@ -9,6 +9,7 @@ import { PdfViewerComponent } from './pdf-viewer/pdf-viewer.component';
 import { WebviewerComponent } from './webviewer/webviewer.component';
 import { CourseDetailsListComponent } from './demo/course-module/course-details-list/course-details-list.component';
 import { CourseDetailComponent } from './demo/course-module/course-detail/course-detail.component';
+import { NewCourseDetailsComponent } from './demo/course-module/new-course-details/new-course-details.component';
 import { CourseWiseSubjectDetailsComponent } from './demo/course-module/course-wise-subject-details/course-wise-subject-details.component';
 
 const routes: Routes = [
@@ -22,6 +23,7 @@ const routes: Routes = [
   { path: 'course-list',component:CourseDetailsListComponent},
   { path: 'course-details',component:CourseDetailComponent},
   { path: 'course-subject',component:CourseWiseSubjectDetailsComponent},
+  { path: 'new-course-details',component:NewCourseDetailsComponent},
 
   {
     path: '',

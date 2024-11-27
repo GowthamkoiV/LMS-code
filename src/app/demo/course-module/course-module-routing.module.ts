@@ -10,6 +10,7 @@ import { FeesCollectionComponent } from './fees-collection/fees-collection.compo
 import { FeesCollectionReportComponent } from './fees-collection-report/fees-collection-report.component';
 import { CourseDetailsListComponent } from './course-details-list/course-details-list.component';
 import { CourseWiseSubjectDetailsComponent } from './course-wise-subject-details/course-wise-subject-details.component';
+import { NewCourseDetailsComponent } from './new-course-details/new-course-details.component';
 
 const routes: Routes = [
   {
@@ -77,6 +78,13 @@ const routes: Routes = [
       route: '/course/course-wise-subject-list'
     }
   },
+  {
+    path: 'new-course-detail',
+    component: NewCourseDetailsComponent,
+    data: {
+      route: '/course/new-course-detail'
+    }
+  }
 ];
 
 @NgModule({
