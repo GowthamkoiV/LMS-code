@@ -880,20 +880,18 @@ export class SyllabusMasterComponent {
   }
 
   getAcceptTypes(): string {
-    if (this.topicDetailsObject.contentType === 'CNTT0004') { // Notes
-      return '.pdf, .ps, .xfdf, .fdf';
-    } else if (this.topicDetailsObject.contentType === 'CNTT0006') { // MCQ
-      return '.xls, .xlsx, .ods, .xml, .txt, .xltm, .xltx, .xlsb, .csv';
-    } else if (this.topicDetailsObject.contentType === 'CNTT0003') { // Pdf
-      return '.pdf, .ps, .xfdf, .fdf';
-    } else if (this.topicDetailsObject.contentType === 'CNTT0002') { // Clinical Images
-      return '.JPG, .PNG, .SVG/, .jpeg, .gif, .webp, .tiff, .tif, .bmp, .heif, .heic, .raw, .cr2, .nef, .arw';
-    } else if (this.topicDetailsObject.contentType === 'CNTT0001' ||
-      this.topicDetailsObject.contentType === 'CNTT0007') { // 1 -> video, 7 -> Dissection Video
-      return 'video/mp4, .mov, .avi, .wmv, .flv, .mkv, .webm,.mpeg, .mpg';
-    } else {
-      return ''; // If no specific type is needed
-    }
+    const contentTypeMap: { [key: string]: string } = {
+      'CNTT0001': 'video/mp4, .mov, .avi, .wmv, .flv, .mkv, .webm, .mpeg, .mpg', // Video
+      'CNTT0002': '.JPG, .PNG, .SVG/, .jpeg, .gif, .webp, .tiff, .tif, .bmp, .heif, .heic, .raw, .cr2, .nef, .arw', // Clinical Images
+      'CNTT0003': '.pdf, .ps, .xfdf, .fdf', // PDF
+      'CNTT0004': '.pdf, .ps, .xfdf, .fdf', // Video Notes
+      'CNTT0006': '.xls, .xlsx, .ods, .xml, .txt, .xltm, .xltx, .xlsb, .csv', // MCQ
+      'CNTT0007': 'video/mp4, .mov, .avi, .wmv, .flv, .mkv, .webm, .mpeg, .mpg', // Dissection Video
+      // 'CNTT0008': '.xls, .xlsx, .ods, .xml, .txt, .xltm, .xltx, .xlsb, .csv', // Questions 
+      'CNTT0009': '.pdf, .ps, .xfdf, .fdf', // PDF
+    };
+  
+    return contentTypeMap[this.topicDetailsObject.contentType] || ''; // Default to empty string
   }
 
   fileDetails: any = {}

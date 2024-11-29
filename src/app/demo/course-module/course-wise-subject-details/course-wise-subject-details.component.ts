@@ -136,26 +136,49 @@ export class CourseWiseSubjectDetailsComponent {
     this.viewHome = 0
     this.viewRepo = 1
     this.selectedTabBackground = "url('assets/images/Group 1000002614.png')";
-    this.getGeneralRepoDetails('')
-    this.getRepo()
   }
-  
+
   topicId: any
   topicCode: any
   PdfArrayDetails: any = []
-  getGeneralRepoDetails(e){
+  subj: any
+  getGeneralRepoDetails(subjectCode) {
+    this.subj = subjectCode
     let generalRepoObj = {
       'organizationId': this.newArray.organizationId,
       'groupId': this.newArray.groupId,
       'institutionId': this.newArray.institutionId,
-      'subjectCode': 'GNRPS',
-      'topicId': e.id,
-      'topicCode': e.topicCode,
+      'subjectCode': subjectCode,
     }
     this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
         if (data['error'] == false) {
           this.PdfArrayDetails = data['result'];
+          this.getRepo()
+        } else {
+          Swal.fire({
+            text: data['message'],
+            icon: 'error'
+          })
+        }
+      }
+    )
+  }
+
+  getGeneralDetails(subject) {
+    let generalRepoObj = {
+      'organizationId': this.newArray.organizationId,
+      'groupId': this.newArray.groupId,
+      'institutionId': this.newArray.institutionId,
+      'subjectCode': this.subj,
+      'topicId': subject.id,
+      'topicCode': subject.topicCode,
+    }
+    this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
+      (data) => {
+        if (data['error'] == false) {
+          this.PdfArrayDetails = data['result'];
+          this.getRepo()
         } else {
           Swal.fire({
             text: data['message'],
@@ -168,13 +191,13 @@ export class CourseWiseSubjectDetailsComponent {
 
   repoDetails: any
   repoValue: any
-  getRepo(){
+  getRepo() {
     let temp = []
     let generalRepoObj = {
       'organizationId': this.newArray.organizationId,
       'groupId': this.newArray.groupId,
       'institutionId': this.newArray.institutionId,
-      'subjectCode': 'GNRPS',
+      'subjectCode': this.subj,
     }
     this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
       (data: { result: any }) => {
@@ -182,7 +205,7 @@ export class CourseWiseSubjectDetailsComponent {
           this.repoValue = data['result'];
           if (this.repoValue.length > 0) {
             this.repoValue.forEach(element => {
-              temp.push({ id: element.topicId, text: element.topicName,topicCode: element.topicCode })
+              temp.push({ id: element.topicId, text: element.topicName, topicCode: element.topicCode, topicName: element.topicName, documentName: element.documentName })
             });
             this.repoDetails = temp;
           }
@@ -348,7 +371,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.http.post(globals.SyllabusMaster.syllabusSubjectDetail, JSON.stringify(tempYear), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
         if (data['error'] == false) {
-          this.subjectDetailsArray = data['result'].filter(subject => subject.subjectCode !== 'GNRPS');
+          this.subjectDetailsArray = data['result'];
           this.spinner.hide();
           this.chapterDetails(this.subjectDetailsArray[0].subjectCode)
           this.fetchchapterDetails(this.subjectDetailsArray[0].subjectCode)
@@ -378,7 +401,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.http.post(globals.SyllabusMaster.subjectDetails, JSON.stringify(subjectObj), { headers: globals.HeaderValue1 }).subscribe(
       data => {
         if (data['error'] == false) {
-          this.subjectDetailsArray = data['result'].filter(subject => subject.subjectCode !== 'GNRPS');
+          this.subjectDetailsArray = data['result'];
           this.spinner.hide();
         } else {
           Swal.fire({
@@ -551,7 +574,7 @@ export class CourseWiseSubjectDetailsComponent {
 
   PPTdocumentPath: any
   onClickPerticular(data) {
-    this.pdfService.getPdf(data.documentName, 'D:\\LMS-CONTENT\\general_repo\\').subscribe(
+    this.pdfService.getPdf(data.documentName, 'D:\\lms-video\\general_repo\\').subscribe(
       (blob) => {
         const objectURL = URL.createObjectURL(blob);
         this.PPTdocumentPath = (objectURL);
@@ -559,7 +582,7 @@ export class CourseWiseSubjectDetailsComponent {
     );
   }
 
-  onClickScreenShot(){
+  onClickScreenShot() {
     if (this.viewRepo == 1) {
       const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
 
@@ -577,7 +600,7 @@ export class CourseWiseSubjectDetailsComponent {
           // Trigger click event on the file input
           imageInput.click();
         }
-      this.closebuttonImgmodel.nativeElement.click()
+        this.closebuttonImgmodel.nativeElement.click()
 
         // Create a new window to display the screenshot
         // const screenshotWindow = window.open();
