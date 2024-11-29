@@ -136,6 +136,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.viewHome = 0
     this.viewRepo = 1
     this.selectedTabBackground = "url('assets/images/Group 1000002614.png')";
+    this.getGeneralSubjs()
   }
 
   topicId: any
@@ -366,6 +367,7 @@ export class CourseWiseSubjectDetailsComponent {
       'organizationId': this.newArray.organizationId,
       'groupId': this.newArray.groupId,
       'institutionId': this.newArray.institutionId,
+      'isGeneral': 0
       // 'year': "CLS0001"
     }
     this.http.post(globals.SyllabusMaster.syllabusSubjectDetail, JSON.stringify(tempYear), { headers: globals.HeaderValue1 }).subscribe(
@@ -375,6 +377,30 @@ export class CourseWiseSubjectDetailsComponent {
           this.spinner.hide();
           this.chapterDetails(this.subjectDetailsArray[0].subjectCode)
           this.fetchchapterDetails(this.subjectDetailsArray[0].subjectCode)
+        } else {
+          Swal.fire({
+            text: data['message'],
+            icon: 'error'
+          })
+        }
+      }
+    )
+  }
+
+  generalSubjectDetailsArray: any = []
+  getGeneralSubjs() {
+    this.spinner.show();
+    let tempSubj = {
+      'organizationId': this.newArray.organizationId,
+      'groupId': this.newArray.groupId,
+      'institutionId': this.newArray.institutionId,
+      'isGeneral': 1
+    }
+    this.http.post(globals.SyllabusMaster.syllabusSubjectDetail, JSON.stringify(tempSubj), { headers: globals.HeaderValue1 }).subscribe(
+      (data) => {
+        if (data['error'] == false) {
+          this.generalSubjectDetailsArray = data['result'];
+          this.spinner.hide();
         } else {
           Swal.fire({
             text: data['message'],
