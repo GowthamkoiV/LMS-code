@@ -83,7 +83,7 @@ export class CourseDetailsListComponent implements OnInit {
     this.http.post(globals.SystemCodes.getbyidsystemCode, JSON.stringify(tempYear), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
         if (data['error'] == false) {
-          this.yearList = data['result'];
+          this.yearList = data['result'].filter((item: any) => item.applicationCode !== 'CLS0007');
         }
       }
     )

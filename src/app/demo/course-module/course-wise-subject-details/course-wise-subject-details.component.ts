@@ -144,6 +144,7 @@ export class CourseWiseSubjectDetailsComponent {
   PdfArrayDetails: any = []
   subj: any
   getGeneralRepoDetails(subjectCode) {
+    this.spinner.show()
     this.subj = subjectCode
     let generalRepoObj = {
       'organizationId': this.newArray.organizationId,
@@ -155,6 +156,7 @@ export class CourseWiseSubjectDetailsComponent {
       (data) => {
         if (data['error'] == false) {
           this.PdfArrayDetails = data['result'];
+          this.spinner.hide()
           this.getRepo()
         } else {
           Swal.fire({
@@ -167,6 +169,8 @@ export class CourseWiseSubjectDetailsComponent {
   }
 
   getGeneralDetails(subject) {
+    this.topicId = null
+    this.spinner.show();
     let generalRepoObj = {
       'organizationId': this.newArray.organizationId,
       'groupId': this.newArray.groupId,
@@ -179,7 +183,8 @@ export class CourseWiseSubjectDetailsComponent {
       (data) => {
         if (data['error'] == false) {
           this.PdfArrayDetails = data['result'];
-          this.getRepo()
+          this.spinner.hide();
+          // this.getRepo()
         } else {
           Swal.fire({
             text: data['message'],
@@ -193,6 +198,7 @@ export class CourseWiseSubjectDetailsComponent {
   repoDetails: any
   repoValue: any
   getRepo() {
+    this.spinner.show();
     let temp = []
     let generalRepoObj = {
       'organizationId': this.newArray.organizationId,
@@ -202,6 +208,7 @@ export class CourseWiseSubjectDetailsComponent {
     }
     this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
       (data: { result: any }) => {
+        this.spinner.hide();
         if (data.result.lenght != 0) {
           this.repoValue = data['result'];
           if (this.repoValue.length > 0) {
@@ -400,7 +407,8 @@ export class CourseWiseSubjectDetailsComponent {
       (data) => {
         if (data['error'] == false) {
           this.generalSubjectDetailsArray = data['result'];
-          this.spinner.hide();
+          this.getGeneralRepoDetails(this.generalSubjectDetailsArray[0].subjectCode)
+          // this.spinner.hide();
         } else {
           Swal.fire({
             text: data['message'],
@@ -600,7 +608,10 @@ export class CourseWiseSubjectDetailsComponent {
 
   PPTdocumentPath: any
   onClickPerticular(data) {
-    this.pdfService.getPdf(data.documentName, 'D:\\lms-video\\general_repo\\').subscribe(
+    console.log("data",data);
+    const generalRepoPath = data.folderId;  // Replace 'generalRepo' with the actual property if needed
+    const fullPath = `D:\\LMS-CONTENT\\${generalRepoPath}\\`;
+    this.pdfService.getPdf(data.documentName, fullPath).subscribe(
       (blob) => {
         const objectURL = URL.createObjectURL(blob);
         this.PPTdocumentPath = (objectURL);
