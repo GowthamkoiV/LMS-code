@@ -179,25 +179,30 @@
 
                     <div *ngIf="viewRepo"
                         style="background-color: transparent; border: none; color:rgba(12, 62, 159, 1);">
-                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12"
-                            style="display: flex;">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12" style="display: flex; align-items: center;">
+                            <!-- Label for Subject Details -->
                             <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3">
                                 <h4>Subject Details</h4> &nbsp;&nbsp;
                             </div>
-                            <div class="form-group col-lg-9 col-xl-9 col-sm-9 col-md-9 col-xs-9"
-                                style="text-align: end;display: flex;">
-                                <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3"
-                                    style="text-align: start">
-                                    <!-- <ng-select [items]="chaptersListArray" bindLabel="chapter" bindValue="chapter"
-                                        placeholder="Chapter" [(ngModel)]="chapterName" (change)="chapterDetails('')">
-                                    </ng-select> -->
-                                    <ng-select [items]="repoDetails" bindLabel="text" bindValue="id"
-                                        placeholder="Topic Name" [(ngModel)]="topicId"
-                                        (change)="getGeneralDetails($event)">
-                                    </ng-select>
-                                </div> &nbsp;&nbsp;
+                            
+                            <!-- Container for dropdown and button -->
+                            <div class="form-group col-lg-9 col-xl-9 col-sm-9 col-md-9 col-xs-9" style="display: flex; justify-content: flex-start; align-items: center;">
+                                
+                                <!-- Dropdown for Topic Name -->
+                                <ng-select [items]="repoDetails" bindLabel="text" bindValue="id"
+                                    placeholder="Topic Name" [(ngModel)]="topicId"
+                                    (change)="getGeneralDetails($event)" style="margin-right: 10px; height: 35px; width: 250px;">
+                                </ng-select>
+                                
+                                <!-- Cancel Button -->
+                                <button type="reset" class="btn btn-warning" (click)="getGeneralDetails('')" style="height: 35px; display: flex; align-items: center;">
+                                    <span class="material-symbols-outlined" style="float: left; margin-right: 5px;">
+                                        cancel
+                                    </span> Cancel
+                                </button>
                             </div>
                         </div>
+                        
                         <div class="body" style="padding-right: 3%; background-color: transparent; border: none">
                             <br>
                             <br>
@@ -206,9 +211,7 @@
                                     <div (click)="onClickPerticular(pdf)"
                                         *ngFor="let pdf of PdfArrayDetails, let i = index"
                                         class="col-md-3 col-lg-3 col-xl-3 col-sm-12 position-relative"
-                                        data-bs-toggle="modal" data-bs-target="#pdfModal"
-                                        class="col-8 col-sm-4 col-md-3 col-lg-1 position-relative"
-                                        style="margin-bottom: 20px;">
+                                        data-bs-toggle="modal" data-bs-target="#pdfModal" style="margin-bottom: 20px;">
                                         <img src="assets/images/PDF-Thumbnail.png"
                                             style="width: 100px; height: 150px; cursor: pointer;" class="img-fluid">
                                         <div class="pdfOverlay">
@@ -217,12 +220,10 @@
                                     </div>
                                 </div>
                             </ul>
+                            <h4 *ngIf="PdfArrayDetails.length <= 0">Clinical Cases Are Not Available</h4>
                         </div>
                     </div>
 
-                    <div *ngIf="viewRepo && !repoDetails">
-                        <h4>Clinical Cases Are Not Available</h4>
-                    </div>
 
 
                     <!-- Browse DT Files -->
