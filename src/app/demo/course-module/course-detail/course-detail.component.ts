@@ -17,6 +17,8 @@ import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browse
 import { NgxGalleryOptions, NgxGalleryImage, NgxGalleryAnimation } from '@kolkov/ngx-gallery';
 import { ChangeDetectorRef } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { VideoPlayerComponent } from '../video-player/video-player.component';
+
 import {
   CanvasWhiteboardComponent,
   CanvasWhiteboardService,
@@ -56,6 +58,7 @@ declare var $: any;
 })
 export class CourseDetailComponent {
   // @ViewChild('videoElement') videoElement: ElementRef;
+  @ViewChild('videoPlayer') videoPlayers!: VideoPlayerComponent;
 
   pdfDoc: any; // This will hold the PDF document
   renderOptions = {
@@ -166,6 +169,7 @@ export class CourseDetailComponent {
   pptUrl: string = 'https://view.officeapps.live.com/op/embed.aspx?src=https://test.vykohms.com/lms-dev-video/SUB0001OM0001/Alcoholic liver disease.pptx';
   userImage: any;
   displayName: any;
+  oldvideoTab: any
   // @HostListener('touchstart', ['$event'])
   // onTouchStart(event: TouchEvent) {
   //   // Handle touchstart event
@@ -1155,14 +1159,14 @@ export class CourseDetailComponent {
       this.showSubTopics = 1
       this.videoUrl = []
       this.videoUrl = this.video3DUrl
-      this.videoElement.nativeElement.load();
-      this.videoElement.nativeElement.play();
+      // this.videoElement.nativeElement.load();
+      // this.videoElement.nativeElement.play();
     } else {
       this.showSubTopics = 0
       this.videoUrl = []
       this.videoUrl = this.video2DUrl
-      this.videoElement.nativeElement.load();
-      this.videoElement.nativeElement.play();
+      // this.videoElement.nativeElement.load();
+      // this.videoElement.nativeElement.play();
     }
   }
 
@@ -1326,7 +1330,7 @@ export class CourseDetailComponent {
         }
       })
     this.spinner.hide()
-    this.isLoading = false
+    // this.isLoading = false
   }
 
   imageUrl: any[] = [];
@@ -2076,7 +2080,7 @@ export class CourseDetailComponent {
     this.browseDTTab = 0;
     this.annotationTab = 0;
     // this.deleteDecrptedVideo()
-    this.selectedTabBackground = "url('assets/images/Group 1000002623.png')";
+    this.selectedTabBackground = "url('assets/images/Group 1000002609.png')";
 
     setTimeout(() => {
       this.restoreCurrentTime();
@@ -2481,9 +2485,15 @@ export class CourseDetailComponent {
     { title: 'Chapter 7', startTime: 600, minutes: "5:50" },
     // Add more chapters as needed
   ];
+  // seekToTimestamp(timestamp: number) {
+  //   const videoPlayer = this.videoPlayer.nativeElement;
+  //   videoPlayer.currentTime = timestamp;
+  // }
+
   seekToTimestamp(timestamp: number) {
-    const videoPlayer = this.videoPlayer.nativeElement;
-    videoPlayer.currentTime = timestamp;
+    if (this.videoPlayers) {
+      this.videoPlayers.seekToTime(timestamp);
+    }
   }
 
   seekToTimestampDissection(timestamp: number) {

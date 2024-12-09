@@ -36,6 +36,9 @@
         <div class="watched-bar" [style.width]="watchedProgress + '%'"></div>
         <div class="loaded-bar" [style.width]="loadPercentage + '%'"></div>
         <div class="playhead"></div>
+        <div class="thumbnail-preview" [style.left.px]="thumbnailPosition" [style.display]="showingThumbnail ? 'block' : 'none'">
+          <img [src]="currentThumbnail" alt="Thumbnail" />
+        </div>
       </div>
       <div class="time-remaining">
         {{ durationRemaining }}

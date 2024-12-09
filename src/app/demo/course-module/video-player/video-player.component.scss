@@ -11,6 +11,29 @@ body {
     font-family: Lato;
 }
 
+.progress-bar {
+    position: relative;
+}
+
+.thumbnail-preview {
+    position: absolute;
+    bottom: 80px; /* Adjust for placement */
+    width: 100px;
+    height: 68px;
+    background: rgba(255, 255, 255, 0.9); /* Slight background for visibility */
+    border: 1px solid rgba(0, 0, 0, 0.2); /* Optional border */
+    display: none; /* Controlled dynamically */
+    overflow: hidden;
+    z-index: 1000; /* Ensure it’s on top */
+}
+
+.thumbnail-preview img {
+    width: 120%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
 *,
 *:before,
 *:after {
@@ -150,51 +173,51 @@ p {
 
         .progress-bar {
             width: 100%;
-            height: 3px;
+            height: 2px;
             max-height: 7px;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgb(255, 255, 255);
             display: flex;
-            align-items: center;
+            align-items: start;
             cursor: pointer;
             margin: 0 8px;
-            position: relative;
+            position: static;
 
             // border-radius: 3px;
             // overflow: hidden;
             &.watched-bar,
-            &.playhead {
-                display: inline-block;
-                transition: all 0.2s;
-            }
+            // &.playhead {
+            //     display: inline-block;
+            //     transition: all 0.2s;
+            // }
 
             .watched-bar {
                 height: 110%;
                 width: 20%;
                 background: #8b53f1;
-                z-index: 1;
+                // z-index: 1;
             }
 
-            .loaded-bar {
-                position: absolute;
-                top: 0;
-                left: 0;
-                background: white;
-                height: 100%;
-                width: 20%;
-                transition: all 0.2s;
-            }
+            // .loaded-bar {
+            //     position: absolute;
+            //     top: 0;
+            //     left: 0;
+            //     background: white;
+            //     height: 100%;
+            //     width: 20%;
+            //     transition: all 0.2s;
+            // }
 
-            .playhead {
-                height: 16px;
-                width: 16px;
-                max-height: 16px;
-                max-width: 16px;
-                border-radius: 50%;
-                // transform: translateX(-50%);
-                background: #fff;
-                z-index: 2;
-                transition: all 0.2s;
-            }
+            // .playhead {
+            //     height: 16px;
+            //     width: 16px;
+            //     max-height: 16px;
+            //     max-width: 16px;
+            //     border-radius: 50%;
+            //     // transform: translateX(-50%);
+            //     background: #fff;
+            //     z-index: 2;
+            //     transition: all 0.2s;
+            // }
 
             &:hover {
                 height: 8px;
