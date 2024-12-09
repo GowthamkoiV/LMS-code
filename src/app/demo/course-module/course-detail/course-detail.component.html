@@ -13,7 +13,7 @@
                 <label *ngIf="videoTab && video3DUrl" class="form-check form-switch">
                   <input class="form-check-input" type="checkbox" [(ngModel)]="videoType" [checked]="videoTypeChecked"
                     (click)="get3Dvideo($event)">
-                  <span class="switch-label">{{ videoType ? '3D' : '2D' }}</span>
+                  <span class="switch-label">{{ videoType ? '2D' : '3D' }}</span>
                 </label>
               </div>
             </div>
@@ -35,7 +35,7 @@
           </div>
         </div>
 
-        <div *ngIf="videoTab" style="overflow-y: auto; padding-right: 15px;margin-top: 20px;">
+        <div *ngIf="oldvideoTab" style="overflow-y: auto; padding-right: 15px;margin-top: 20px;">
           <!-- <div *ngIf="!videoListArray">
             <p style="font-size: x-large">Sorry, Videos are not available at the moment for 
               {{ this.chapterDetailsArray[0].chapter }}.
@@ -99,6 +99,23 @@
           </div>
           
           <canvas #screenshotCanvas style="display: none;"></canvas>
+        </div>
+
+        <div *ngIf="videoTab" style="overflow-y: auto; padding-right: 15px;margin-top: 20px;">
+          <div *ngIf="videoUrl || videoPath">
+            <div class="scroll-container" *ngIf="showSubTopics == 0">
+              <div *ngFor="let data of subTopicVideos; let i = index" class="scroll-item">
+                <img src="{{data.thumbNailImage}}" class="thumbnail-image" style="padding: 0px;"
+                  (click)="seekToTimestamp(data.startSecond)">
+                <button type="button" class="btn btn-default" style="color:rgba(12, 62, 159, 1);"
+                  (click)="seekToTimestamp(data.startSecond)">
+                  {{i+1}}.{{data.subTopicName}} - {{data.startTime}}
+                </button>
+              </div>
+            </div>
+          </div>
+          <br>
+          <app-video-player #videoPlayer *ngIf="videoUrl" [videoUrl]="videoUrl"></app-video-player>
         </div>
 
         <div *ngIf="clinicalVideoTab">

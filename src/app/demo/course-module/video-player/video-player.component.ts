@@ -50,11 +50,15 @@ export class VideoPlayerComponent implements AfterViewInit {
   public videoElement!: HTMLVideoElement;
   videoUrlNew: SafeUrl;
 
-  constructor(@Inject(DOCUMENT) private document: Document, private sanitizer: DomSanitizer, private cdr: ChangeDetectorRef,private screenshotService: ScreenshotService) { }
+  constructor(@Inject(DOCUMENT) private document: Document, private sanitizer: DomSanitizer, private cdr: ChangeDetectorRef, private screenshotService: ScreenshotService) { }
   ngAfterViewInit(): void {
     this.videoUrlNew = this.sanitizer.bypassSecurityTrustUrl(this.videoUrl);
     this.videoElement = this.video.nativeElement;
     this.cdr.detectChanges(); // Explicitly trigger change detection
+
+    this.videoElement.addEventListener('loadedmetadata', () => {
+      this.generateThumbnails();
+    });
 
     this.videoContainer.nativeElement.addEventListener('mousemove', () => {
       this.displayControls();
@@ -86,19 +90,22 @@ export class VideoPlayerComponent implements AfterViewInit {
 
       const totalSecondsRemaining =
         this.videoElement.duration - this.videoElement.currentTime;
-      const time = new Date(Date());
-      time.setSeconds(totalSecondsRemaining);
-      let hours = null;
+      // const time = new Date(Date());
+      // time.setSeconds(totalSecondsRemaining);
+      // let hours = null;
 
-      if (totalSecondsRemaining >= 3600) {
-        hours = time.getHours().toString().padStart(2, '0');
-      }
+      // if (totalSecondsRemaining >= 3600) {
+      //   hours = time.getHours().toString().padStart(2, '0');
+      // }
 
-      let minutes = time.getMinutes().toString().padStart(2, '0');
-      let seconds = time.getSeconds().toString().padStart(2, '0');
+      // Calculate hours, minutes, and seconds
+      const hours = Math.floor(totalSecondsRemaining / 3600);
+      const minutes = Math.floor((totalSecondsRemaining % 3600) / 60);
+      const seconds = Math.floor(totalSecondsRemaining % 60);
 
-      this.durationRemaining = `${hours ? hours + ':' : ''
-        }${minutes}:${seconds}`;
+      this.durationRemaining = `${hours > 0 ? hours.toString().padStart(2, '0') + ':' : ''}${minutes
+        .toString()
+        .padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
     });
 
     this.progressBar.nativeElement.addEventListener('click', (event: { pageX: number; }) => {
@@ -135,7 +142,100 @@ export class VideoPlayerComponent implements AfterViewInit {
       this.isPlaying = false;
     });
 
-    console.log(this.videoElement);
+    const progressBar = this.progressBar.nativeElement;
+    // Show thumbnail on hover
+    progressBar.addEventListener('mousemove', (event: MouseEvent) => {
+      this.showThumbnail(event);
+    });
+
+    // Hide thumbnail when mouse leaves
+    progressBar.addEventListener('mouseleave', () => {
+      this.hideThumbnail();
+    });
+    progressBar.addEventListener('mouseleave', () => this.hideThumbnail());
+    this.videoElement.addEventListener('play', () => console.log('Video started playing.'));
+    this.videoElement.addEventListener('pause', () => console.log('Video paused.'));
+    this.videoElement.addEventListener('ratechange', () => console.log('Playback rate:', this.videoElement.playbackRate));
+    this.videoElement.addEventListener('timeupdate', () => console.log('Current time:', this.videoElement.currentTime));
+    this.videoElement.addEventListener('ended', () => console.log('Video ended.'));
+
+
+  }
+
+  public showingThumbnail = false;
+  public thumbnailPosition = 0;
+  public currentThumbnail: string | null = null;
+
+  // Array to store pre-generated thumbnails
+  public thumbnails: { time: number; url: string }[] = [];
+
+  // Generate thumbnails at specific intervals
+  async generateThumbnails() {
+    const interval = 10; // Interval in seconds
+    const canvas = this.canvas.nativeElement;
+    const context = canvas.getContext('2d');
+
+    for (let time = 0; time < this.videoElement.duration; time += interval) {
+      this.videoElement.currentTime = time;
+
+      await new Promise((resolve) => {
+        this.videoElement.addEventListener(
+          'seeked',
+          () => {
+            if (context) {
+              canvas.width = this.videoElement.videoWidth;
+              canvas.height = this.videoElement.videoHeight;
+              context.drawImage(
+                this.videoElement,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+              );
+              const thumbnailUrl = canvas.toDataURL('image/png');
+              this.thumbnails.push({ time, url: thumbnailUrl });
+            }
+            resolve(true);
+          },
+          { once: true }
+        );
+      });
+    }
+  }
+
+
+  // Show thumbnail on hover
+  showThumbnail(event: MouseEvent) {
+    const progressBar = this.progressBar.nativeElement as HTMLElement;
+    const rect = progressBar.getBoundingClientRect();
+    const hoverX = event.clientX - rect.left;
+    const progressBarWidth = rect.width;
+
+    // Calculate hovered time
+    const hoverTime = (hoverX / progressBarWidth) * this.videoElement.duration;
+
+    // Find the closest thumbnail
+    const closestThumbnail = this.thumbnails.reduce((prev, curr) =>
+      Math.abs(curr.time - hoverTime) < Math.abs(prev.time - hoverTime) ? curr : prev
+    );
+
+
+    if (closestThumbnail) {
+      this.currentThumbnail = closestThumbnail.url;
+      this.showingThumbnail = true;
+      this.thumbnailPosition = Math.max(0, Math.min(hoverX - 60, progressBarWidth - 120));
+      this.cdr.detectChanges(); // Ensure view updates
+    }
+  }
+
+  // Hide thumbnail on mouse leave
+  hideThumbnail() {
+    this.showingThumbnail = false;
+  }
+  seekToTime(timeInSeconds: number) {
+    if (this.videoElement) {
+      this.videoElement.currentTime = timeInSeconds;
+    }
   }
 
   displayControls() {

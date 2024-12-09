@@ -19,6 +19,9 @@ dist/
 # Package files
 *.jar
 
+# angular
+.angular
+
 # Maven
 target/
 dist/
