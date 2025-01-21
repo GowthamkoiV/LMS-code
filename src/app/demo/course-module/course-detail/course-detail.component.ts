@@ -17,8 +17,6 @@ import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browse
 import { NgxGalleryOptions, NgxGalleryImage, NgxGalleryAnimation } from '@kolkov/ngx-gallery';
 import { ChangeDetectorRef } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { VideoPlayerComponent } from '../video-player/video-player.component';
-
 import {
   CanvasWhiteboardComponent,
   CanvasWhiteboardService,
@@ -57,8 +55,14 @@ declare var $: any;
   encapsulation: ViewEncapsulation.None // Add this line
 })
 export class CourseDetailComponent {
+  /**
+   * Course Detail
+   *
+   * author = Pooja
+   *
+   * 04-12-2023
+  */
   // @ViewChild('videoElement') videoElement: ElementRef;
-  @ViewChild('videoPlayer') videoPlayers!: VideoPlayerComponent;
 
   pdfDoc: any; // This will hold the PDF document
   renderOptions = {
@@ -169,7 +173,6 @@ export class CourseDetailComponent {
   pptUrl: string = 'https://view.officeapps.live.com/op/embed.aspx?src=https://test.vykohms.com/lms-dev-video/SUB0001OM0001/Alcoholic liver disease.pptx';
   userImage: any;
   displayName: any;
-  oldvideoTab: any
   // @HostListener('touchstart', ['$event'])
   // onTouchStart(event: TouchEvent) {
   //   // Handle touchstart event
@@ -412,7 +415,34 @@ export class CourseDetailComponent {
         preview: true
       }
     ];
+    document.addEventListener('fullscreenchange', this.onFullscreenChange.bind(this));
+    document.addEventListener('webkitfullscreenchange', this.onFullscreenChange.bind(this)); 
 
+  }
+
+  ngOnDestroy(): void {
+    // Remove event listener when component is destroyed
+    document.removeEventListener('fullscreenchange', this.onFullscreenChange.bind(this));
+    document.removeEventListener('webkitfullscreenchange', this.onFullscreenChange.bind(this));
+  }
+  @ViewChild('vidCont', { static: true }) vidCont!: ElementRef;
+
+
+  onFullscreenChange(): void {
+    const vidCont = document.getElementById('vid-cont');
+    if (!vidCont) {
+      console.error('Element with id "vid-cont" not found!');
+      return;
+    }
+
+    console.log(vidCont)
+    const isFullScreen = document.fullscreenElement === vidCont;
+  
+    if (isFullScreen) {
+      console.log('Video container is now in full-screen mode');
+    } else {
+      console.log('Video container has exited full-screen mode');
+    }
   }
 
   deletechapterData() {
@@ -571,15 +601,15 @@ export class CourseDetailComponent {
           }
 
           if (this.videoListArray) {
-            console.log("this.videoListArray",this.videoListArray);
-            
+            console.log("this.videoListArray", this.videoListArray);
+
             for (let i = 0; i < this.videoListArray.length; i++) {
               let documentName = this.videoListArray[i].documentName
               // Check if document name contains "2D" or "3D" and store accordingly
               if (!documentName.includes("3D")) {
                 this.D2videosArray.push(this.videoListArray[i]);
-                console.log("this.videoListArray[i]",this.videoListArray[i]);
-                
+                console.log("this.videoListArray[i]", this.videoListArray[i]);
+
               }
               if (documentName.includes("3D")) {
                 this.D3videosArray.push(this.videoListArray[i]);
@@ -589,13 +619,13 @@ export class CourseDetailComponent {
             this.isLoading = false
           }
           if (this.D2videosArray.length != 0) {
-            console.log("this.D2videosArray.length != 0",this.D2videosArray.length != 0);
-            console.log("this.D2videosArray.length",this.D2videosArray.length);
-            
+            console.log("this.D2videosArray.length != 0", this.D2videosArray.length != 0);
+            console.log("this.D2videosArray.length", this.D2videosArray.length);
+
             this.onClickVideo(this.D2videosArray[this.D2videosArray.length - 1]);
           } else if (this.D2videosArray.length == 0 && this.D3videosArray.length != 0) {
-            console.log("this.D2videosArray.length == 0",this.D2videosArray.length == 0);
-            console.log("this.D3videosArray.length != 0",this.D3videosArray.length != 0);
+            console.log("this.D2videosArray.length == 0", this.D2videosArray.length == 0);
+            console.log("this.D3videosArray.length != 0", this.D3videosArray.length != 0);
             this.onClick3DVideo(this.D3videosArray[this.D3videosArray.length - 1]);
           } else if (this.D2videosArray.length == 0 && this.D3videosArray.length == 0 && this.dissectionVideo[0]) {
             this.onClickDissectionVideo(this.dissectionVideo[0]);
@@ -631,27 +661,27 @@ export class CourseDetailComponent {
   videoPath: any; videoPathNew: any; subTopicVideos: any;
   deletevideopath: any
   onClickVideo(video) {
-    console.log("video",video);
-    
+    console.log("video", video);
+
     // if (this.playVideo == 1) {
-      this.videoPlay = true;
-      // this.videoPath = "";
-      // this.disectionVideoPath = "";
-      this.clinicalVideoPath = "";
-      this.deletevideopath = video.documentName
-      let tempDecryptedVideoPath: any
-      // video.videoContentNew = this.extractLastSentenceBeforeDot(video.documentName);
-      video.videoContentNew = this.removeFileExtension(video.documentName);
-      console.log("this.removeFileExtension(video.documentName)",this.removeFileExtension(video.documentName));
-      console.log("video.videoContentNew",video.videoContentNew);
-      console.log("ContentDetailsArray",this.ContentDetailsArray);
-      
-      for (let j = 0; j < this.ContentDetailsArray.length; j++) {
-        if (video.videoContentNew === this.ContentDetailsArray[j].videoPart) {
-          console.log("video.videoContentNew",video.videoContentNew);
-          console.log("this.ContentDetailsArray[j].videoPart",this.ContentDetailsArray[j].videoPart);
-          tempDecryptedVideoPath = this.ContentDetailsArray[j].videoPart + ".encrypted"
-          console.log("tempDecryptedVideoPath",tempDecryptedVideoPath);
+    this.videoPlay = true;
+    // this.videoPath = "";
+    // this.disectionVideoPath = "";
+    this.clinicalVideoPath = "";
+    this.deletevideopath = video.documentName
+    let tempDecryptedVideoPath: any
+    // video.videoContentNew = this.extractLastSentenceBeforeDot(video.documentName);
+    video.videoContentNew = this.removeFileExtension(video.documentName);
+    console.log("this.removeFileExtension(video.documentName)", this.removeFileExtension(video.documentName));
+    console.log("video.videoContentNew", video.videoContentNew);
+    console.log("ContentDetailsArray", this.ContentDetailsArray);
+
+    for (let j = 0; j < this.ContentDetailsArray.length; j++) {
+      if (video.videoContentNew === this.ContentDetailsArray[j].videoPart) {
+        console.log("video.videoContentNew", video.videoContentNew);
+        console.log("this.ContentDetailsArray[j].videoPart", this.ContentDetailsArray[j].videoPart);
+        tempDecryptedVideoPath = this.ContentDetailsArray[j].videoPart + ".encrypted"
+        console.log("tempDecryptedVideoPath", tempDecryptedVideoPath);
       }
     }
     let temp = {
@@ -673,8 +703,8 @@ export class CourseDetailComponent {
             this.isLoading = false;
             if (this.video2DUrl) {
               this.videoUrl = this.video2DUrl;
-              console.log("this.videoUrl",this.videoUrl);
-              
+              console.log("this.videoUrl", this.videoUrl);
+
             }
             if (this.videoPath) {
               if (this.videoUrl) {
@@ -762,8 +792,7 @@ export class CourseDetailComponent {
           this.videoStreamService.getVideoStream(this.video3DPath).subscribe(response => {
             const url = window.URL.createObjectURL(response);
             this.video3DUrl = this.sanitizer.bypassSecurityTrustUrl(url);
-            console.log("this.video3DUrl",this.video3DUrl);
-            
+            console.log("this.video3DUrl", this.video3DUrl);
             this.isLoading = false;
             if (this.video3DPath) {
               if (this.video3DUrl) {
@@ -800,10 +829,10 @@ export class CourseDetailComponent {
   }
 
   removeFileExtension(fileName: string): string {
-    console.log("fileName",fileName);
-    console.log("fileName.split('.').slice(0, -1).join('.')",fileName.split('.').slice(0, -1).join('.'));
+    console.log("fileName", fileName);
+    console.log("fileName.split('.').slice(0, -1).join('.')", fileName.split('.').slice(0, -1).join('.'));
     return fileName.split('.').slice(0, -1).join('.');
-    
+
   }
 
   clinicalVideoPath: any;
@@ -1159,14 +1188,14 @@ export class CourseDetailComponent {
       this.showSubTopics = 1
       this.videoUrl = []
       this.videoUrl = this.video3DUrl
-      // this.videoElement.nativeElement.load();
-      // this.videoElement.nativeElement.play();
+      this.videoElement.nativeElement.load();
+      this.videoElement.nativeElement.play();
     } else {
       this.showSubTopics = 0
       this.videoUrl = []
       this.videoUrl = this.video2DUrl
-      // this.videoElement.nativeElement.load();
-      // this.videoElement.nativeElement.play();
+      this.videoElement.nativeElement.load();
+      this.videoElement.nativeElement.play();
     }
   }
 
@@ -1208,8 +1237,8 @@ export class CourseDetailComponent {
       .subscribe((data) => {
         if (data['error'] == false) {
           this.chapterDetailsArray = data['result']
-          console.log("this.chapterDetailsArray",this.chapterDetailsArray);
-          
+          console.log("this.chapterDetailsArray", this.chapterDetailsArray);
+
           this.topicDetailsArray = data['result'][0].topicDetails;
           this.imageDetailsArray = data['result'][0].imageList;
           this.mcqDetailsArray = data['result'][0].MCQdetails;
@@ -1237,8 +1266,8 @@ export class CourseDetailComponent {
           //   this.isLoading = false
           // }
           this.subTopicVideos = this.videoListArray[0].subtopicsArray
-          console.log("this.subTopicVideos",this.subTopicVideos);
-          
+          console.log("this.subTopicVideos", this.subTopicVideos);
+
           if (this.subTopicVideos) {
             for (let j = 0; j < this.subTopicVideos.length; j++) {
               this.subTopicVideos[j].startSecond = this.timeToSeconds(this.subTopicVideos[j].startTime)
@@ -2080,7 +2109,7 @@ export class CourseDetailComponent {
     this.browseDTTab = 0;
     this.annotationTab = 0;
     // this.deleteDecrptedVideo()
-    this.selectedTabBackground = "url('assets/images/Group 1000002609.png')";
+    this.selectedTabBackground = "url('assets/images/Group 1000002623.png')";
 
     setTimeout(() => {
       this.restoreCurrentTime();
@@ -2340,7 +2369,7 @@ export class CourseDetailComponent {
     setTimeout(() => {
       this.takeScreenshot();
     }, 1000); // Adjust the delay time as needed
-    if(this.clinicalVideoListArray){
+    if (this.clinicalVideoListArray) {
 
       this.isZoomedArray = new Array(this.clinicalVideoListArray.length).fill(false);
     }
@@ -2485,15 +2514,9 @@ export class CourseDetailComponent {
     { title: 'Chapter 7', startTime: 600, minutes: "5:50" },
     // Add more chapters as needed
   ];
-  // seekToTimestamp(timestamp: number) {
-  //   const videoPlayer = this.videoPlayer.nativeElement;
-  //   videoPlayer.currentTime = timestamp;
-  // }
-
   seekToTimestamp(timestamp: number) {
-    if (this.videoPlayers) {
-      this.videoPlayers.seekToTime(timestamp);
-    }
+    const videoPlayer = this.videoPlayer.nativeElement;
+    videoPlayer.currentTime = timestamp;
   }
 
   seekToTimestampDissection(timestamp: number) {
@@ -2684,6 +2707,16 @@ export class CourseDetailComponent {
           }
         }
       }
+    }
+  }
+
+  toggleFullscreen() {
+    const vidCont = document.getElementById('vid-cont');
+    console.log(vidCont)
+    if (!document.fullscreenElement) {
+      vidCont?.requestFullscreen();
+    } else {
+      document.exitFullscreen();
     }
   }
 }

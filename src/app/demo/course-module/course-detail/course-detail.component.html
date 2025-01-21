@@ -13,7 +13,7 @@
                 <label *ngIf="videoTab && video3DUrl" class="form-check form-switch">
                   <input class="form-check-input" type="checkbox" [(ngModel)]="videoType" [checked]="videoTypeChecked"
                     (click)="get3Dvideo($event)">
-                  <span class="switch-label">{{ videoType ? '2D' : '3D' }}</span>
+                  <span class="switch-label">{{ videoType ? '3D' : '2D' }}</span>
                 </label>
               </div>
             </div>
@@ -35,7 +35,7 @@
           </div>
         </div>
 
-        <div *ngIf="oldvideoTab" style="overflow-y: auto; padding-right: 15px;margin-top: 20px;">
+        <div *ngIf="videoTab" style="overflow-y: auto; padding-right: 15px;margin-top: 20px;">
           <!-- <div *ngIf="!videoListArray">
             <p style="font-size: x-large">Sorry, Videos are not available at the moment for 
               {{ this.chapterDetailsArray[0].chapter }}.
@@ -60,36 +60,42 @@
 
           <div [style.display]="isHidden ? 'none' : 'block'" id="videoId" class="row">
             <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12" style="margin-bottom: 100px">
+
               <div style="position: relative; width: 100%;">
                 <!-- <p>video-player with annotation icon</p> -->
-                <div id='player'>
-                  <video controls controlsList="nodownload" #videoPlayer *ngIf="videoUrl" crossorigin="anonymous"
-                    oncontextmenu="return false;" appPip id="videoPlay">
-                    <source [src]="videoUrl" type="video/mp4" (contextmenu)="preventContextMenu($event)">
-                  </video>
-                  <div *ngIf="videoUrl" id='controls'>
-                    <div class="col-xl-4 col-lg-4" style="margin-left: 50%; margin-bottom: -24px; margin-top: -20px;">
-                      <button (click)="rewind()">&#9664;&#9664; 10s</button>
-                      <!-- <button (click)="playPause()">&#9654; / &#10074;&#10074;</button> -->
-                      <button (click)="forward()">10s &#9654;&#9654;</button>
-                    </div>
-                    <div class="col-lg-2 stop" style="width: 3.666667% !important">
-                      <button id='btnEdit' class='edit' title='Annotate' (click)='onClickScreenshot();'>
-                        <i class="fas fa-edit" style="color:white"></i>
-                      </button>
-                    </div>
-                    <div #progressBar class="progress-bar" (mousemove)="onMouseMove($event)"
-                      (mouseleave)="hidePreview()" (click)="onClickbar($event)">
-                      <!-- Custom progress bar content or styles if needed -->
+                <div id="vid-cont" class="video-container">
+                  <button class="fullscreen-button" (click)="toggleFullscreen()">Toggle fullscreen</button>
+                  <div id='player'>
+                    <video controls controlsList="nodownload" #videoPlayer *ngIf="videoUrl" crossorigin="anonymous"
+                      oncontextmenu="return false;" appPip id="videoPlay">
+                      <source [src]="videoUrl" type="video/mp4" (contextmenu)="preventContextMenu($event)">
+                    </video>
+                    <i class="watermark">{{localStorageData.displayName}}</i>
+
+                    <div *ngIf="videoUrl" id='controls'>
+                      <div class="col-xl-4 col-lg-4" style="margin-left: 50%; margin-bottom: -24px; margin-top: -20px;">
+                        <button (click)="rewind()">&#9664;&#9664; 10s</button>
+                        <button (click)="forward()">10s &#9654;&#9654;</button>
+                      </div>
+                      <div class="col-lg-2 stop" style="width: 3.666667% !important">
+                        <button id='btnEdit' class='edit' title='Annotate' (click)='onClickScreenshot();'>
+                          <i class="fas fa-edit" style="color:white"></i>
+                        </button>
+                      </div>
+                      <div #progressBar class="progress-bar" (mousemove)="onMouseMove($event)"
+                        (mouseleave)="hidePreview()" (click)="onClickbar($event)">
+                      </div>
                     </div>
                   </div>
+                 
+
                 </div>
-          
+
                 <!-- Hidden video element for capturing frames -->
                 <div style="display:none;">
                   <video #hiddenVideo [src]="videoUrl"></video>
                 </div>
-          
+
                 <div *ngIf="showPreview" [ngStyle]="{'top.px': previewTop, 'left.px': previewLeft}"
                   class="preview-thumbnail">
                   <img [src]="previewThumbnailDataURL" alt="Preview Thumbnail" style="width: 120px;height: 90px;">
@@ -97,25 +103,8 @@
               </div><br>
             </div>
           </div>
-          
-          <canvas #screenshotCanvas style="display: none;"></canvas>
-        </div>
 
-        <div *ngIf="videoTab" style="overflow-y: auto; padding-right: 15px;margin-top: 20px;">
-          <div *ngIf="videoUrl || videoPath">
-            <div class="scroll-container" *ngIf="showSubTopics == 0">
-              <div *ngFor="let data of subTopicVideos; let i = index" class="scroll-item">
-                <img src="{{data.thumbNailImage}}" class="thumbnail-image" style="padding: 0px;"
-                  (click)="seekToTimestamp(data.startSecond)">
-                <button type="button" class="btn btn-default" style="color:rgba(12, 62, 159, 1);"
-                  (click)="seekToTimestamp(data.startSecond)">
-                  {{i+1}}.{{data.subTopicName}} - {{data.startTime}}
-                </button>
-              </div>
-            </div>
-          </div>
-          <br>
-          <app-video-player #videoPlayer *ngIf="videoUrl" [videoUrl]="videoUrl"></app-video-player>
+          <canvas #screenshotCanvas style="display: none;"></canvas>
         </div>
 
         <div *ngIf="clinicalVideoTab">
@@ -143,8 +132,7 @@
 
         </div>
 
-        <div *ngIf="disscetionVideoTab"
-          style="overflow-y: auto; padding-right: 15px; margin-top: 20px;">
+        <div *ngIf="disscetionVideoTab" style="overflow-y: auto; padding-right: 15px; margin-top: 20px;">
           <!-- <div *ngIf="!dissectionVideo">
             <p style="font-size: x-large">Sorry, Dissection Videos are not available at the moment for
                {{ this.chapterDetailsArray[0].chapter }}.
@@ -175,7 +163,7 @@
                     id="dissectionVideoPlay">
                     <source [src]="dissectionVideoUrl" type="video/mp4" (contextmenu)="preventContextMenu($event)">
                   </video>
-                  <div id='controls' >
+                  <div id='controls'>
                     <div class="col-xl-4 col-lg-4" style="margin-left: 50%; margin-bottom: -24px; margin-top: -20px;">
                       <button (click)="disrewind()">&#9664;&#9664; 10s</button>
                       <!-- <button (click)="displayPause()">&#9654; / &#10074;&#10074;</button> -->
@@ -302,10 +290,11 @@
                     style="display: flex; align-items: center; margin-bottom: inherit; padding: 8px 0;">
                     <label class="MCQclass">
                       <input type="radio" name="{{ question.id }}" value="{{ option.id }}"
-                      (change)="selectOption(question.id, option.id, option.name)" style="margin-right: 10px;">
+                        (change)="selectOption(question.id, option.id, option.name)" style="margin-right: 10px;">
                       <span [style.background-color]="option.bgcolour" [style.color]="option.color"
                         [style.background]="'linear-gradient(to top, ' + option.bgcolour + ' 25%, transparent 0%)'"
-                        style="display: inline-block; padding: 5px; border-radius: 5px;" (click)="selectOption(question.id, option.id, option.name)">
+                        style="display: inline-block; padding: 5px; border-radius: 5px;"
+                        (click)="selectOption(question.id, option.id, option.name)">
                         {{ option.name }}
                       </span>
                     </label>
@@ -319,8 +308,7 @@
           </div>
 
           <div *ngIf="mcqDetailsArray.length > 0 && !answerSubmit" class="col-lg-12 text-center">
-            <button  style="margin-bottom: 10%;" class="myProfile-button"
-              (click)="confirmFinish()">Finish
+            <button style="margin-bottom: 10%;" class="myProfile-button" (click)="confirmFinish()">Finish
             </button>&nbsp;
           </div>
         </div>
@@ -473,35 +461,43 @@
         <input class="inputClass" type="radio" name="s" id="s6" (change)="onRadioChange('s6')">
         <input class="inputClass" type="radio" name="s" id="s7" (change)="onRadioChange('s7')">
         <input class="inputClass" type="radio" name="s" id="s8" (change)="onRadioChange('s8')">
-        <label for="s1" data-title="Videos" (click)="onClickVideoTab()" [ngClass]="{'no-tooltip': selectedRadioId === 's1'}">
+        <label for="s1" data-title="Videos" (click)="onClickVideoTab()"
+          [ngClass]="{'no-tooltip': selectedRadioId === 's1'}">
           <img src="assets/images/videos.png">
           <span class="tab-name" style="width: 60px;">Videos</span>
         </label>
-        <label for="s2" data-title="Histology Slides" (click)="onClickClinicalVideoTab()" [ngClass]="{'no-tooltip': selectedRadioId === 's2'}">
+        <label for="s2" data-title="Histology Slides" (click)="onClickClinicalVideoTab()"
+          [ngClass]="{'no-tooltip': selectedRadioId === 's2'}">
           <img src="assets/images/Images.png">
           <span class="tab-name" style="width: 60px;">Slides</span>
         </label>
-        <label for="s3" data-title="Dissection Videos" (click)="onClickDissectionVideoTab()" [ngClass]="{'no-tooltip': selectedRadioId === 's3'}">
+        <label for="s3" data-title="Dissection Videos" (click)="onClickDissectionVideoTab()"
+          [ngClass]="{'no-tooltip': selectedRadioId === 's3'}">
           <img src="assets/images/Dissection.png">
           <span class="tab-name" style="width: 85px;">Dissection</span>
         </label>
-        <label for="s4" data-title="MCQ's" (click)="onClickMCQTab()" [ngClass]="{'no-tooltip': selectedRadioId === 's4'}">
+        <label for="s4" data-title="MCQ's" (click)="onClickMCQTab()"
+          [ngClass]="{'no-tooltip': selectedRadioId === 's4'}">
           <img src="assets/images/MCQ's.png">
           <span class="tab-name" style="width: 55px;">MCQ's</span>
         </label>
-        <label for="s5" data-title="Notes" (click)="onClickPPTTab()" [ngClass]="{'no-tooltip': selectedRadioId === 's5'}">
+        <label for="s5" data-title="Notes" (click)="onClickPPTTab()"
+          [ngClass]="{'no-tooltip': selectedRadioId === 's5'}">
           <img src="assets/images/PPT.png">
           <span class="tab-name" style="width: 50px;">Notes</span>
         </label>
-        <label for="s6" data-title="Clinical Cases" (click)="onClickNotesTab()" [ngClass]="{'no-tooltip': selectedRadioId === 's6'}">
+        <label for="s6" data-title="Clinical Cases" (click)="onClickNotesTab()"
+          [ngClass]="{'no-tooltip': selectedRadioId === 's6'}">
           <img src="assets/images/Notes.png">
           <span class="tab-name" style="width: 120px;">Clinical Cases</span>
         </label>
-        <label for="s7" data-title="Browse" (click)="onClickBrowseDTFile()" [ngClass]="{'no-tooltip': selectedRadioId === 's7'}">
+        <label for="s7" data-title="Browse" (click)="onClickBrowseDTFile()"
+          [ngClass]="{'no-tooltip': selectedRadioId === 's7'}">
           <img src="assets/images/Browse.png">
           <span class="tab-name" style="width: 68px;">Browse</span>
         </label>
-        <label for="s8" data-title="Annotated" (click)="onClickAnnotationTab()" [ngClass]="{'no-tooltip': selectedRadioId === 's8'}">
+        <label for="s8" data-title="Annotated" (click)="onClickAnnotationTab()"
+          [ngClass]="{'no-tooltip': selectedRadioId === 's8'}">
           <img src="assets/images/Annotation.png">
           <span class="tab-name" style="width: 85px;">Annotated</span>
         </label>
