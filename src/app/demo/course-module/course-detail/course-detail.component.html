@@ -64,13 +64,13 @@
               <div style="position: relative; width: 100%;">
                 <!-- <p>video-player with annotation icon</p> -->
                 <div id="vid-cont" class="video-container">
-                  <button class="fullscreen-button" (click)="toggleFullscreen()">Toggle fullscreen</button>
+                  <!-- <button class="fullscreen-button" (click)="toggleFullscreen()">Toggle fullscreen</button> -->
                   <div id='player'>
                     <video controls controlsList="nodownload" #videoPlayer *ngIf="videoUrl" crossorigin="anonymous"
                       oncontextmenu="return false;" appPip id="videoPlay">
                       <source [src]="videoUrl" type="video/mp4" (contextmenu)="preventContextMenu($event)">
                     </video>
-                    <i class="watermark">{{localStorageData.displayName}}</i>
+                    <!-- <i class="watermark">{{localStorageData.displayName}}</i> -->
 
                     <div *ngIf="videoUrl" id='controls'>
                       <div class="col-xl-4 col-lg-4" style="margin-left: 50%; margin-bottom: -24px; margin-top: -20px;">
