@@ -44,6 +44,7 @@ export class CourseWiseSubjectDetailsComponent {
   browseDTfiles: any
   viewHome: any = 1
   viewRepo: any
+  viewQuestions: any
   fileInput: any;
   newArray: any = [];
   year: any;
@@ -105,6 +106,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.whiteBoard = 0
     this.viewHome = 0
     this.viewRepo = 0
+    this.viewQuestions = 0
     this.browseDTfiles = true;
     setTimeout(() => {
       const fileInput = document.getElementById('fileInput');
@@ -118,6 +120,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.whiteBoard = 1
     this.viewHome = 0
     this.viewRepo = 0
+    this.viewQuestions = 0
     this.selectedTabBackground = "url('assets/images/Group 1000002617.png')";
   }
 
@@ -126,6 +129,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.whiteBoard = 0
     this.viewHome = 1
     this.viewRepo = 0
+    this.viewQuestions = 0
     // this.getSubjectDetails()
     this.selectedTabBackground = "url('assets/images/Group 1000002614.png')";
   }
@@ -135,8 +139,19 @@ export class CourseWiseSubjectDetailsComponent {
     this.whiteBoard = 0
     this.viewHome = 0
     this.viewRepo = 1
+    this.viewQuestions = 0
     this.selectedTabBackground = "url('assets/images/Group 1000002614.png')";
     this.getGeneralSubjs()
+  }
+
+  OpenQuestionPapers() {
+    this.browseDTfiles = 0
+    this.whiteBoard = 0
+    this.viewHome = 0
+    this.viewRepo = 0
+    this.viewQuestions = 1
+    this.selectedTabBackground = "url('assets/images/Group 1000002614.png')";
+    this.getQuestionPapers()
   }
 
   topicId: any
@@ -151,6 +166,7 @@ export class CourseWiseSubjectDetailsComponent {
       'groupId': this.newArray.groupId,
       'institutionId': this.newArray.institutionId,
       'subjectCode': subjectCode,
+      'isGeneral': 1
     }
     this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
@@ -178,6 +194,7 @@ export class CourseWiseSubjectDetailsComponent {
       'subjectCode': this.subj,
       'topicId': subject.id,
       'topicCode': subject.topicCode,
+      'isGeneral': 1
     }
     this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
@@ -205,6 +222,7 @@ export class CourseWiseSubjectDetailsComponent {
       'groupId': this.newArray.groupId,
       'institutionId': this.newArray.institutionId,
       'subjectCode': this.subj,
+      'isGeneral': 1
     }
     this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
       (data: { result: any }) => {
@@ -216,6 +234,89 @@ export class CourseWiseSubjectDetailsComponent {
               temp.push({ id: element.topicId, text: element.topicName, topicCode: element.topicCode, topicName: element.topicName, documentName: element.documentName })
             });
             this.repoDetails = temp;
+          }
+        }
+      }
+    )
+  }
+
+  qstPdfArrayDetails: any = []
+  subject: any
+  getQstPaperDetails(subjectCode) {
+    this.spinner.show()
+    this.subject = subjectCode
+    let qstObj = {
+      'organizationId': this.newArray.organizationId,
+      'groupId': this.newArray.groupId,
+      'institutionId': this.newArray.institutionId,
+      'subjectCode': subjectCode,
+      'isGeneral': 0
+    }
+    this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(qstObj), { headers: globals.HeaderValue1 }).subscribe(
+      (data) => {
+        if (data['error'] == false) {
+          this.qstPdfArrayDetails = data['result'];
+          this.spinner.hide()
+          this.getQst()
+        } else {
+          Swal.fire({
+            text: data['message'],
+            icon: 'error'
+          })
+        }
+      }
+    )
+  }
+
+  getQestionDetails(subject) {
+    this.topicId = null
+    this.spinner.show();
+    let papersObj = {
+      'organizationId': this.newArray.organizationId,
+      'groupId': this.newArray.groupId,
+      'institutionId': this.newArray.institutionId,
+      'subjectCode': this.subject,
+      'topicId': subject.id,
+      'topicCode': subject.topicCode,
+      'isGeneral': 0
+    }
+    this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(papersObj), { headers: globals.HeaderValue1 }).subscribe(
+      (data) => {
+        if (data['error'] == false) {
+          this.qstPdfArrayDetails = data['result'];
+          this.spinner.hide();
+        } else {
+          Swal.fire({
+            text: data['message'],
+            icon: 'error'
+          })
+        }
+      }
+    )
+  }
+
+  qstDetails: any
+  qstValue: any
+  getQst() {
+    this.spinner.show();
+    let temp = []
+    let generalRepoObj = {
+      'organizationId': this.newArray.organizationId,
+      'groupId': this.newArray.groupId,
+      'institutionId': this.newArray.institutionId,
+      'subjectCode': this.subject,
+      'isGeneral': 0
+    }
+    this.http.post(globals.SyllabusMaster.getGeneralRepo, JSON.stringify(generalRepoObj), { headers: globals.HeaderValue1 }).subscribe(
+      (data: { result: any }) => {
+        this.spinner.hide();
+        if (data.result.lenght != 0) {
+          this.qstValue = data['result'];
+          if (this.qstValue.length > 0) {
+            this.qstValue.forEach(element => {
+              temp.push({ id: element.topicId, text: element.topicName, topicCode: element.topicCode, topicName: element.topicName, documentName: element.documentName })
+            });
+            this.qstDetails = temp;
           }
         }
       }
@@ -419,6 +520,31 @@ export class CourseWiseSubjectDetailsComponent {
     )
   }
 
+  questionPapersDetailsArray: any = []
+  getQuestionPapers() {
+    this.spinner.show();
+    let tempSubj = {
+      'organizationId': this.newArray.organizationId,
+      'groupId': this.newArray.groupId,
+      'institutionId': this.newArray.institutionId,
+      'isGeneral': 2
+    }
+    this.http.post(globals.SyllabusMaster.syllabusSubjectDetail, JSON.stringify(tempSubj), { headers: globals.HeaderValue1 }).subscribe(
+      (data) => {
+        if (data['error'] == false) {
+          this.questionPapersDetailsArray = data['result'];
+          this.getQstPaperDetails(this.questionPapersDetailsArray[0].subjectCode)
+          // this.spinner.hide();
+        } else {
+          Swal.fire({
+            text: data['message'],
+            icon: 'error'
+          })
+        }
+      }
+    )
+  }
+
   clear() {
     this.chapterName = null
   }
@@ -609,9 +735,10 @@ export class CourseWiseSubjectDetailsComponent {
   PPTdocumentPath: any
   onClickPerticular(data) {
     console.log("data",data);
-    const generalRepoPath = data.folderId;  // Replace 'generalRepo' with the actual property if needed
-    const fullPath = `D:\\LMS-CONTENT\\${generalRepoPath}\\`;
-    this.pdfService.getPdf(data.documentName, fullPath).subscribe(
+    const generalRepoPath = data.folderId;
+    const fullPath = `D:\\lms-video\\${generalRepoPath}\\`;
+    // this.pdfService.getPdf(data.documentName, data.directoryPath).subscribe(
+      this.pdfService.getPdf(data.documentName, fullPath).subscribe(
       (blob) => {
         const objectURL = URL.createObjectURL(blob);
         this.PPTdocumentPath = (objectURL);
