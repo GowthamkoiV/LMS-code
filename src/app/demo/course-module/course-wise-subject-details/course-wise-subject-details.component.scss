@@ -172,12 +172,12 @@
   #s1 {
     &:checked {
       ~[for="s1"]>img {
-        top: -57px;
+        top: -50px;
       }
   
       ~.circle,
       ~div div .indicator {
-        left: -80%;
+        left: -84%;
       }
     }
   }
@@ -185,12 +185,12 @@
   #s2 {
     &:checked {
       ~[for="s2"]>img {
-        top: -57px;
+        top: -50px;
       }
   
       ~.circle,
       ~div div .indicator {
-        left: -40%;
+        left: -50.5%;
       }
     }
   }
@@ -198,12 +198,12 @@
   #s3 {
     &:checked {
       ~[for="s3"]>img {
-        top: -57px;
+        top: -50px;
       }
   
       ~.circle,
       ~div div .indicator {
-        left: 0%;
+        left: -17.5%;
       }
     }
   }
@@ -211,12 +211,12 @@
   #s4 {
     &:checked {
       ~[for="s4"]>img {
-        top: -57px;
+        top: -50px;
       }
   
       ~.circle,
       ~div div .indicator {
-        left: 40%;
+        left: 16%;
       }
     }
   }
@@ -224,12 +224,25 @@
   #s5 {
     &:checked {
       ~[for="s5"]>img {
-        top: -57px;
+        top: -50px;
       }
   
       ~.circle,
       ~div div .indicator {
-        left: 80%;
+        left: 49.5%;
+      }
+    }
+  }
+
+  #s6 {
+    &:checked {
+      ~[for="s6"]>img {
+        top: -50px;
+      }
+  
+      ~.circle,
+      ~div div .indicator {
+        left: 83%;
       }
     }
   }

@@ -77,7 +77,8 @@
                         <div *ngIf="generalSubjectDetailsArray?.length > 0"
                             style="display: flex; justify-content: space-between; color: rgba(12, 62, 159, 1);">
                             <div style="text-align: left;margin-left: 25px;">All</div>
-                            <div style="text-align: right;margin-right: 30px;">{{ generalSubjectDetailsArray?.length }} :
+                            <div style="text-align: right;margin-right: 30px;">{{ generalSubjectDetailsArray?.length }}
+                                :
                                 Courses</div>
                         </div>
                         <div class="body" style="width: 285px; overflow-y: auto; background-color: transparent;">
@@ -85,6 +86,46 @@
                                 <li [class.selected-tab]="selectedSubject === subject.subjectCode ? 'red' : 'black'"
                                     class="tab" *ngFor="let subject of generalSubjectDetailsArray"
                                     (click)="getGeneralRepoDetails(subject.subjectCode)"
+                                    style="font-size: 11px; border: 0px; padding: 10px; display: flex; align-items: center; width: 100%; background-color: transparent;">
+
+                                    <!-- Image Container -->
+                                    <div style="flex: 0 0 80px; margin-right: 10px;">
+                                        <img [src]="subject.chapterThumbnail" style="width: 100%; height: auto;">
+                                    </div>
+
+                                    <!-- Text Container -->
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: bold; font-size: 14px;">
+                                            {{ subject.subjectName }}
+                                        </div>
+                                        <div style="font-size: 12px; color: white">
+                                            Chapters: {{ chapterArray?.length }}
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!-- Previous Question Paper Sidemenu -->
+
+                    <div *ngIf="viewQuestions" style="background-color: transparent; border: none;">
+
+                        <br>
+
+                        <div *ngIf="questionPapersDetailsArray?.length > 0"
+                            style="display: flex; justify-content: space-between; color: rgba(12, 62, 159, 1);">
+                            <div style="text-align: left;margin-left: 25px;">All</div>
+                            <div style="text-align: right;margin-right: 30px;">{{ questionPapersDetailsArray?.length }}
+                                :
+                                Courses</div>
+                        </div>
+                        <div class="body" style="width: 285px; overflow-y: auto; background-color: transparent;">
+                            <ul class="tabs" style="list-style-type: none; padding: 0; margin: 0;">
+                                <li [class.selected-tab]="selectedSubject === subject.subjectCode ? 'red' : 'black'"
+                                    class="tab" *ngFor="let subject of questionPapersDetailsArray"
+                                    (click)="getQstPaperDetails(subject.subjectCode)"
                                     style="font-size: 11px; border: 0px; padding: 10px; display: flex; align-items: center; width: 100%; background-color: transparent;">
 
                                     <!-- Image Container -->
@@ -117,10 +158,10 @@
                         style="background-color: transparent; border: none; color:rgba(12, 62, 159, 1);">
                         <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12"
                             style="display: flex;">
-                            <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3">
+                            <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-6 col-xs-12">
                                 <h4>Subject Details</h4> &nbsp;&nbsp;
                             </div>
-                            <div class="form-group col-lg-9 col-xl-9 col-sm-9 col-md-9 col-xs-9"
+                            <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-6 col-xs-12"
                                 style="text-align: end;display: flex;">
                                 <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3"
                                     style="text-align: start">
@@ -179,30 +220,33 @@
 
                     <div *ngIf="viewRepo"
                         style="background-color: transparent; border: none; color:rgba(12, 62, 159, 1);">
-                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12" style="display: flex; align-items: center;">
-                            <!-- Label for Subject Details -->
-                            <div class="form-group col-lg-3 col-xl-3 col-sm-3 col-md-3 col-xs-3">
-                                <h4>Subject Details</h4> &nbsp;&nbsp;
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12"
+                            style="display: flex; align-items: center;">
+                            <!-- Label for Clinical Cases Based On Subject -->
+                            <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-6 col-xs-6">
+                                <h4>Clinical Cases Based On Subject</h4> &nbsp;&nbsp;
                             </div>
-                            
+
                             <!-- Container for dropdown and button -->
-                            <div class="form-group col-lg-9 col-xl-9 col-sm-9 col-md-9 col-xs-9" style="display: flex; justify-content: flex-start; align-items: center;">
-                                
+                            <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-6 col-xs-6"
+                                style="display: flex; justify-content: flex-start; align-items: center;">
+
                                 <!-- Dropdown for Topic Name -->
                                 <ng-select [items]="repoDetails" bindLabel="text" bindValue="id"
-                                    placeholder="Topic Name" [(ngModel)]="topicId"
-                                    (change)="getGeneralDetails($event)" style="margin-right: 10px; height: 35px; width: 250px;">
+                                    placeholder="Topic Name" [(ngModel)]="topicId" (change)="getGeneralDetails($event)"
+                                    style="margin-right: 10px; height: 35px; width: 250px;">
                                 </ng-select>
-                                
+
                                 <!-- Cancel Button -->
-                                <button type="reset" class="btn btn-warning" (click)="getGeneralDetails('')" style="height: 35px; display: flex; align-items: center;">
+                                <button type="reset" class="btn btn-warning" (click)="getGeneralDetails('')"
+                                    style="height: 35px; display: flex; align-items: center;">
                                     <span class="material-symbols-outlined" style="float: left; margin-right: 5px;">
                                         cancel
                                     </span> Cancel
                                 </button>
                             </div>
                         </div>
-                        
+
                         <div class="body" style="padding-right: 3%; background-color: transparent; border: none">
                             <br>
                             <br>
@@ -221,6 +265,58 @@
                                 </div>
                             </ul>
                             <h4 *ngIf="PdfArrayDetails.length <= 0">Clinical Cases Are Not Available</h4>
+                        </div>
+                    </div>
+
+                    <!-- Previous Question Paper Tab -->
+                    
+                    <div *ngIf="viewQuestions"
+                        style="background-color: transparent; border: none; color:rgba(12, 62, 159, 1);">
+                        <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12"
+                            style="display: flex; align-items: center;">
+                            <!-- Label for Previous Question Papers -->
+                            <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-6 col-xs-6">
+                                <h4>Previous Question Papers</h4> &nbsp;&nbsp;
+                            </div>
+
+                            <!-- Container for dropdown and button -->
+                            <div class="form-group col-lg-6 col-xl-6 col-sm-6 col-md-6 col-xs-6"
+                                style="display: flex; justify-content: flex-start; align-items: center;">
+
+                                <!-- Dropdown for Topic Name -->
+                                <ng-select [items]="qstDetails" bindLabel="text" bindValue="id"
+                                    placeholder="Topic Name" [(ngModel)]="topicId" (change)="getQestionDetails($event)"
+                                    style="margin-right: 10px; height: 35px; width: 250px;">
+                                </ng-select>
+
+                                <!-- Cancel Button -->
+                                <button type="reset" class="btn btn-warning" (click)="getQestionDetails('')"
+                                    style="height: 35px; display: flex; align-items: center;">
+                                    <span class="material-symbols-outlined" style="float: left; margin-right: 5px;">
+                                        cancel
+                                    </span> Cancel
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="body" style="padding-right: 3%; background-color: transparent; border: none">
+                            <br>
+                            <br>
+                            <ul class="tabs">
+                                <div class="row" style="text-align: center;">
+                                    <div (click)="onClickPerticular(pdf)"
+                                        *ngFor="let pdf of qstPdfArrayDetails, let i = index"
+                                        class="col-md-3 col-lg-3 col-xl-3 col-sm-12 position-relative"
+                                        data-bs-toggle="modal" data-bs-target="#pdfModal" style="margin-bottom: 20px;">
+                                        <img src="assets/images/PDF-Thumbnail.png"
+                                            style="width: 100px; height: 150px; cursor: pointer;" class="img-fluid">
+                                        <div class="pdfOverlay">
+                                            <div class="overlay-text">{{ i + 1 }}. {{ pdf.topicName }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ul>
+                            <h4 *ngIf="qstPdfArrayDetails.length <= 0">Previous Question Papers Are Not Available</h4>
                         </div>
                     </div>
 
@@ -292,15 +388,18 @@
                 <input class="inputClass" type="radio" name="s" id="s3">
                 <input class="inputClass" type="radio" name="s" id="s4">
                 <input class="inputClass" type="radio" name="s" id="s5">
+                <input class="inputClass" type="radio" name="s" id="s6">
                 <label for="s1" data-title="Whiteboard" (click)="OpenHomes()"><img src="assets/images/home.png"></label>
                 <label for="s2" data-title="Create Session" (click)="onClickBack()"><img
                         src="assets/images/Create Session.png"></label>
                 <label for="s3" data-title="Browse" (click)="OpenBrowseFiles()"><img
-                        src="assets/images/Browse DT FIles.png"></label>
+                        src="assets/images/Browse DT FIles.png" style="height: 45px; width: 45px;"></label>
                 <label for="s4" data-title="Whiteboard" (click)="OpenWhiteboard()"><img
                         src="assets/images/White Board (1).png"></label>
                 <label for="s5" data-title="General Repository Clinical Cases" (click)="OpenGeneralRepo()"><img
                         src="assets/images/cases.png" style="height: 30px; width: 25px;"></label>
+                <label for="s6" data-title="Previous Question Papers" (click)="OpenQuestionPapers()"><img
+                        src="assets/images/FAQ.png" style="height: 45px; width: 40px;"></label>
                 <div class="circle"></div>
                 <div class="phone_content">
                     <div class="phone_bottom">
