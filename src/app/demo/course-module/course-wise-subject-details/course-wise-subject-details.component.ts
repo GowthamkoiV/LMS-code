@@ -735,10 +735,10 @@ export class CourseWiseSubjectDetailsComponent {
   PPTdocumentPath: any
   onClickPerticular(data) {
     console.log("data",data);
-    const generalRepoPath = data.folderId;
-    const fullPath = `D:\\lms-video\\${generalRepoPath}\\`;
-    // this.pdfService.getPdf(data.documentName, data.directoryPath).subscribe(
-      this.pdfService.getPdf(data.documentName, fullPath).subscribe(
+    // const generalRepoPath = data.folderId;
+    // const fullPath = `D:\\lms-video\\${generalRepoPath}\\`;
+    this.pdfService.getPdf(data.documentName, data.directoryPath).subscribe(
+      // this.pdfService.getPdf(data.documentName, fullPath).subscribe(
       (blob) => {
         const objectURL = URL.createObjectURL(blob);
         this.PPTdocumentPath = (objectURL);

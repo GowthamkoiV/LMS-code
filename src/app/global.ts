@@ -1,8 +1,9 @@
 // let APIURL = "http://10.10.63.78:8111/";
-let APIURL = "http://10.10.63.158:1111/"
+let APIURL = "http://10.10.63.158:5111/"
 
 import { ApplicationModule } from '@angular/core';
 import { environment } from './../environments/environment';
+import { rmSync } from 'fs';
 if (environment.production || environment.qa) {
     APIURL = environment.apiURL;
 }

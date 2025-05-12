@@ -431,7 +431,7 @@ export class CourseDetailComponent {
   onFullscreenChange(): void {
     const vidCont = document.getElementById('vid-cont');
     if (!vidCont) {
-      console.error('Element with id "vid-cont" not found!');
+      // console.error('Element with id "vid-cont" not found!');
       return;
     }
 
@@ -439,9 +439,9 @@ export class CourseDetailComponent {
     const isFullScreen = document.fullscreenElement === vidCont;
   
     if (isFullScreen) {
-      console.log('Video container is now in full-screen mode');
+      // console.log('Video container is now in full-screen mode');
     } else {
-      console.log('Video container has exited full-screen mode');
+      // console.log('Video container has exited full-screen mode');
     }
   }
 
@@ -499,7 +499,7 @@ export class CourseDetailComponent {
       // Call detectChanges to ensure the whiteboard is updated
       this.cdr.detectChanges();
     } else {
-      console.log('Whiteboard clicked!');
+      // console.log('Whiteboard clicked!');
     }
   }
 
@@ -601,14 +601,14 @@ export class CourseDetailComponent {
           }
 
           if (this.videoListArray) {
-            console.log("this.videoListArray", this.videoListArray);
+            // console.log("this.videoListArray", this.videoListArray);
 
             for (let i = 0; i < this.videoListArray.length; i++) {
               let documentName = this.videoListArray[i].documentName
               // Check if document name contains "2D" or "3D" and store accordingly
               if (!documentName.includes("3D")) {
                 this.D2videosArray.push(this.videoListArray[i]);
-                console.log("this.videoListArray[i]", this.videoListArray[i]);
+                // console.log("this.videoListArray[i]", this.videoListArray[i]);
 
               }
               if (documentName.includes("3D")) {
@@ -619,13 +619,13 @@ export class CourseDetailComponent {
             this.isLoading = false
           }
           if (this.D2videosArray.length != 0) {
-            console.log("this.D2videosArray.length != 0", this.D2videosArray.length != 0);
-            console.log("this.D2videosArray.length", this.D2videosArray.length);
+            // console.log("this.D2videosArray.length != 0", this.D2videosArray.length != 0);
+            // console.log("this.D2videosArray.length", this.D2videosArray.length);
 
             this.onClickVideo(this.D2videosArray[this.D2videosArray.length - 1]);
           } else if (this.D2videosArray.length == 0 && this.D3videosArray.length != 0) {
-            console.log("this.D2videosArray.length == 0", this.D2videosArray.length == 0);
-            console.log("this.D3videosArray.length != 0", this.D3videosArray.length != 0);
+            // console.log("this.D2videosArray.length == 0", this.D2videosArray.length == 0);
+            // console.log("this.D3videosArray.length != 0", this.D3videosArray.length != 0);
             this.onClick3DVideo(this.D3videosArray[this.D3videosArray.length - 1]);
           } else if (this.D2videosArray.length == 0 && this.D3videosArray.length == 0 && this.dissectionVideo[0]) {
             this.onClickDissectionVideo(this.dissectionVideo[0]);
@@ -829,8 +829,8 @@ export class CourseDetailComponent {
   }
 
   removeFileExtension(fileName: string): string {
-    console.log("fileName", fileName);
-    console.log("fileName.split('.').slice(0, -1).join('.')", fileName.split('.').slice(0, -1).join('.'));
+    // console.log("fileName", fileName);
+    // console.log("fileName.split('.').slice(0, -1).join('.')", fileName.split('.').slice(0, -1).join('.'));
     return fileName.split('.').slice(0, -1).join('.');
 
   }
@@ -1100,7 +1100,7 @@ export class CourseDetailComponent {
       const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
 
       if (!pdfViewerElement) {
-        console.error('PDF viewer element not found or not initialized.');
+        // console.error('PDF viewer element not found or not initialized.');
         return;
       }
 
@@ -1117,7 +1117,7 @@ export class CourseDetailComponent {
         // const screenshotWindow = window.open();
         // screenshotWindow.document.write('<img src="' + imageData + '" alt="Screenshot">');
       }).catch(error => {
-        console.error('Error capturing screenshot:', error);
+        // console.error('Error capturing screenshot:', error);
       });
     }
     if (this.videoTab == 0 && this.clinicalVideoTab == 0 && this.disscetionVideoTab == 0 && this.mcqTab == 0 && this.PPTTab == 0 && this.notesTab == 0 && this.whiteBoardTab == 0 && this.chromeTab == 0 && this.browseDTTab == 1 && this.annotationTab == 0) {
@@ -1134,7 +1134,7 @@ export class CourseDetailComponent {
         }
         // Do something with the screenshotDataURL, like displaying it or uploading it
       }).catch((error) => {
-        console.error('Error capturing screenshot:', error);
+        // console.error('Error capturing screenshot:', error);
       });
     }
 
@@ -1142,7 +1142,7 @@ export class CourseDetailComponent {
       const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
 
       if (!pdfViewerElement) {
-        console.error('PDF viewer element not found or not initialized.');
+        // console.error('PDF viewer element not found or not initialized.');
         return;
       }
 
@@ -1159,7 +1159,7 @@ export class CourseDetailComponent {
         // const screenshotWindow = window.open();
         // screenshotWindow.document.write('<img src="' + imageData + '" alt="Screenshot">');
       }).catch(error => {
-        console.error('Error capturing screenshot:', error);
+        // console.error('Error capturing screenshot:', error);
       });
     }
     // const userPreferences = {
@@ -1396,6 +1396,7 @@ export class CourseDetailComponent {
 
   pdfUrl: any;
   fetchPdfNotes(filename: string, PdfDir: string) {
+    console.log(filename,"filename")
     this.pdfService.getPdf(filename, PdfDir).subscribe(
       (blob) => {
         const objectURL = URL.createObjectURL(blob);
@@ -2048,7 +2049,7 @@ export class CourseDetailComponent {
 
   PPTdocumentPath: any
   onClickPPT(data) {
-    this.PPTdocumentPath = data.documentPath
+    this.PPTdocumentPath = data.documentPath;
     this.url = `https://view.officeapps.live.com/op/embed.aspx?src=` + `${data.documentPath}`;
 
   }
@@ -2357,7 +2358,7 @@ export class CourseDetailComponent {
       });
       markerArea.show();
     } else {
-      console.error("Target element is undefined.");
+      // console.error("Target element is undefined.");
     }
 
     // const target = this.el.nativeElement.querySelector('#myImageElementId');
@@ -2381,7 +2382,7 @@ export class CourseDetailComponent {
     const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
 
     if (!pdfViewerElement) {
-      console.error('PDF viewer element not found or not initialized.');
+      // console.error('PDF viewer element not found or not initialized.');
       return;
     }
 
@@ -2392,7 +2393,7 @@ export class CourseDetailComponent {
       // const screenshotWindow = window.open();
       // screenshotWindow.document.write('<img src="' + imageData + '" alt="Screenshot">');
     }).catch(error => {
-      console.error('Error capturing screenshot:', error);
+      // console.error('Error capturing screenshot:', error);
     });
 
   }
@@ -2655,7 +2656,7 @@ export class CourseDetailComponent {
     this.previewTop = event.clientY - rect.top - 100; // Adjust as needed
     this.previewLeft = event.clientX - rect.left - 60; // Adjust as needed
 
-    hiddenVideo.currentTime = time;
+    // hiddenVideo.currentTime = time;
     this.previewThumbnailDataURL = this.captureFrame(hiddenVideo);
   }
 
@@ -2682,6 +2683,7 @@ export class CourseDetailComponent {
 
   onClickPerticular(data) {
     for (let i = 0; i < this.topicDetailsArraylist.length; i++) {
+      console.log(this.topicDetailsArraylist,"this.topicDetailsArraylist")
       if (this.PdfArrayDetails) {
         for (let k = 0; k < this.PdfArrayDetails.length; k++) {
           const fileName = this.topicDetailsArraylist[i].split('\\').pop();
@@ -2712,7 +2714,7 @@ export class CourseDetailComponent {
 
   toggleFullscreen() {
     const vidCont = document.getElementById('vid-cont');
-    console.log(vidCont)
+    // console.log(vidCont)
     if (!document.fullscreenElement) {
       vidCont?.requestFullscreen();
     } else {
