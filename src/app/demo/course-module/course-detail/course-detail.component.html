@@ -10,9 +10,9 @@
               style="font-family:'SofiaPro-Bold', sans-serif;font-weight: 700;font-size: 28px; position: relative;display: flex;">
               {{ this.chapterDetailsArray[0].chapter }} &nbsp;&nbsp;
               <div>
-                <label *ngIf="videoTab && video3DUrl" class="form-check form-switch">
-                  <input class="form-check-input" type="checkbox" [(ngModel)]="videoType" [checked]="videoTypeChecked"
-                    (click)="get3Dvideo($event)">
+                <label *ngIf="videoTab" class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" [(ngModel)]="videoType"
+                    (ngModelChange)="get3Dvideo($event)">
                   <span class="switch-label">{{ videoType ? '3D' : '2D' }}</span>
                 </label>
               </div>
@@ -66,10 +66,15 @@
                 <div id="vid-cont" class="video-container">
                   <!-- <button class="fullscreen-button" (click)="toggleFullscreen()">Toggle fullscreen</button> -->
                   <div id='player'>
-                    <video controls controlsList="nodownload" #videoPlayer *ngIf="videoUrl" crossorigin="anonymous"
+                    <video *ngIf="videoUrl" [src]="videoUrl" controls controlsList="nodownload" crossorigin="anonymous"
+                      #videoPlayer oncontextmenu="return false;" (contextmenu)="preventContextMenu($event)"
+                      id="videoPlay" width="640" height="360">
+                    </video>
+
+                    <!-- <video controls controlsList="nodownload" #videoPlayer *ngIf="videoUrl" crossorigin="anonymous"
                       oncontextmenu="return false;" appPip id="videoPlay">
                       <source [src]="videoUrl" type="video/mp4" (contextmenu)="preventContextMenu($event)">
-                    </video>
+                    </video> -->
                     <!-- <i class="watermark">{{localStorageData.displayName}}</i> -->
 
                     <div *ngIf="videoUrl" id='controls'>
@@ -87,7 +92,7 @@
                       </div>
                     </div>
                   </div>
-                 
+
 
                 </div>
 
@@ -159,10 +164,15 @@
             <div class="form-group col-lg-12 col-xl-12 col-sm-12 col-md-12 col-xs-12" style="margin-bottom: 100px">
               <div style="position: relative; width: 100%;">
                 <div *ngIf="disectionVideoPath && videoPlay" id='player'>
-                  <video controls controlsList="nodownload" #dissectionVideoPlayer oncontextmenu="return false;" appPip
+                  <video [src]="dissectionVideoUrl" controls controlsList="nodownload" crossorigin="anonymous"
+                    #dissectionVideoPlayer oncontextmenu="return false;" (contextmenu)="preventContextMenu($event)"
+                    id="dissectionVideoPlay" width="640" height="360">
+                  </video>
+
+                  <!-- <video controls controlsList="nodownload" #dissectionVideoPlayer oncontextmenu="return false;" appPip
                     id="dissectionVideoPlay">
                     <source [src]="dissectionVideoUrl" type="video/mp4" (contextmenu)="preventContextMenu($event)">
-                  </video>
+                  </video> -->
                   <div id='controls'>
                     <div class="col-xl-4 col-lg-4" style="margin-left: 50%; margin-bottom: -24px; margin-top: -20px;">
                       <button (click)="disrewind()">&#9664;&#9664; 10s</button>
