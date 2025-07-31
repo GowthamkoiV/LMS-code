@@ -47,7 +47,7 @@ export class SyllabusMasterComponent {
   items: any = [{}];
   itemsAsObjects: any;
   chapterThumbnail: any
-
+  folderCodeValue : string  // to store folder name
   @ViewChild('closebuttonMCQmodel') closebuttonMCQmodel;
   @ViewChild('closebuttonchapter') closebuttonchapter;
   @ViewChild('uploadButton') uploadButton: ElementRef;
@@ -347,6 +347,7 @@ export class SyllabusMasterComponent {
 
       this.http.post(globals.SyllabusMaster.createFolder, JSON.stringify(value), { headers: globals.HeaderValue1 }).subscribe(
         data => {
+          console.log(data)
           if (data['error'] == false) {
             this.syllabusIdDetail = data['result']
             this.syllabusFolderId = this.syllabusIdDetail['syllabusId']
@@ -1001,6 +1002,8 @@ export class SyllabusMasterComponent {
             const formData: FormData = new FormData();
             formData.append("fileObj", JSON.stringify(this.fileobj));
             formData.append("file", selectedFile);
+            console.log(this.fileobj);
+            console.log(selectedFile);
 
             // Create a new XMLHttpRequest object
             const xhr = new XMLHttpRequest();
@@ -1026,6 +1029,9 @@ export class SyllabusMasterComponent {
 
                 if (xhr.status === 200) {
                   // File upload successful
+                  const responseData = JSON.parse(xhr.responseText);
+                  this.folderCodeValue = responseData.folderCode;
+                  console.log(this.folderCodeValue)
                   this.toastr.success('File Uploaded Successfully');
                   this.topicDetailsArrayNew = []
                   this.spinner.hide();
@@ -1039,7 +1045,7 @@ export class SyllabusMasterComponent {
             };
 
             // Open the connection and send the FormData with the file
-            xhr.open('POST', globals.SyllabusMaster.contentEncryptData, true);
+            xhr.open('POST', globals.SyllabusMaster.contentEncryptData_new, true);
             xhr.send(formData);
           }
         });
@@ -1132,6 +1138,7 @@ export class SyllabusMasterComponent {
     //   })
     // }
     else {
+      console.log(this.syllabusFolderId);
       this.disableSubmitButton = true
       if (!this.id) {
         if (!this.syllabusFolderId) {
@@ -1146,6 +1153,7 @@ export class SyllabusMasterComponent {
         value['id'] = this?.syllabusDetails['id']
         value['syllabusId'] = this.syllabusId
       }
+      value['foldercodevalue'] = this.folderCodeValue
       value['organizationId'] = this.newArray.organizationId
       value['groupId'] = this.newArray.groupId
       value['institutionId'] = this.newArray.institutionId
@@ -1188,7 +1196,8 @@ export class SyllabusMasterComponent {
           }
         })
       }
-      this.http.post(globals.SyllabusMaster.createSyllabus, JSON.stringify(value), { headers: globals.HeaderValue1 }).subscribe(
+      console.log(value);
+      this.http.post(globals.SyllabusMaster.createSyllabus_new, JSON.stringify(value), { headers: globals.HeaderValue1 }).subscribe(
         data => {
           if (data['error'] == false) {
             Swal.fire({

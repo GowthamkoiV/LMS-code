@@ -19,7 +19,18 @@ export class VideoStreamService {
   getVideoStream(videoPath: string): Observable<Blob> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     const body = JSON.stringify({ videoPathStream: videoPath });
+    console.log("VideoStreamService videoPath " + videoPath)
+    //return this.http.post(globals.SyllabusMaster.getVideo, body, { headers, responseType: 'blob' });
+    return this.http.get(`${globals.SyllabusMaster.getVideo}?path=${encodeURIComponent(videoPath)}`, {
+      headers,
+      responseType: 'blob',
+    });
 
-    return this.http.post(globals.SyllabusMaster.getVideo, body, { headers, responseType: 'blob' });
+  }
+
+  getVideoStreamUrl(videoPath: string ,folderName : string ,filePath: string): string {
+    console.log("VideoStreamService videoPath " + videoPath +folderName  + filePath )
+    //return `${globals.SyllabusMaster.getVideo}?path=${encodeURIComponent(videoPath)}`;
+    return `${globals.SyllabusMaster.getVideo}?path=${encodeURIComponent(videoPath)}&folderName=${folderName}&filePath=${filePath}`;
   }
 }

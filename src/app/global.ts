@@ -1,5 +1,5 @@
 // let APIURL = "http://10.10.63.78:8111/";
-let APIURL = "http://10.10.63.158:5111/"
+let APIURL = "http://127.0.0.1:5111/"
 
 import { ApplicationModule } from '@angular/core';
 import { environment } from './../environments/environment';
@@ -95,6 +95,7 @@ export const InstitutionStructure = {
 export const SyllabusMaster = {
     createFolder: APIURL + "create-syllabus",
     createSyllabus: APIURL + "upload-document-details",
+    createSyllabus_new: APIURL + "upload-document-details_new",
     listSyllabus: APIURL + "syllabus-list",
     getSyllabusDetails: APIURL + "syllabus-listbyId",
     syllabusDetail: APIURL + "syllabus-detail-api",
@@ -105,11 +106,13 @@ export const SyllabusMaster = {
     inactivateUploadedFile: APIURL + "unload-videoFile",
     getvideo: APIURL + "decrypt-content",
     contentEncryptData: APIURL + "upload-file",
+    contentEncryptData_new: APIURL + "upload-file-new",
     sendEmailToStudents: APIURL + "send-pdf-file",
+    chapterDetails_with_encrypt: APIURL + "chaptersList_with_encrypt",
     chapterDetails: APIURL + "chapters-list",
     subTopicDetails: APIURL + "get-subtopics",
     onlyChapterDetails: APIURL + "chapters-list-new",
-    decreptVideoContent: APIURL + "decrypt-content",
+    decreptVideoContent: APIURL + "decrypt-content-new",
     studentCountDetails: APIURL + "students-list-details",
     downloadMCqExcel: APIURL + "mcq-columns",
     uploadMCQFile: APIURL + "MCQ-bulk-upload",
