@@ -133,7 +133,6 @@ export class CourseDetailComponent {
   };
 
 
-
   @ViewChild('videoPlayer') videoElement: ElementRef;
   @ViewChild('clinicalVideoPlayer') clinicalVideoElement: ElementRef;
   @ViewChild('dissectionVideoPlayer') dissectionVideoElement: ElementRef;
@@ -222,6 +221,8 @@ export class CourseDetailComponent {
   isLoading = true;
   progress = 0;
   progressBarPara: any = "Just a moment.."
+  isFullScreen = false;
+  IsPreviouslyFullScreen = false;
 
   constructor(private EncrDecr: EncrDecrService,
     private elementRef: ElementRef,
@@ -311,9 +312,9 @@ export class CourseDetailComponent {
   decryptedData: any
   encryptedData: any
   imagesArray: any = []
+
   ngOnInit(): void {
     //this.startLoading()
-
 
     this.localStorageData = globals.fetchDataFromLocalStore();
     if (localStorage.getItem("Annotatedimages")) {
@@ -438,12 +439,13 @@ export class CourseDetailComponent {
     }
 
     console.log(vidCont)
-    const isFullScreen = document.fullscreenElement === vidCont;
+    this.isFullScreen = document.fullscreenElement === vidCont;
+    console.log(this.isFullScreen)
+    if (this.isFullScreen) {
+      console.log('Video container is now in full-screen mode');
 
-    if (isFullScreen) {
-      // console.log('Video container is now in full-screen mode');
     } else {
-      // console.log('Video container has exited full-screen mode');
+      console.log('Video container has exited full-screen mode');
     }
   }
 
@@ -752,10 +754,16 @@ export class CourseDetailComponent {
           //});
 
           // this.videoPath = this.extractLastSentenceBeforeFolder(data['result']);
-
+          //console.log(this.videoElement.nativeElement);
           this.videoElement.nativeElement.load();
           this.videoElement.nativeElement.play();
           // Trigger full screen after the video is loaded
+          this.videoPlayer.nativeElement.addEventListener('dblclick', (event) => {
+            console.log("Double tapped or double clicked on video 2");
+            // Your custom logic here
+            alert("Double tap detected!");
+          });
+
           this.videoPlayer.nativeElement.addEventListener('loadeddata', () => {
             this.playVideoInFullScreen();
           });
@@ -1106,7 +1114,6 @@ export class CourseDetailComponent {
       canvas.height = video.videoHeight;
 
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
       this.screenshotUrl = canvas.toDataURL();
 
       if (this.screenshotUrl) {
@@ -1114,6 +1121,12 @@ export class CourseDetailComponent {
         // Trigger click event on the file input
         imageInput.click();
       }
+      console.log("IsPreviouslyFullScreen onClickScreenshot ", this.IsPreviouslyFullScreen);
+      if (this.isFullScreen && !this.IsPreviouslyFullScreen) {
+        this.toggleNormalscreen();
+        this.IsPreviouslyFullScreen = true;
+      }
+      console.log("IsPreviouslyFullScreen onClickScreenshot - 2", this.IsPreviouslyFullScreen);
     }
     if (this.videoTab == 0 && this.clinicalVideoTab == 1 && this.disscetionVideoTab == 0 && this.mcqTab == 0 && this.PPTTab == 0 && this.notesTab == 0 && this.whiteBoardTab == 0 && this.chromeTab == 0 && this.browseDTTab == 0 && this.annotationTab == 0) {
 
@@ -1137,7 +1150,7 @@ export class CourseDetailComponent {
       canvas.height = video.videoHeight;
 
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
+      //console.log(canvas.toDataURL())
       this.screenshotUrl = canvas.toDataURL();
       if (this.screenshotUrl) {
         const imageInput = document.getElementById('myImageElementId');
@@ -1146,6 +1159,7 @@ export class CourseDetailComponent {
       }
     }
     if (this.videoTab == 0 && this.clinicalVideoTab == 0 && this.disscetionVideoTab == 0 && this.mcqTab == 0 && this.PPTTab == 0 && this.notesTab == 1 && this.whiteBoardTab == 0 && this.chromeTab == 0 && this.browseDTTab == 0 && this.annotationTab == 0) {
+      //arun
       const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
 
       if (!pdfViewerElement) {
@@ -1169,7 +1183,9 @@ export class CourseDetailComponent {
         // console.error('Error capturing screenshot:', error);
       });
     }
-    if (this.videoTab == 0 && this.clinicalVideoTab == 0 && this.disscetionVideoTab == 0 && this.mcqTab == 0 && this.PPTTab == 0 && this.notesTab == 0 && this.whiteBoardTab == 0 && this.chromeTab == 0 && this.browseDTTab == 1 && this.annotationTab == 0) {
+    if (this.videoTab == 0 && this.clinicalVideoTab == 0 && this.disscetionVideoTab == 0 &&
+      this.mcqTab == 0 && this.PPTTab == 0 && this.notesTab == 0 && this.whiteBoardTab == 0
+      && this.chromeTab == 0 && this.browseDTTab == 0 && this.annotationTab == 0) {
       const documentContainer = document.getElementById('documentContainer');
 
       html2canvas(documentContainer).then((canvas) => {
@@ -1187,7 +1203,9 @@ export class CourseDetailComponent {
       });
     }
 
-    if (this.videoTab == 0 && this.clinicalVideoTab == 0 && this.disscetionVideoTab == 0 && this.mcqTab == 0 && this.PPTTab == 1 && this.notesTab == 0 && this.whiteBoardTab == 0 && this.chromeTab == 0 && this.browseDTTab == 0 && this.annotationTab == 0) {
+    if (this.videoTab == 0 && this.clinicalVideoTab == 0 && this.disscetionVideoTab == 0 && this.mcqTab
+      == 0 && this.PPTTab == 1 && this.notesTab == 0 && this.whiteBoardTab == 0 &&
+      this.chromeTab == 0 && this.browseDTTab == 0 && this.annotationTab == 0) {
       const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
 
       if (!pdfViewerElement) {
@@ -1211,6 +1229,34 @@ export class CourseDetailComponent {
         // console.error('Error capturing screenshot:', error);
       });
     }
+
+    if (this.videoTab == 0 && this.clinicalVideoTab == 0 && this.disscetionVideoTab == 0 && this.mcqTab
+      == 0 && this.PPTTab == 0 && this.notesTab == 0 && this.whiteBoardTab == 0 &&
+      this.chromeTab == 0 && this.browseDTTab == 1 && this.annotationTab == 0) {
+      const pdfViewerElement = document.querySelector('pdf-viewer') as HTMLElement;
+
+      if (!pdfViewerElement) {
+        // console.error('PDF viewer element not found or not initialized.');
+        return;
+      }
+
+      html2canvas(pdfViewerElement).then(canvas => {
+        // Convert canvas to base64 image
+        const imageData = canvas.toDataURL('image/png');
+        this.screenshotUrl = imageData;
+        if (imageData) {
+          const imageInput = document.getElementById('myImageElementId');
+          // Trigger click event on the file input
+          imageInput.click();
+        }
+        // Create a new window to display the screenshot
+        // const screenshotWindow = window.open();
+        // screenshotWindow.document.write('<img src="' + imageData + '" alt="Screenshot">');
+      }).catch(error => {
+        // console.error('Error capturing screenshot:', error);
+      });
+    }
+
     // const userPreferences = {
     //   image: this.screenshotUrl,
     // };
@@ -1256,6 +1302,7 @@ export class CourseDetailComponent {
   topicDetailsArray: any = []; folderId: any; encryptionKey: any; imageDetailsArray: any = []; subtopicDisecssionVideo: any;
   mcqDetailsArray: any = []; notesArrayDetails: any = []; videoListArray: any = []; clinicalVideoListArray: any = []; D2videosArray: any = []
   dissectionVideo: any = []; PdfArrayDetails: any = []; QuestionDetailsArray: any = []; filenames: any = []; D3videosArray: any = []
+  subjectDetails;
   onChangeChapter(data) {
 
     this.topicDetailsHide = false;
@@ -1281,6 +1328,7 @@ export class CourseDetailComponent {
       "subjectCode": data.subjectCode,
       "chapter": data.chapter
     }
+    this.subjectDetails = tempSubject;
 
     this.http
       .post(
@@ -1469,6 +1517,7 @@ export class CourseDetailComponent {
     this.pdfService.getPdf(filename, PdfDir).subscribe(
       (blob) => {
         const objectURL = URL.createObjectURL(blob);
+        console.log(objectURL)
         this.notesPathNew = (objectURL);
       },
       (error) => {
@@ -2208,6 +2257,119 @@ export class CourseDetailComponent {
       this.restoreCurrentTime();
     }, 100); // Ensure the video element is ready
   }
+  // Helper to close
+  closeFile() {
+    this.notesPathNewN = null;
+    this.pptUrl_new = null;
+  }
+  onFileSelectedPDF_PPT(event: Event) {
+    console.log(this.notesPathNewN);
+    const input = event.target as HTMLInputElement;
+    const file = input.files[0];
+    if (!file) return;
+
+    const fileUrl = URL.createObjectURL(file);
+    const ext = file.name.split('.').pop()?.toLowerCase();
+
+    if (this.notesPathNewN || this.pptUrl_new) {
+      alert("A file is already open. Please close it before opening another one.");
+      // Reset the input value so the same file can be re-selected if needed
+      input.value = '';
+      return;
+    }
+
+    if (ext === 'pdf') {
+      this.onFileSelected(event)
+      this.pptUrl_new = null;
+    }
+    else if (ext === 'ppt' || ext === 'pptx') {
+      this.onFileSelectedPPT(event)
+      this.notesPathNewN = null;
+    }
+
+  }
+  notesPathNewN: string | undefined;
+
+  onFileSelected(event: Event) {
+    console.log("onFileSelected")
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0]; // The selected PDF
+      const objectURL = URL.createObjectURL(file);
+      this.notesPathNewN = objectURL; // Same as with server blob
+    }
+  }
+  pptUrl_new: SafeResourceUrl | null = null;
+
+  onFileSelectedPPT(event: any) {
+    console.log("onFileSelectedPPT")
+    const file: File = event.target.files[0];
+    if (file) {
+      // Step 1: upload file to backend
+      // Example: POST to /api/upload, which returns the hosted URL
+      if (file) {
+        const selectedFile = file;
+
+        // Create a new FormData object
+        const formData: FormData = new FormData();
+        formData.append("file", selectedFile);
+        console.log(selectedFile);
+
+        // Create a new XMLHttpRequest object
+        const xhr = new XMLHttpRequest();
+        this.toastr.info('File uploading in progress please wait for success pop-up', 'info', {
+          progressBar: true, // Show a progress bar
+        });
+        // Set up the XMLHttpRequest to track the progress and handle events
+        xhr.upload.addEventListener('progress', (event) => {
+          if (event.lengthComputable) {
+            const percent = (event.loaded / event.total) * 100;
+            // You can update a progress bar or perform other UI updates here
+          }
+        });
+
+        xhr.onreadystatechange = () => {
+          if (xhr.readyState === XMLHttpRequest.HEADERS_RECEIVED) {
+            // The request is in the process of being sent
+            this.spinner.show()
+          } else if (xhr.readyState === XMLHttpRequest.DONE) {
+            // The request is complete
+          }
+          if (xhr.readyState === XMLHttpRequest.DONE) {
+
+            if (xhr.status === 200) {
+              // File upload successful
+              const responseData = JSON.parse(xhr.responseText);
+              this.toastr.success('File Uploaded Successfully');
+              console.log("File URL from backend:", responseData);
+              this.spinner.hide();
+              console.log(responseData.officeViewerUrl);
+              // Build Office embed URL
+              const officeUrl = 'https://view.officeapps.live.com/op/embed.aspx?src='
+                + encodeURIComponent(responseData.fileUrl);
+              setTimeout(() => {
+                this.pptUrl_new = this.sanitizer.bypassSecurityTrustResourceUrl(responseData.officeViewerUrl);
+              }, 3000);
+
+              // this.pptUrl = encodeURIComponent(location.origin + responseData.filePath);
+              // console.log("Office URL: ", "https://view.officeapps.live.com/op/embed.aspx?src=" + this.pptUrl);
+              //this.pptUrl = encodeURIComponent(xhr.response.filePath);
+
+            } else {
+              // File upload failed
+              this.spinner.hide();
+              this.toastr.error('File Upload Failed, Please Retry Again.');
+            }
+          }
+        };
+        // Open the connection and send the FormData with the file
+        xhr.open('POST', globals.SyllabusMaster.contentEncryptData_ppt, true);
+        xhr.send(formData);
+      }
+
+    }
+  }
 
   DocFileArray: any = []; fileDetails: any = {}; imageUrls: any; fileData: any;
   onFileChange(event) {
@@ -2398,10 +2560,12 @@ export class CourseDetailComponent {
       markerArea.addEventListener("render", (event) => {
         target.src = event.dataUrl;
         let temp = {
-          image: event.dataUrl
+          image: event.dataUrl,
+          selected: false,
         }
 
         this.tempAllAnnotatedImage.push(temp)
+        console.log(this.tempAllAnnotatedImage)
         // Convert the array to a JSON string
         var imageDataJSON = JSON.stringify(this.tempAllAnnotatedImage);
         // Store the JSON string in local storage
@@ -2414,6 +2578,12 @@ export class CourseDetailComponent {
         this.screenshotUrl = ''
         // save the state of MarkerArea
         // maState = event.state;
+        console.log("IsPreviouslyFullScreen onClickImage ", this.IsPreviouslyFullScreen);
+        if (this.IsPreviouslyFullScreen) {
+          this.toggleNormalscreen();
+          this.IsPreviouslyFullScreen = false;
+        }
+
       });
       markerArea.show();
     } else {
@@ -2511,19 +2681,33 @@ export class CourseDetailComponent {
       allowOutsideClick: false,
     }).then((result) => {
       if (result.isConfirmed) {
-        // User pressed 'Yes'
+        // User pressed 'Yes' 
         let temp
-        if (this.year == "CLS0001") {
-          temp = {
-            File: this.tempAllAnnotatedImage.filter(image => image.selected === true),
-            studentEmail: this.studentslist1
-          }
-        } else if (this.year == "CLS0003") {
-          temp = {
-            File: this.tempAllAnnotatedImage.filter(image => image.selected === true),
-            studentEmail: this.studentslist2
-          }
+        console.log(globals.fetchDataFromLocalStore());
+        let mailid = localStorage.getItem('MAILID');
+        console.log(this.imagesArray);
+        console.log(this.tempAllAnnotatedImage)
+        temp = {
+          File: this.imagesArray.filter(image => image.selected === true),
+          studentEmail: this.studentslist1,
+          sendermail: mailid,
+          sendername: this.localStorageData.displayName,
+          SubjectDetails: this.subjectDetails,
+          year: this.year
         }
+
+        // if (this.year == "CLS0001") {
+        //   temp = {
+        //     File: this.tempAllAnnotatedImage.filter(image => image.selected === true),
+        //     studentEmail: this.studentslist1
+        //   }
+        // } else if (this.year == "CLS0003") {
+        //   temp = {
+        //     File: this.tempAllAnnotatedImage.filter(image => image.selected === true),
+        //     studentEmail: this.studentslist2
+        //   }
+        // }
+        console.log(temp)
         this.http.post(globals.SyllabusMaster.sendEmailToStudents, JSON.stringify(temp), { headers: globals.HeaderValue1 }).subscribe(
           data => {
             if (data['error'] == false) {
@@ -2742,8 +2926,8 @@ export class CourseDetailComponent {
 
   onClickPerticular(data) {
     for (let i = 0; i < this.topicDetailsArraylist.length; i++) {
-      console.log(this.topicDetailsArraylist, "this.topicDetailsArraylist")
       if (this.PdfArrayDetails) {
+        console.log(this.PdfArrayDetails, "this.PdfArrayDetails")
         for (let k = 0; k < this.PdfArrayDetails.length; k++) {
           const fileName = this.topicDetailsArraylist[i].split('\\').pop();
           if (this.PdfArrayDetails[k].contentType = "CNTT0003") {
@@ -2773,11 +2957,45 @@ export class CourseDetailComponent {
 
   toggleFullscreen() {
     const vidCont = document.getElementById('vid-cont');
-    // console.log(vidCont)
+    console.log("toggleFullscreen")
+    console.log(vidCont)
     if (!document.fullscreenElement) {
       vidCont?.requestFullscreen();
     } else {
       document.exitFullscreen();
+    }
+  }
+  toggleNormalscreen() {
+    console.log("toggleNormalscreen")
+    const vidCont = document.getElementById('vid-cont');
+    console.log(vidCont)
+    if (document.fullscreenElement) {
+      //vidCont?.requestFullscreen();
+      document.exitFullscreen();
+    } else {
+      vidCont?.requestFullscreen();
+      //document.exitFullscreen();
+    }
+  }
+  clickCount = 0;
+  clickTimer = null;
+  handleVideoClick(e: MouseEvent) {
+
+    console.log(this.clickCount)
+    this.clickCount++;
+    if (this.clickCount === 1) {
+      // Start a timer to detect double-click
+      this.clickTimer = setTimeout(() => {
+        this.clickCount = 0; // Reset after timeout
+      }, 300); // 300ms is a typical double-click threshold
+    } else if (this.clickCount === 2) {
+      clearTimeout(this.clickTimer);
+      this.clickCount = 0;
+      console.log("Double-click detected, preventing default fullscreen");
+      e.preventDefault(); // Try to prevent default
+      e.stopPropagation(); // Stop event bubbling
+      // Add your custom double-click behavior here
+      this.toggleFullscreen();
     }
   }
 }

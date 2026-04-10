@@ -47,7 +47,7 @@ export class SyllabusMasterComponent {
   items: any = [{}];
   itemsAsObjects: any;
   chapterThumbnail: any
-  folderCodeValue : string  // to store folder name
+  folderCodeValue: string  // to store folder name
   @ViewChild('closebuttonMCQmodel') closebuttonMCQmodel;
   @ViewChild('closebuttonchapter') closebuttonchapter;
   @ViewChild('uploadButton') uploadButton: ElementRef;
@@ -93,6 +93,7 @@ export class SyllabusMasterComponent {
       "groupId": this.newArray.groupId,
       "institutionId": this.newArray.institutionId,
     }
+    console.log(tempAcademic)
     this.http
       .post(
         globals.SyllabusMaster.courseDetails,
@@ -236,6 +237,7 @@ export class SyllabusMasterComponent {
     }
     this.http.post(globals.SystemCodes.getbyidsystemCode, JSON.stringify(tempEducation), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
+        console.log(data)
         if (data['error'] == false) {
           this.yearDetailsArray = data['result'];
           this.onChangeClass(this.yearDetailsArray)
@@ -262,6 +264,7 @@ export class SyllabusMasterComponent {
       "year": this.year,
       "academicYear": this.academicYear,
     }
+    console.log(tempSemester)
     this.http.post(globals.SyllabusMaster.courseDetails, JSON.stringify(tempSemester), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
         if (data['error'] == false) {
@@ -315,6 +318,7 @@ export class SyllabusMasterComponent {
     }
     this.http.post(globals.SystemCodes.getbyidsystemCode, JSON.stringify(tempEducation), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
+        console.log(data)
         if (data['error'] == false) {
           this.subjectDetailsArray = data['result']
         }
@@ -328,7 +332,7 @@ export class SyllabusMasterComponent {
     this.disableCreateButton = true;
     this.section = "SC0001";
     this.semester = "SM0001";
-
+    console.log(value)
     if (!this.courseCode || !this.year || !this.subjectCode || !this.chapter || !this.chapterThumbnailData || !this.encryptionKey) {
       this.disableCreateButton = false
       Swal.fire({
@@ -344,7 +348,7 @@ export class SyllabusMasterComponent {
       value['formCode'] = "PG0001"
       value['section'] = this.section ? this.section : ""
       value['semester'] = this.semester ? this.semester : ""
-
+      console.log(value)
       this.http.post(globals.SyllabusMaster.createFolder, JSON.stringify(value), { headers: globals.HeaderValue1 }).subscribe(
         data => {
           console.log(data)
@@ -390,6 +394,8 @@ export class SyllabusMasterComponent {
 
     if (this.topicDetailsObject.contentType) {
       this.uploadedfile = file
+      console.log("selected file type")
+      console.log(file)
       this.topicDetailsObject.documentName = file.target.files[0].name;
       this.topicDetailsObject.filePath = file.target.value;
       this.topicDetailsObject.fileType = file.target.files[0].type;
@@ -891,7 +897,7 @@ export class SyllabusMasterComponent {
       // 'CNTT0008': '.xls, .xlsx, .ods, .xml, .txt, .xltm, .xltx, .xlsb, .csv', // Questions 
       'CNTT0009': '.pdf, .ps, .xfdf, .fdf', // PDF
     };
-  
+
     return contentTypeMap[this.topicDetailsObject.contentType] || ''; // Default to empty string
   }
 
@@ -1233,6 +1239,7 @@ export class SyllabusMasterComponent {
     this.details['id'] = id
     this.http.post(globals.SyllabusMaster.getSyllabusDetails, JSON.stringify(this.details), { headers: globals.HeaderValue1 }).subscribe(
       data => {
+        console.log(data);
         if (data['error'] == false) {
           this.isReadOnly = true;
           this.hideCreateFolder = true
@@ -1359,8 +1366,8 @@ export class SyllabusMasterComponent {
     this.docName = data.documentName.split('.')[0];
     for (let i = 0; i < this.fileNameInData.length; i++) {
       const fileName = this.fileNameInData[i].substring(this.fileNameInData[i].lastIndexOf('\\') + 1).replace(/\.[^/.]+$/, '');
-      console.log(this.docName ,"doc")
-      console.log(fileName ,"filw")
+      console.log(this.docName, "doc")
+      console.log(fileName, "filw")
       if (this.docName === fileName) {
         // Matching condition, you can use fileNameInData here
         this.uploadedFilePathdoc = this.fileNameInData[i]
@@ -1376,6 +1383,7 @@ export class SyllabusMasterComponent {
       'topicCode': data.topicCode,
       'uploadedFilePath': this.uploadedFilePathdoc,
     }
+    console.log(deleteUpload)
     this.http.post(globals.SyllabusMaster.inactivateUploadedFile, JSON.stringify(deleteUpload), { headers: globals.HeaderValue1 }).subscribe(
       data => {
         if (data['error'] == false) {
@@ -1537,8 +1545,10 @@ export class SyllabusMasterComponent {
     let tempNew = {
       fileObj: temp
     }
+    console.log(temp)
     this.http.post(globals.SyllabusMaster.getContent, JSON.stringify(tempNew), { headers: globals.HeaderValue1 }).subscribe(
       data => {
+        console.log(data)
         if (data['result']) {
           this.fileNameInData = data['result']
         }
@@ -1558,6 +1568,7 @@ export class SyllabusMasterComponent {
     }
     this.http.post(globals.SystemCodes.getbyidsystemCode, JSON.stringify(contentTemp), { headers: globals.HeaderValue1 }).subscribe(
       data => {
+        console.log(data)
         if (data['error'] == false) { }
         this.contentTypeArrayList = data['result']
         // Filter contentTypeArray based on the presence of syllabusId

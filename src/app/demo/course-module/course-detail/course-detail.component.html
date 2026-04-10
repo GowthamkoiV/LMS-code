@@ -67,7 +67,7 @@
                   <div id='player'>
                     <video *ngIf="videoUrl" [src]="videoUrl" controls controlsList="nodownload" crossorigin="anonymous"
                       #videoPlayer oncontextmenu="return false;" (contextmenu)="preventContextMenu($event)"
-                      id="videoPlay" width="640" height="360">
+                      id="videoPlay" width="640" height="360" (click)="handleVideoClick($event)">
                     </video>
 
                     <!-- <video controls controlsList="nodownload" #videoPlayer *ngIf="videoUrl" crossorigin="anonymous"
@@ -80,6 +80,7 @@
                       <div class="col-xl-4 col-lg-4" style="margin-left: 50%; margin-bottom: -24px; margin-top: -20px;">
                         <button (click)="rewind()">&#9664;&#9664; 10s</button>
                         <button (click)="forward()">10s &#9654;&#9654;</button>
+                        <button class="fullscreen-button" (click)="toggleFullscreen()">⛶</button>
                       </div>
                       <div class="col-lg-2 stop" style="width: 3.666667% !important">
                         <button id='btnEdit' class='edit' title='Annotate' (click)='onClickScreenshot();'>
@@ -143,16 +144,16 @@
               </p>
           </div> -->
           <!--<div *ngIf="disectionVideoPath || dissectionVideoUrl">  -->
-            <div class="scroll-container">
-              <div *ngFor="let data of dissectionVideo; let i = index" class="scroll-item">
-                <img src="{{data.thumbNailImage}}" class="thumbnail-image" style="padding: 0px;"
-                  (click)="onClickDissectionVideo(data)">
-                <button type="button" class="btn btn-default" style="color: white;"
-                  (click)="onClickDissectionVideo(data)">
-                  {{i+1}}.{{data.topicName}}-{{data.startTime}}
-                </button>
-              </div>
+          <div class="scroll-container">
+            <div *ngFor="let data of dissectionVideo; let i = index" class="scroll-item">
+              <img src="{{data.thumbNailImage}}" class="thumbnail-image" style="padding: 0px;"
+                (click)="onClickDissectionVideo(data)">
+              <button type="button" class="btn btn-default" style="color: white;"
+                (click)="onClickDissectionVideo(data)">
+                {{i+1}}.{{data.topicName}}-{{data.startTime}}
+              </button>
             </div>
+          </div>
           <!--</div>-->
 
           <!-- <app-video-player #dissectionVideoPlayer *ngIf="dissectionVideoUrl"
@@ -195,10 +196,24 @@
         </div>
 
         <div *ngIf="browseDTTab" style="height: 100%;">
-          <input type=file id="fileInput" (change)="onFileChange($event)" style="display: none;">
+          <button *ngIf="pptUrl_new || notesPathNewN" (click)="closeFile()" class="btn btn-secondary btn-round">
+            Close File</button>
+          <input type=file id="fileInput" accept=".pdf,.ppt,.pptx" (change)="onFileSelectedPDF_PPT($event)"
+            [disabled]="notesPathNewN || pptUrl_new" style="display: none;">
+          <pdf-viewer *ngIf="notesPathNewN" [src]="notesPathNewN" [render-text]="true"
+            style="width:100%; height:100vh;">
+          </pdf-viewer>
+
+          <!-- PPT Viewer -->
+          <iframe *ngIf="pptUrl_new" [src]="pptUrl_new" width="100%" height="600px" frameborder="0">
+          </iframe>
+          <!-- <pdf-viewer [src]="notesPathNewN" [render-text]="true" style="width:100%; height:100vh;">
+          </pdf-viewer> -->
+          <!-- <input type=file id="fileInput" (change)="onFileChange($event)" style="display: none;">
           <div class="row" style="width: 100%;">
             <div #documentsContainer id="documentContainer"></div>
-          </div>
+          </div> -->
+
         </div>
 
         <div *ngIf="annotationTab" style="height: 100%;">

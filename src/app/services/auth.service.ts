@@ -78,6 +78,8 @@ export class AuthService {
               localStorage.setItem("TOKEN", user.accessToken);
               localStorage.setItem("REFRESH_TOKEN", user.refreshToken);
               localStorage.setItem("LMSLOGGEDINUSERDATA", JSON.stringify(user.result));
+              localStorage.setItem("MAILID", credentials.userName);
+
               // let temp = {
               //   add: 1,
               //   edit: 1,

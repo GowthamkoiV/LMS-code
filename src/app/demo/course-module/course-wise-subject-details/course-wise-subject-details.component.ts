@@ -481,6 +481,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.http.post(globals.SyllabusMaster.syllabusSubjectDetail, JSON.stringify(tempYear), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
         if (data['error'] == false) {
+          console.log("subjectDetails", data['result']);
           this.subjectDetailsArray = data['result'];
           this.spinner.hide();
           this.chapterDetails(this.subjectDetailsArray[0].subjectCode)
@@ -592,6 +593,7 @@ export class CourseWiseSubjectDetailsComponent {
     }
     this.http.post(globals.SyllabusMaster.onlyChapterDetails, JSON.stringify(tempChapter), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
+        console.log("chapterDetails", data);
         if (data['error'] == false) {
           this.chapterArray = data['result']
           this.spinner.hide();
@@ -619,6 +621,7 @@ export class CourseWiseSubjectDetailsComponent {
     }
     this.http.post(globals.SyllabusMaster.onlyChapterDetails, JSON.stringify(tempChapter), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
+        console.log("chapterDetails", data);
         if (data['error'] == false) {
           this.chapterArray = data['result']
           this.chaptersListArray = data['result']
@@ -713,6 +716,7 @@ export class CourseWiseSubjectDetailsComponent {
     this.http.post(globals.SystemCodes.getbyidsystemCode, JSON.stringify(tempYear), { headers: globals.HeaderValue1 }).subscribe(
       (data) => {
         if (data['error'] == false) {
+          console.log("yearList", data['result']);
           this.yearList = data['result'];
           this.year = 'CLS0001';
           this.onChangeYear(this.yearList.find(y => y.applicationCode === 'CLS0001'))

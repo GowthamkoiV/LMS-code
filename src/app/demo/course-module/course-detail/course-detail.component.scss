@@ -684,3 +684,7 @@ input[type="radio"]:checked+label[data-title]::before {
   75% {left: 3%; top: 93%;}
   100% {left: 3%; top: 3%;}
 }
+
+video::-webkit-media-controls-fullscreen-button {
+  display: none !important;
+}

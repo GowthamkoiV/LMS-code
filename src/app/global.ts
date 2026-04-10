@@ -107,6 +107,7 @@ export const SyllabusMaster = {
     getvideo: APIURL + "decrypt-content",
     contentEncryptData: APIURL + "upload-file",
     contentEncryptData_new: APIURL + "upload-file-new",
+    contentEncryptData_ppt: APIURL + "upload-file-ppt",
     sendEmailToStudents: APIURL + "send-pdf-file",
     chapterDetails_with_encrypt: APIURL + "chaptersList_with_encrypt",
     chapterDetails: APIURL + "chapters-list",
